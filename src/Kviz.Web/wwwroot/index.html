@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#FFF3D6">
+  <title>Kvíz</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/play.css">
+</head>
+<body data-screen="landing" class="landing">
+  <div class="app">
+    <main class="screen screen--scroll">
+      <form class="join landing-form" id="landing-form" autocomplete="off">
+        <div class="logo sticker sticker--l">K V Í Z</div>
+        <p class="lead">Máš kód od kvízmastera?</p>
+        <input class="input code-input" id="code" data-testid="landing-code" type="text" inputmode="text"
+               autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="8"
+               placeholder="KÓD HRY" aria-label="Kód hry" autofocus>
+        <button class="btn btn--primary big-btn" id="go" data-testid="landing-submit" type="submit" disabled>Připojit</button>
+        <p class="join-error" id="err" data-testid="landing-error" hidden></p>
+      </form>
+      <a class="admin-link" data-testid="landing-admin" href="/admin">Jsem kvízmaster</a>
+    </main>
+  </div>
+  <script type="module" src="/js/play/landing.js"></script>
+</body>
+</html>

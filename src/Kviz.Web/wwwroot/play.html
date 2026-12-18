@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#FFF3D6">
+  <title>Kvíz</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/play.css">
+</head>
+<body data-phase="" data-screen="">
+  <div class="app" id="app">
+    <header class="topbar" id="topbar" hidden></header>
+    <div class="conn-banner" id="conn-banner" data-testid="conn-banner" role="status" hidden></div>
+    <main class="screen" id="screen"></main>
+  </div>
+  <div class="rotate-overlay" aria-hidden="true">
+    <span class="sticker sticker--l">Otoč mobil na výšku</span>
+  </div>
+  <script src="/vendor/signalr.min.js"></script>
+  <script type="module" src="/js/play/main.js"></script>
+</body>
+</html>

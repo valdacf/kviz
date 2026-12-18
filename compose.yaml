@@ -1,0 +1,14 @@
+name: kviz
+
+services:
+  web:
+    build: .
+    image: kviz-web:latest
+    container_name: kviz-web
+    restart: unless-stopped
+    ports:
+      - "9170:8080"
+    environment:
+      - Admin__Token=${KVIZ_ADMIN_TOKEN:?nastav KVIZ_ADMIN_TOKEN v .env}
+    volumes:
+      - ./data:/app/data:ro

@@ -1,0 +1,259 @@
+{
+  "title": "Francie V: Francie k nevíře",
+  "description": "Kuriozity, o kterých nevědí ani Francouzi. A překvapivě často v tom má prsty Čech.",
+  "questions": [
+    {
+      "text": "Co dodává Astérixovi a celé jeho galské vesnici nadlidskou sílu, takže Římané létají vzduchem?",
+      "answers": [
+        "Pečený divočák",
+        "Kouzelný lektvar",
+        "Římské víno",
+        "Okřídlená přilba"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "text": "Která herečka hrála krásnou Angeliku ve filmové sérii, kterou roku 1964 odstartovala Angelika, markýza andělů?",
+      "answers": [
+        "Michèle Mercier",
+        "Brigitte Bardot",
+        "Catherine Deneuve",
+        "Claudia Cardinale"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "text": "Dumasův román se jmenuje Tři mušketýři, hlavní hrdinové jsou ale čtyři. Kdo z nich k titulní trojici nepatří?",
+      "answers": [
+        "Athos",
+        "Porthos",
+        "Aramis",
+        "d’Artagnan"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "text": "Z jakého ovoce je tarte Tatin, slavný obrácený koláč sester Tatinových?",
+      "answers": [
+        "Z hrušek",
+        "Ze švestek",
+        "Z jablek",
+        "Z meruněk"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "text": "Ve kterém sportu se Alain Prost, přezdívaný Profesor, stal čtyřikrát mistrem světa?",
+      "answers": [
+        "Ve formuli 1",
+        "V rallye",
+        "V silniční cyklistice",
+        "V šachu"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "text": "Sochu Svobody poslali Francouzi Američanům přes oceán rozloženou na kusy. Který sochař ji navrhl?",
+      "answers": [
+        "Auguste Rodin",
+        "Auguste Bartholdi",
+        "Charles Garnier",
+        "Edgar Degas"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "text": "Budoucí Karel IV. byl pokřtěn jako Václav. Na kterém královském dvoře byl vychován a při biřmování přijal jméno Karel?",
+      "answers": [
+        "Na anglickém",
+        "Na uherském",
+        "Na Dvoře Králové",
+        "Na francouzském"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "text": "Který český malíř proslavil svými plakáty pařížskou divadelní hvězdu Sarah Bernhardt – a ona na oplátku jeho?",
+      "answers": [
+        "František Kupka",
+        "Josef Lada",
+        "Alfons Mucha",
+        "Toyen"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "text": "Která země má díky svým zámořským územím nejvíc časových pásem na světě?",
+      "answers": [
+        "Rusko",
+        "Spojené státy",
+        "Francie",
+        "Velká Británie"
+      ],
+      "correctIndex": 2,
+      "answerSeconds": 45
+    },
+    {
+      "text": "Podlouhlému zákusku s polevou říkají Francouzi éclair. Co to slovo doslova znamená?",
+      "answers": [
+        "Blesk",
+        "Polibek",
+        "Obláček",
+        "Prstíček"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "text": "Co nařídil Pařížanům prefekt Eugène Poubelle tak důrazně, že to francouzsky dodnes nese jeho jméno?",
+      "answers": [
+        "Veřejné pisoáry",
+        "Popelnice",
+        "Poštovní schránky",
+        "Domovní zvonky"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "text": "Ve které bondovce svádí Sophie Marceau agenta 007 jako ropná dědička Elektra Kingová?",
+      "answers": [
+        "Zlaté oko",
+        "Zítřek nikdy neumírá",
+        "Dnes neumírej",
+        "Jeden svět nestačí"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "text": "Proč francouzské hostitelce radši nenosit kytici chryzantém?",
+      "answers": [
+        "Patří na hroby",
+        "Naznačují, že špatně vaří",
+        "Dávají se jen k rozvodu",
+        "Smí je darovat jen manžel"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "text": "Který český král padl roku 1346 v bitvě u Kresčaku, kam přitáhl na pomoc francouzskému králi, přestože byl slepý?",
+      "answers": [
+        "Přemysl Otakar II.",
+        "Václav III.",
+        "Jan Lucemburský",
+        "Ludvík Jagellonský"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "text": "Blaise Pascal začal roku 1642 stavět „pascalinu“, aby ulehčil otci, který měl v Rouenu na starosti daně. Co to bylo?",
+      "answers": [
+        "Pokladnička se zámkem",
+        "Mechanický počítací stroj",
+        "Tlakoměr na víno",
+        "Kapesní sluneční hodiny"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "text": "Kam se v němém filmu Georgese Mélièse Cesta na Měsíc z roku 1902 zabodne střela s cestovateli?",
+      "answers": [
+        "Měsíci do nosu",
+        "Měsíci do úst",
+        "Do měsíčního sýra",
+        "Měsíci do oka"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "text": "Šofér je z francouzského „chauffeur“. Co to slovo znamenalo, než přišly automobily?",
+      "answers": [
+        "Topič",
+        "Kočí",
+        "Podkoní",
+        "Trubač"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "text": "Čím je zvláštní film Umělec, za který Jean Dujardin dostal v roce 2012 Oscara?",
+      "answers": [
+        "Hrají v něm jen neherci",
+        "Je natočený na jediný záběr",
+        "Je němý a černobílý",
+        "Dujardin v něm hraje všechny role"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "text": "Do čeho zavařoval jídlo cukrář Nicolas Appert, když kolem roku 1810 vymyslel konzervaci teplem?",
+      "answers": [
+        "Do voskovaného plátna",
+        "Do skleněných lahví",
+        "Do dubových soudků",
+        "Do vepřových měchýřů"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "text": "Tělo Pierra de Coubertina, otce moderních olympiád, leží v Lausanne. Kde je podle jeho přání uloženo srdce?",
+      "answers": [
+        "V Paříži v Invalidovně",
+        "Pod stadionem v Aténách",
+        "V trezoru olympijského výboru",
+        "V řecké Olympii"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "text": "Nobelista Albert Camus hrával v mládí v Alžíru fotbal. Na jakém postu?",
+      "answers": [
+        "Brankář",
+        "Střední útočník",
+        "Pravý obránce",
+        "Rozhodčí s knížkou"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "text": "Francie má v Karibiku pozemní hranici s jedním evropským královstvím – dělí si s ním ostrov Svatý Martin. Se kterým?",
+      "answers": [
+        "Se Španělskem",
+        "S Dánskem",
+        "S Nizozemskem",
+        "Se Švédskem"
+      ],
+      "correctIndex": 2,
+      "questionSeconds": 15
+    },
+    {
+      "text": "Který den se ve Francii od roku 1982 slaví Fête de la musique, kdy se zadarmo hraje snad na každém rohu?",
+      "answers": [
+        "1. května",
+        "21. června",
+        "14. července",
+        "11. listopadu"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "text": "Ve které normě barevné televize, vyvinuté ve Francii, začalo roku 1973 pravidelně vysílat i Československo?",
+      "answers": [
+        "PAL",
+        "NTSC",
+        "TESLA",
+        "SECAM"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "text": "Alain Mimoun vyhrál maraton na OH 1956. Předtím třikrát bral olympijské stříbro – vždy za kým?",
+      "answers": [
+        "Paavo Nurmi",
+        "Emil Zátopek",
+        "Abebe Bikila",
+        "Vladimir Kuc"
+      ],
+      "correctIndex": 1,
+      "questionSeconds": 15
+    }
+  ]
+}

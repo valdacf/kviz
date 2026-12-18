@@ -1,0 +1,13 @@
+name: kviz-local
+
+services:
+  web:
+    build: .
+    image: kviz-web:local
+    container_name: kviz-web
+    ports:
+      - "9170:8080"
+    environment:
+      - Admin__Token=dev
+    volumes:
+      - ./data:/app/data:ro

@@ -1,0 +1,135 @@
+{
+  "title": "Francie II: Savoir-vivre",
+  "description": "Víno, sýry, bikiny a trocha hříchu. Kvíz pro ty, kdo umějí žít, nebo to aspoň předstírají.",
+  "questions": [
+    {
+      "text": "Kterým filmem z roku 1956 se Brigitte Bardot stala světovým sexsymbolem?",
+      "answers": ["Pohrdání", "Viva Maria!", "…a Bůh stvořil ženu", "Četník ze Saint-Tropez"],
+      "correctIndex": 2
+    },
+    {
+      "text": "Crème brûlée zní vznešeně. Co ale ten název znamená doslova?",
+      "answers": ["Spálený krém", "Zlatá smetana", "Babiččin pudink", "Sladký hřích"],
+      "correctIndex": 0
+    },
+    {
+      "text": "Ludvík XIV. seděl na trůnu 72 let. Jakou přezdívku si za tu dobu vysloužil?",
+      "answers": ["Dobrý král", "Král Hruška", "Milovaný", "Král Slunce"],
+      "correctIndex": 3
+    },
+    {
+      "text": "Jak se jmenuje hlavní cena filmového festivalu v Cannes?",
+      "answers": ["Zlatý lev", "Zlatá palma", "Zlatý medvěd", "Zlatá bageta"],
+      "correctIndex": 1
+    },
+    {
+      "text": "Bikiny (1946) musela předvést tanečnice z kasina, modelka se nenašla. Po čem je Louis Réard pojmenoval?",
+      "answers": ["Po atolu, kde USA zkoušely atomovky", "Po své milence Bibi", "Po tanečnici, která je předvedla", "Po baru na Riviéře"],
+      "correctIndex": 0,
+      "questionSeconds": 15
+    },
+    {
+      "text": "Čí jméno nese slavná pobřežní promenáda v Nice?",
+      "answers": ["Italů", "Rusů", "Angličanů", "Důchodců"],
+      "correctIndex": 2
+    },
+    {
+      "text": "Beaujolais nouveau se smí začít prodávat až třetí čtvrtek jednoho měsíce. Kterého?",
+      "answers": ["Září", "Října", "Prosince", "Listopadu"],
+      "correctIndex": 3
+    },
+    {
+      "text": "Pro který pařížský kabaret kreslil Henri de Toulouse-Lautrec slavné plakáty?",
+      "answers": ["Crazy Horse", "Moulin Rouge", "Lido", "U Fleků"],
+      "correctIndex": 1
+    },
+    {
+      "text": "Tenisový areál Roland Garros se nejmenuje po tenistovi. Čím se ten muž proslavil?",
+      "answers": ["Přeletěl jako první Středozemní moře", "Vyhrál první Tour de France", "Postavil pařížské metro", "Prodával u kurtů jahody se smetanou"],
+      "correctIndex": 0
+    },
+    {
+      "text": "Secesní vstupy do pařížského metra z přelomu století jsou ikonou města. Kdo je navrhl?",
+      "answers": ["Victor Horta", "Alfons Mucha", "Antoni Gaudí", "Hector Guimard"],
+      "correctIndex": 3
+    },
+    {
+      "text": "Čí dcerou byla francouzská královna Marie Antoinetta?",
+      "answers": ["Kateřiny Veliké", "Marie Terezie", "Královny Viktorie", "Madame de Pompadour"],
+      "correctIndex": 1
+    },
+    {
+      "text": "Z jakého mléka se vyrábí pravý Roquefort?",
+      "answers": ["Z kozího", "Z kravského", "Z ovčího", "Ze sójového"],
+      "correctIndex": 2
+    },
+    {
+      "text": "Markýz de Sade psal tak, že po něm pojmenovali jednu libůstku. Které slovo dal světu?",
+      "answers": ["Sadismus", "Masochismus", "Sadařství", "Fetišismus"],
+      "correctIndex": 0
+    },
+    {
+      "text": "Čím se Francouz Tony Parker zapsal v roce 2007 do historie NBA?",
+      "answers": ["První Evropan s titulem mistra NBA", "Nastřílel 100 bodů v jednom zápase", "Požádal o ruku Evu Longoriu během zápasu", "První Evropan zvolený MVP finále NBA"],
+      "correctIndex": 3
+    },
+    {
+      "text": "Camargue je kraj plameňáků, černých býků a bílých koní. V deltě které řeky leží?",
+      "answers": ["Loiry", "Garonny", "Rhôny", "Seiny"],
+      "correctIndex": 2
+    },
+    {
+      "text": "S kým vydal Serge Gainsbourg roku 1969 vzdychací hit „Je t’aime… moi non plus“, který rádia raději zakazovala?",
+      "answers": ["S France Gall", "S Jane Birkin", "S Édith Piaf", "S Mireille Mathieu"],
+      "correctIndex": 1
+    },
+    {
+      "text": "Erotickou Emmanuelle si v roce 1974 zahrála Sylvia Kristel. Ze které země tahle „Francouzka“ pocházela?",
+      "answers": ["Z Nizozemska", "Z Belgie", "Ze Švédska", "Z Československa"],
+      "correctIndex": 0
+    },
+    {
+      "text": "Co čeká toho, kdo v tříkrálovém koláči galette des rois najde zapečenou figurku?",
+      "answers": ["Musí umýt všechno nádobí", "Do roka bude svatba", "Musí dojíst celý koláč", "Stane se králem a dostane korunu"],
+      "correctIndex": 3
+    },
+    {
+      "text": "Margarín si roku 1869 patentoval chemik Mège-Mouriès. Který panovník vypsal odměnu za levnou náhražku másla?",
+      "answers": ["Královna Viktorie", "František Josef I.", "Napoleon III.", "Car Alexandr II."],
+      "correctIndex": 2,
+      "questionSeconds": 15
+    },
+    {
+      "text": "Když se šampaňské otevírá šavlí, co po správném úderu z lahve odletí?",
+      "answers": ["Jen korek, sklo zůstane celé", "Skleněný prstenec hrdla i s korkem", "Dno lahve", "Většinou ucho číšníka"],
+      "correctIndex": 1
+    },
+    {
+      "text": "Catherine Deneuve propůjčila v roce 1985 tvář jednomu symbolu Francouzské republiky. Kterému?",
+      "answers": ["Johance z Arku", "Galskému kohoutovi", "Rozsévačce z mincí", "Marianně"],
+      "correctIndex": 3
+    },
+    {
+      "text": "Městečko Grasse v kopcích nad Cannes je světovou metropolí čeho?",
+      "answers": ["Parfémů", "Olivového oleje", "Růžového vína", "Nudistických pláží"],
+      "correctIndex": 0
+    },
+    {
+      "text": "Co byl Minitel, který měly v 80. letech miliony francouzských domácností a který proslavily i erotické „růžové“ linky?",
+      "answers": ["První kapesní mobil", "Videorekordér na malé kazety", "Terminál francouzské on-line sítě, předchůdce internetu", "Minihotel s hodinovou sazbou"],
+      "correctIndex": 2,
+      "questionSeconds": 15,
+      "answerSeconds": 45
+    },
+    {
+      "text": "Dezert Paris-Brest vznikl na počest cyklistického závodu. Co má připomínat jeho tvar?",
+      "answers": ["Cyklistickou přilbu", "Kolo bicyklu", "Článek řetězu", "Zadek jezdce po 1 200 km"],
+      "correctIndex": 1
+    },
+    {
+      "text": "Louis Pasteur vymyslel pasterizaci kvůli nápoji, který se Francouzům kazil. Kterému?",
+      "answers": ["Vínu", "Mléku", "Kávě", "Minerálce"],
+      "correctIndex": 0
+    }
+  ]
+}

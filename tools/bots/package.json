@@ -1,0 +1,12 @@
+{
+  "name": "kviz-bots",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Simulated quiz host and players for manual testing",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "bin": { "kviz-bots": "bots.mjs" },
+  "dependencies": {
+    "@microsoft/signalr": "11.0.0"
+  }
+}

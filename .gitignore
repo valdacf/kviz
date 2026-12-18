@@ -1,0 +1,13 @@
+.cf-powers/
+.config/
+bin/
+obj/
+node_modules/
+.env
+.vs/
+.idea/
+*.user
+.DS_Store
+tests/e2e/artifacts/
+.playwright-mcp/
+deploy/

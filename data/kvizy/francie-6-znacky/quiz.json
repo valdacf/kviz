@@ -1,0 +1,259 @@
+{
+  "title": "Francie VI: Značky a firmy",
+  "description": "Od mlýnku na pepř po červené podrážky. Co máš doma francouzského a kdo za to může.",
+  "questions": [
+    {
+      "text": "Proč začal výrobce pneumatik Michelin v roce 1900 rozdávat řidičům průvodce po Francii?",
+      "answers": [
+        "Aby měl kam posílat na oběd své obchodní cestující",
+        "Aby lidé víc jezdili autem a dřív ojeli pneumatiky",
+        "Protože mu to nařídilo ministerstvo dopravy",
+        "Aby řidiči při čekání na opravu defektu měli co číst"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "text": "Proč má značka Lacoste v logu krokodýla?",
+      "answers": [
+        "První trička se šila z krokodýlí kůže",
+        "Zakladatel choval krokodýla ve vaně",
+        "Firma začínala prodejem krokodýlích kabelek",
+        "„Krokodýl“ byla přezdívka zakladatele, tenisty Lacosta"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "text": "První obchod Carrefour otevřel v roce 1960 v Annecy a jméno dostal podle místa, kde stál. Co „carrefour“ znamená?",
+      "answers": [
+        "Křižovatka",
+        "Tržnice",
+        "Nádraží",
+        "Čtyři pece"
+      ],
+      "correctIndex": 0,
+      "questionSeconds": 15
+    },
+    {
+      "text": "Co nosí Veselá kráva (La vache qui rit) na obalu sýra jako náušnice?",
+      "answers": [
+        "Kravské zvonce",
+        "Zlaté kruhy po babičce",
+        "Krabičky sýra Veselá kráva",
+        "Kolečka camembertu"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "text": "Kterou kuchyňskou potřebu vyráběli Peugeotové dlouho předtím, než v roce 1889 postavili první auto?",
+      "answers": [
+        "Porcelánové servisy",
+        "Mlýnky na kávu a pepř",
+        "Křišťálové sklenice",
+        "Zátky na šampaňské"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "text": "Čím se v Paříži roku 1854 začal živit Louis Vuitton, když si otevřel vlastní dílnu?",
+      "answers": [
+        "Výrobou cestovních kufrů",
+        "Šitím dámských rukavic",
+        "Výrobou deštníků a slunečníků",
+        "Prodejem map zabloudilým turistům"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "text": "První Decathlon otevřel v roce 1976 kousek od Lille. Podle čeho se obchod jmenuje?",
+      "answers": [
+        "Podle deseti zakladatelů",
+        "Podle řeckého boha sportu Dekathla",
+        "Podle deseti regálů v první prodejně",
+        "Podle desetiboje"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "text": "Která filmová hvězda udělala parfému Chanel N° 5 nejlepší reklamu výrokem, že do postele nosí jen jej?",
+      "answers": [
+        "Brigitte Bardot",
+        "Audrey Hepburn",
+        "Marilyn Monroe",
+        "Louis de Funès"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "text": "Mezi kterými městy začal v září 1981 jezdit s cestujícími první rychlovlak TGV?",
+      "answers": [
+        "Paříž – Lyon",
+        "Paříž – Marseille",
+        "Paříž – Bordeaux",
+        "Paříž – Lille"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "text": "Značka BIC proslula věcmi na jedno použití. Který její výrobek přišel v roce 1950 na trh jako první?",
+      "answers": [
+        "Jednorázovým zapalovačem",
+        "Kuličkovým perem",
+        "Jednorázovým holicím strojkem",
+        "Windsurfingovým prknem"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "text": "Co vyjadřuje „BlaBla“ v názvu služby spolujízdy BlaBlaCar?",
+      "answers": [
+        "Zvuk, který vydává staré auto do kopce",
+        "Iniciály zakladatelů Blanca a Blancharda",
+        "Zkratku „bez laciných aut“",
+        "Jak moc si chce cestující v autě povídat"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "text": "Co znázorňuje dvojitá stříška v logu Citroënu?",
+      "answers": [
+        "Vojenské frčky z první světové války",
+        "Dva alpské štíty",
+        "Šípové ozubení, které André Citroën vyráběl před auty",
+        "Dvě obočí zvednutá nad účtem z autoservisu"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "text": "Šampaňské Veuve Clicquot nese jméno ženy, která v roce 1805 ve 27 letech převzala firmu. Co znamená „veuve“?",
+      "answers": [
+        "Vdova",
+        "Dědička",
+        "Hraběnka",
+        "Tchyně"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "text": "Co vyráběl Thierry Hermès, když si v roce 1837 otevřel v Paříži dílnu?",
+      "answers": [
+        "Hedvábné šátky",
+        "Dámské klobouky",
+        "Rukavice na souboje",
+        "Koňské postroje"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "text": "Ze kterých dvou slov vznikl název pánví Tefal?",
+      "answers": [
+        "Technika + familie",
+        "Teflon + aluminium",
+        "Tereza + Fabien (děti zakladatele)",
+        "Tenká + fantasticky lehká"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "text": "Česká závodnice Eliška Junková ve 20. letech proháněla muže na závodě Targa Florio. Ve vozech které značky?",
+      "answers": [
+        "Delage",
+        "Talbot",
+        "Bugatti",
+        "Laurin & Klement"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "text": "Čím začínal mladý chemik Eugène Schueller, který v roce 1909 založil firmu, z níž vyrostl L’Oréal?",
+      "answers": [
+        "Barvami na vlasy",
+        "Opalovacím krémem",
+        "Rtěnkami",
+        "Voskem na kníry"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "text": "Ve kterém městě se v říjnu 1972 poprvé odlepil od země první Airbus, typ A300?",
+      "answers": [
+        "V Hamburku",
+        "V Paříži",
+        "V Bordeaux",
+        "V Toulouse"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "text": "Čím podle vlastního vyprávění natřel Christian Louboutin podrážku své první „červené“ lodičky?",
+      "answers": [
+        "Červeným vínem od oběda",
+        "Lakem na nehty své asistentky",
+        "Barvou na velikonoční vajíčka",
+        "Rtěnkou své sestry"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "text": "Kde a podle koho vznikla v roce 1919 jogurtová značka Danone?",
+      "answers": [
+        "V Paříži, podle zakladatelovy dcery Danielle",
+        "V Lyonu, podle řeky Dunaj",
+        "V Barceloně, podle zakladatelova syna Daniela",
+        "V Soluni, podle zakladatelovy tchyně Dany"
+      ],
+      "correctIndex": 2,
+      "answerSeconds": 45
+    },
+    {
+      "text": "Čím se pařížské taxíky Renault zapsaly do dějin v září 1914?",
+      "answers": [
+        "Odvezly vojáky na frontu k bitvě na Marně",
+        "Evakuovaly vládu z Paříže do Bordeaux",
+        "Vyhlásily první stávku taxikářů na světě",
+        "Poprvé si zapnuly taxametr už před nástupem"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "text": "Dior v roce 1947 ohromil Paříž první kolekcí. Jakou anglickou přezdívku jí dala šéfredaktorka Harper’s Bazaar?",
+      "answers": [
+        "Total Look",
+        "Little Black Dress",
+        "Oh My God",
+        "New Look"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "text": "Odolné sklenice Duralex ze školních jídelen se jmenují podle latinského rčení. Co to rčení znamená?",
+      "answers": [
+        "Co je tvrdé, to je trvalé",
+        "Tvrdý zákon, ale zákon",
+        "Tvrdé sklo, čisté svědomí",
+        "Kdo vydrží, ten vyhraje"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "text": "Koňakovou firmu Hennessy založil v roce 1765 bývalý důstojník francouzské armády Richard Hennessy. Odkud pocházel?",
+      "answers": [
+        "Ze Skotska",
+        "Z Nizozemska",
+        "Z Irska",
+        "Z Anglie"
+      ],
+      "correctIndex": 2,
+      "questionSeconds": 15
+    },
+    {
+      "text": "Herní firmu Ubisoft založili v roce 1986 v Bretani bratři Guillemotové. Kolik jich bylo?",
+      "answers": [
+        "Dva",
+        "Tři",
+        "Pět",
+        "Sedm"
+      ],
+      "correctIndex": 2
+    }
+  ]
+}

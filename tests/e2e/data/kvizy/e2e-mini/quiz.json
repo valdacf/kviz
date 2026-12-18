@@ -1,0 +1,25 @@
+{
+  "title": "E2E mini",
+  "description": "Tři otázky pro automatický test.",
+  "questions": [
+    {
+      "text": "Kolik je jedna a jedna?",
+      "image": "pixel.png",
+      "answers": ["Jedna", "Dvě", "Tři", "Čtyři"],
+      "correctIndex": 1,
+      "answerSeconds": 4
+    },
+    {
+      "text": "Jakou barvu má pivo?",
+      "answers": ["Modrou", "Zelenou", "Fialovou", "Zlatou"],
+      "correctIndex": 3,
+      "answerSeconds": 4
+    },
+    {
+      "text": "Kolik nohou má pes?",
+      "answers": ["Čtyři", "Tři", "Dvě", "Osm"],
+      "correctIndex": 0,
+      "answerSeconds": 4
+    }
+  ]
+}

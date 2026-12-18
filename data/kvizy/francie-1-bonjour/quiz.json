@@ -1,0 +1,258 @@
+{
+  "title": "Francie I: Bonjour!",
+  "description": "Eiffelovka, croissant a četník. Francie, jak ji zná každý – nebo si to aspoň myslí.",
+  "questions": [
+    {
+      "text": "Eiffelovka měla stát jen dvacet let a pak jít do šrotu. Pro kterou událost ji v Paříži postavili?",
+      "answers": [
+        "Světová výstava 1889",
+        "Olympijské hry 1900",
+        "Korunovace Napoleona III.",
+        "Svatba Gustava Eiffela"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "text": "Co doslova znamená francouzské slovo „croissant“?",
+      "answers": [
+        "Křupavý",
+        "Půlměsíc",
+        "Máslový polštářek",
+        "Ranní hřích"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "text": "Četník ze Saint-Tropez mluví česky líp než francouzsky. Kdo Louise de Funèse nejčastěji a nezaměnitelně daboval?",
+      "answers": [
+        "Vladimír Menšík",
+        "Jiří Sovák",
+        "Karel Gott",
+        "František Filipovský"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "text": "Nejvyšší hora Alp by se česky jmenovala Bílá hora. Jak jí říkají Francouzi?",
+      "answers": [
+        "Mont Ventoux",
+        "Mont-Saint-Michel",
+        "Mont Blanc",
+        "Montmartre"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "text": "Finále MS 2006 bylo posledním zápasem Zinedina Zidana. Čím se s kariérou rozloučil?",
+      "answers": [
+        "Gólem z poloviny hřiště",
+        "Hlavičkou do hrudi Materazziho",
+        "Vlastním gólem v prodloužení",
+        "Polibkem na pleš rozhodčího"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "text": "Francouzi slaví státní svátek 14. července. Co Pařížané toho dne roku 1789 dobyli?",
+      "answers": [
+        "Bastilu",
+        "Versailles",
+        "Louvre",
+        "Moulin Rouge"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "text": "V prosinci 1895 se v pařížském Grand Café poprvé platícím divákům předvedl kinematograf. Čí to byl přístroj?",
+      "answers": [
+        "Bratří Montgolfierů",
+        "Bratří Michelinů",
+        "Bratří Lumièrů",
+        "Bratří Daltonů"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "text": "Amélie z Montmartru chce vytáhnout otce z domu. Co mu proto tajně pošle na cestu kolem světa?",
+      "answers": [
+        "Jeho zlatou rybku",
+        "Jeho plyšového medvídka",
+        "Jeho tchyni",
+        "Jeho zahradního trpaslíka"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "text": "Co udělají dva Francouzi, když si při setkání dají „la bise“?",
+      "answers": [
+        "Políbí se na tváře",
+        "Připijí si pastisem",
+        "Podají si levou ruku",
+        "Vymění si bagety"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "text": "Jean Valjean z Hugových Bídníků skončil na galejích. Co provedl?",
+      "answers": [
+        "Dezertoval z armády",
+        "Padělal bankovky",
+        "Ukradl bochník chleba",
+        "Nezaplatil útratu v bistru"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "text": "Nadzvukový Concorde Francouzi nevyvinuli sami. Se kterou zemí se o něj dělili?",
+      "answers": [
+        "Se Spojenými státy",
+        "S Velkou Británií",
+        "Se západním Německem",
+        "S Monakem"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "text": "Napoleon vyhrál roku 1805 „bitvu tří císařů“ u Austerlitzu. Jak se to město jmenuje česky?",
+      "answers": [
+        "Hradec Králové",
+        "Mikulov",
+        "Rakousy u Turnova",
+        "Slavkov u Brna"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "text": "Francouz řekne „quatre-vingt-dix-neuf“, doslova „čtyři-dvacet-deset-devět“. Které číslo má na mysli?",
+      "answers": [
+        "43",
+        "89",
+        "99",
+        "4 219"
+      ],
+      "correctIndex": 2,
+      "questionSeconds": 15,
+      "answerSeconds": 45
+    },
+    {
+      "text": "Tour de France vymyslel roku 1903 deník tištěný na žlutém papíře, aby zvedl náklad. Který to byl?",
+      "answers": [
+        "L’Auto",
+        "Le Vélo",
+        "Le Figaro",
+        "Le Pedál"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "text": "Kdo hraje ve filmu Nedotknutelní (2011) ošetřovatele Drisse, který ochrnutému boháči vrátí chuť do života?",
+      "answers": [
+        "Jamel Debbouze",
+        "Dany Boon",
+        "Zinedine Zidane",
+        "Omar Sy"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "text": "Francouzský „chlebový dekret“ z roku 1993 chrání tradiční chléb, typicky bagetu. Co se s těstem nikdy nesmí stát?",
+      "answers": [
+        "Nesmí se hníst strojem",
+        "Nesmí se zmrazit",
+        "Nesmí kynout přes noc",
+        "Nesmí ho vidět Angličan"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "text": "Impresionismus se jmenuje podle Monetova obrazu Imprese, východ slunce. Který přístav na něm v mlze vychází?",
+      "answers": [
+        "Marseille",
+        "Honfleur",
+        "Le Havre",
+        "Brněnská přehrada"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "text": "Jak Francouzi přezdívají své pevninské vlasti podle jejího tvaru na mapě?",
+      "answers": [
+        "Šestiúhelník",
+        "Hvězda",
+        "Bota",
+        "Croissant"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "text": "Ve kterém sportu sbíral mladý Jean-Paul Belmondo amatérská vítězství, než dal přednost herectví?",
+      "answers": [
+        "V šermu",
+        "V ragby",
+        "V pétanque",
+        "V boxu"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "text": "Louis Braille zjednodušil dvanáctibodové „noční písmo“ na šest bodů. Kdo to noční písmo vymyslel?",
+      "answers": [
+        "Samuel Morse",
+        "Charles Barbier",
+        "Valentin Haüy",
+        "Kapitán Nemo"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "text": "Apríl je ve Francii „poisson d’avril“. Co se při něm děti snaží nenápadně přilepit lidem na záda?",
+      "answers": [
+        "Papírovou rybu",
+        "Papírového kohouta",
+        "Papírového šneka",
+        "Plátek camembertu"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "text": "Édith Piaf měřila necelý metr padesát a podle toho dostala i jméno. Co „piaf“ v pařížském slangu znamená?",
+      "answers": [
+        "Slavík",
+        "Vrabec",
+        "Skřivan",
+        "Sup"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "text": "Říká se mu Eurotunel, jako by byl jeden. Kolik souběžných tunelů ale pod La Manche ve skutečnosti vede?",
+      "answers": [
+        "Jeden",
+        "Dva",
+        "Tři",
+        "Pět"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "text": "Když v roce 1911 zmizela z Louvru Mona Lisa, policie vyslýchala i jednoho slavného malíře. Kterého?",
+      "answers": [
+        "Henriho Matisse",
+        "Amedea Modiglianiho",
+        "Salvadora Dalího",
+        "Pabla Picassa"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "text": "Marseillaisa se jmenuje po Marseille, ale vznikla jinde. Ve kterém městě ji roku 1792 složil Rouget de Lisle?",
+      "answers": [
+        "Ve Štrasburku",
+        "V Paříži",
+        "V Lyonu",
+        "V Marseille, kde jinde"
+      ],
+      "correctIndex": 0
+    }
+  ]
+}

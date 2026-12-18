@@ -1,0 +1,236 @@
+/* Reset, page base and shared components (docs/02-design.md §2.3, §3). Sizes come from tokens.css. */
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  min-height: 100dvh;
+  font-family: var(--font);
+  font-weight: 500;
+  font-size: var(--fs-m);
+  line-height: 1.3;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(var(--ink) 1px, transparent 1.3px);
+  background-size: 14px 14px;
+  opacity: .06;
+  pointer-events: none;
+}
+
+h1, h2, h3, .title {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+img, svg, canvas { display: block; max-width: 100%; }
+button, input { font: inherit; color: inherit; }
+
+.tabular { font-variant-numeric: tabular-nums; }
+.caps { text-transform: uppercase; letter-spacing: 0.04em; }
+
+/* Button */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5em;
+  padding: .6em 1.2em;
+  border: var(--bw) solid var(--ink);
+  border-radius: var(--r-m);
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  font-family: var(--font);
+  font-weight: 800;
+  font-size: var(--fs-m);
+  line-height: 1.1;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  transition: transform var(--t-fast) var(--ease-out), box-shadow var(--t-fast) var(--ease-out);
+}
+.btn:active:not(:disabled) {
+  transform: translate(var(--press), var(--press));
+  box-shadow: var(--shadow-s);
+}
+.btn:disabled {
+  opacity: .45;
+  box-shadow: none;
+  cursor: default;
+}
+.btn:focus-visible { outline: var(--bw) dashed var(--ink); outline-offset: 4px; }
+.btn--primary { background: var(--pink); color: var(--ink); }
+.btn--ghost { background: var(--paper); color: var(--ink); }
+.btn--danger { background: var(--a1); color: var(--white); }
+
+/* Sticker */
+.sticker {
+  display: inline-block;
+  padding: .2em .6em;
+  border: var(--bw) solid var(--ink);
+  border-radius: var(--r-s);
+  background: var(--pink);
+  color: var(--ink);
+  box-shadow: var(--shadow-s);
+  font-weight: 800;
+  line-height: 1.1;
+}
+.sticker--white { background: var(--white); }
+.sticker--l { transform: rotate(-3deg); }
+.sticker--r { transform: rotate(3deg); }
+
+/* Number in a white ring */
+.num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 1.75em;
+  height: 1.75em;
+  border: var(--bw) solid var(--ink);
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--ink);
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Answer tile */
+.ans {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: .6em;
+  padding: .6em .9em;
+  border: var(--bw) solid var(--ink);
+  border-radius: var(--r-m);
+  box-shadow: var(--shadow);
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: var(--fs-m);
+  text-align: left;
+  transition: transform var(--t-med) var(--ease-pop), opacity var(--t-med) var(--ease-out),
+              filter var(--t-med) var(--ease-out), box-shadow var(--t-fast) var(--ease-out);
+}
+.ans--1 { background: var(--a1); color: var(--a1-fg); }
+.ans--2 { background: var(--a2); color: var(--a2-fg); }
+.ans--3 { background: var(--a3); color: var(--a3-fg); }
+.ans--4 { background: var(--a4); color: var(--a4-fg); }
+button.ans { cursor: pointer; touch-action: manipulation; user-select: none; }
+button.ans:active:not(:disabled) {
+  transform: translate(var(--press), var(--press));
+  box-shadow: var(--shadow-s);
+}
+.ans.is-dim {
+  opacity: .3;
+  filter: grayscale(.6);
+  box-shadow: none;
+}
+.ans.is-correct {
+  transform: scale(1.06) rotate(-1.5deg);
+  animation: pulse 1.2s var(--ease-out) infinite;
+  z-index: 1;
+}
+.ans.is-chosen {
+  box-shadow: inset 0 0 0 4px var(--white), var(--shadow);
+}
+
+/* Avatar */
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 2em;
+  height: 2em;
+  border: var(--bw) solid var(--ink);
+  border-radius: 50%;
+  background: var(--av0);
+  line-height: 1;
+}
+.avatar--0 { background: var(--av0); }
+.avatar--1 { background: var(--av1); }
+.avatar--2 { background: var(--av2); }
+.avatar--3 { background: var(--av3); }
+.avatar--4 { background: var(--av4); }
+.avatar--5 { background: var(--av5); }
+.avatar--6 { background: var(--av6); }
+.avatar--7 { background: var(--av7); }
+.avatar.is-off {
+  filter: grayscale(1);
+  opacity: .5;
+  border-style: dashed;
+}
+
+/* Card */
+.card {
+  position: relative;
+  padding: 1.2em;
+  border: var(--bw) solid var(--ink);
+  border-radius: var(--r-l);
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+
+/* Text input */
+.input {
+  display: block;
+  width: 100%;
+  padding: .55em .8em;
+  border: var(--bw) solid var(--ink);
+  border-radius: var(--r-m);
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--font);
+  font-weight: 600;
+  font-size: var(--fs-l);
+  box-shadow: none;
+  outline: none;
+  transition: box-shadow var(--t-fast) var(--ease-out);
+}
+.input:focus { box-shadow: 5px 5px 0 var(--pink); }
+.stage .input:focus { box-shadow: calc(var(--u) * 0.5) calc(var(--u) * 0.5) 0 var(--pink); }
+
+.pop-in { animation: pop-in var(--t-med) var(--ease-pop) both; }
+.shake { animation: shake 300ms var(--ease-out); }
+
+@keyframes pop-in {
+  from { opacity: 0; transform: scale(.6) rotate(var(--pop-from, -8deg)); }
+  to { opacity: 1; transform: scale(1) rotate(var(--pop-to, 0deg)); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(4px); }
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: var(--shadow); }
+  50% { box-shadow: var(--shadow), 0 0 0 calc(var(--bw) * 2) var(--pink); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+  .sticker--l, .sticker--r { transform: none; }
+  .ans.is-correct { transform: scale(1.06); }
+}

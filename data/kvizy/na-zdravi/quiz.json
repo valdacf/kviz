@@ -1,0 +1,260 @@
+{
+  "title": "Na zdraví!",
+  "description": "Pětadvacet otázek o pivu, víně, tvrdém i kocovině. Střízlivost není podmínkou, jen výhodou.",
+  "questions": [
+    {
+      "text": "Z jaké rostliny se pálí pravá tequila?",
+      "answers": [
+        "Z kaktusu",
+        "Z modré agáve",
+        "Z aloe vera",
+        "Z kukuřice"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "text": "Jak si James Bond objednává své martini?",
+      "answers": [
+        "Míchané, ne protřepané",
+        "S deštníčkem a brčkem",
+        "Na účet Jejího Veličenstva",
+        "Protřepané, ne míchané"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "text": "Které bobule musí v ginu podle evropských pravidel chuťově převládat?",
+      "answers": [
+        "Jalovčinky",
+        "Brusinky",
+        "Rybíz",
+        "Borůvky"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "text": "Světoznámý český chmel Saaz nese německé jméno kterého města?",
+      "answers": [
+        "Rakovník",
+        "Plzeň",
+        "Žatec",
+        "Ústí nad Labem"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "text": "Americký bourbon musí být aspoň z 51 % z jedné obiloviny. Které?",
+      "answers": [
+        "Žito",
+        "Kukuřice",
+        "Ječmen",
+        "Pšenice"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "text": "V roce 1842 uvařil v Plzni první ležák plzeňského typu přistěhovalý bavorský sládek. Jak se jmenoval?",
+      "answers": [
+        "Josef Groll",
+        "Franz Bräuhaus",
+        "Anton Dreher",
+        "Karl Pilsner"
+      ],
+      "correctIndex": 0,
+      "questionSeconds": 15
+    },
+    {
+      "text": "Co tradičně plave v lahvi klasické polské vodky Żubrówka?",
+      "answers": [
+        "Snítka rozmarýnu",
+        "Citronová tráva",
+        "Plátek jablka",
+        "Stéblo zubří trávy"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "text": "Po které bylině dostal absint své jméno?",
+      "answers": [
+        "Anýz",
+        "Máta",
+        "Pelyněk",
+        "Fenykl"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "text": "Lahev šampaňského formátu Nabuchodonozor má 15 litrů. Kolik běžných lahví po 0,75 l to je?",
+      "answers": [
+        "12",
+        "20",
+        "15",
+        "40"
+      ],
+      "correctIndex": 1,
+      "questionSeconds": 15,
+      "answerSeconds": 45
+    },
+    {
+      "text": "Jak zní odborný lékařský název pro kocovinu?",
+      "answers": [
+        "Ebrietas",
+        "Cefalgie",
+        "Alkoholémie",
+        "Veisalgie"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "text": "Která bylinka nesmí chybět v mojitu?",
+      "answers": [
+        "Máta",
+        "Bazalka",
+        "Meduňka",
+        "Petržel z truhlíku"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "text": "Becherovce se říká „třináctý pramen“ kterého lázeňského města?",
+      "answers": [
+        "Mariánské Lázně",
+        "Teplice",
+        "Karlovy Vary",
+        "Luhačovice"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "text": "Jak se v USA za prohibice říkalo tajným barům?",
+      "answers": [
+        "Honky-tonk",
+        "Speakeasy",
+        "Anonymní alkoholici",
+        "Saloon"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "text": "Z čeho se vaří japonské saké?",
+      "answers": [
+        "Z rýže",
+        "Ze sóji",
+        "Z bambusu",
+        "Z wasabi"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "text": "Ve kterém městě si Arthur Guinness roku 1759 pronajal pivovar – rovnou na 9 000 let?",
+      "answers": [
+        "Cork",
+        "Belfast",
+        "Edinburgh",
+        "Dublin"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "text": "Proč se tuzemský rum musel kvůli evropským pravidlům přejmenovat na tuzemák?",
+      "answers": [
+        "Je moc sladký",
+        "Slovo rum si zabrala Kuba",
+        "Není z cukrové třtiny",
+        "Je příliš slabý"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "text": "Co doslova znamená slovo „vodka“?",
+      "answers": [
+        "Vodička",
+        "Ohnivá voda",
+        "Živá voda",
+        "Bramboračka"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "text": "Čemu se v palírnách whisky říká „andělský podíl“?",
+      "answers": [
+        "Spropitnému pro palírníka",
+        "Whisky, která se ze sudu vypaří",
+        "První sklence z nového sudu",
+        "Lahvi odložené pro faráře"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "text": "Bavorský zákon o čistotě piva z roku 1516 povoloval jen tři suroviny: vodu, chmel a…?",
+      "answers": [
+        "Kvasnice",
+        "Pšenici",
+        "Ječmen",
+        "Dobrou náladu"
+      ],
+      "correctIndex": 2,
+      "questionSeconds": 15
+    },
+    {
+      "text": "Čím se v koktejlu Bloody Mary dolévá vodka?",
+      "answers": [
+        "Višňovým džusem",
+        "Červeným vínem",
+        "Kečupem",
+        "Rajčatovou šťávou"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "text": "Jak se říká otevírání šampaňského šavlí?",
+      "answers": [
+        "Sabráž",
+        "Gilotináž",
+        "Dekantace",
+        "Degoržáž"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "text": "Co doslova znamená skandinávský přípitek „skål“?",
+      "answers": [
+        "Zdraví",
+        "Dno",
+        "Mísa",
+        "Ještě jednu"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "text": "Portské víno se jmenuje po přístavu Porto. Ve které zemi leží?",
+      "answers": [
+        "Ve Španělsku",
+        "V Portugalsku",
+        "V Itálii",
+        "Ve Francii"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "text": "Angličané léčí kocovinu „chlupem psa, který vás pokousal“. Co tím myslí?",
+      "answers": [
+        "Studenou sprchu",
+        "Mastnou snídani",
+        "Procházku se psem",
+        "Další skleničku"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "text": "Jak se v české hospodě říká pivu načepovanému skoro jen z pěny?",
+      "answers": [
+        "Mlíko",
+        "Šnyt",
+        "Hladinka",
+        "Kapučíno"
+      ],
+      "correctIndex": 0
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+{
+  "title": "Česko k nevíře",
+  "description": "Bizarní, ale pravdivá fakta o naší kotlině. Kdo neuhodne, platí rundu (doporučení, ne pravidlo).",
+  "questions": [
+    {
+      "text": "Na kterou horu podle pověsti vystoupil praotec Čech?",
+      "answers": [
+        "Sněžka",
+        "Blaník",
+        "Říp",
+        "Petřín"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "text": "Slovo „robot“ poprvé zaznělo ve hře R.U.R. Kdo ji napsal?",
+      "answers": [
+        "Karel Čapek",
+        "Jaroslav Hašek",
+        "Bohumil Hrabal",
+        "Alois Jirásek"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "text": "Co si Krtek pořizuje v úplně prvním filmu o něm?",
+      "answers": [
+        "Autíčko",
+        "Deštník",
+        "Raketu",
+        "Kalhotky"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "text": "Koho musela ČT v roce 2005 vyřadit z ankety Největší Čech, protože vedl, ale nikdy nežil?",
+      "answers": [
+        "Karla Gotta",
+        "Járu Cimrmana",
+        "Dobrého vojáka Švejka",
+        "Krakonoše"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "text": "Ve kterém městě je kostnice, kde visí i lustr z lidských kostí?",
+      "answers": [
+        "Telč",
+        "Český Krumlov",
+        "Kutná Hora",
+        "Kroměříž"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "text": "Která figura na pražském orloji zvoní umíráčkem?",
+      "answers": [
+        "Smrtka",
+        "Turek",
+        "Lakomec",
+        "Kašpárek"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "text": "Trhavina Semtex nese jméno po Semtíně. Ke kterému městu patří?",
+      "answers": [
+        "Ostrava",
+        "Zlín",
+        "Horní Dolní",
+        "Pardubice"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "text": "Z čeho sestrojil Otto Wichterle o Vánocích 1961 doma první stroj na měkké kontaktní čočky?",
+      "answers": [
+        "Ze šicího stroje",
+        "Ze stavebnice Merkur",
+        "Z mlýnku na maso",
+        "Z kolovrátku"
+      ],
+      "correctIndex": 1,
+      "questionSeconds": 15,
+      "answerSeconds": 45
+    },
+    {
+      "text": "Ve kterém městě vymysleli kostkový cukr?",
+      "answers": [
+        "Dačice",
+        "Třeboň",
+        "Litomyšl",
+        "Kocourkov"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "text": "Který československý film jako první získal Oscara za nejlepší cizojazyčný film?",
+      "answers": [
+        "Ostře sledované vlaky",
+        "Kolja",
+        "Hoří, má panenko",
+        "Obchod na korze"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "text": "Na které rostlině objevil Gregor Mendel v brněnském klášteře zákony dědičnosti?",
+      "answers": [
+        "Na chmelu",
+        "Na hrachu",
+        "Na bramborách",
+        "Na konopí"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "text": "Co leze po žižkovském televizním vysílači v Praze?",
+      "answers": [
+        "Obří mravenci",
+        "Horolezci",
+        "Miminka",
+        "Krtečci"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "text": "Americký dolar zdědil jméno po tolaru. Podle kterého českého města se tolar jmenuje?",
+      "answers": [
+        "Jáchymov",
+        "Kutná Hora",
+        "Příbram",
+        "Stříbro"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "text": "V kolik hodin se v Brně na Petrově tradičně zvoní poledne?",
+      "answers": [
+        "Ve 12:00",
+        "V 11:00",
+        "Ve 13:00",
+        "Až se zvoník vzbudí"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "text": "Co se ve zlínském Baťově mrakodrapu ukrývá v jednom z výtahů?",
+      "answers": [
+        "Prodejna bot",
+        "Holičství",
+        "Kaple",
+        "Ředitelská kancelář"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "text": "Lesník Josef Ressel z Chrudimi se proslavil vynálezem, který s lesem nesouvisí. Kterým?",
+      "answers": [
+        "Parní lokomotiva",
+        "Padák",
+        "Lodní šroub",
+        "Zavírací špendlík"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "text": "Ze které divadelní hry pochází česká hymna Kde domov můj?",
+      "answers": [
+        "Strakonický dudák",
+        "Fidlovačka",
+        "Naši furianti",
+        "Dobytí severního pólu"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "text": "Ve kterém městě se vyrábějí pravé olomoucké tvarůžky?",
+      "answers": [
+        "V Lošticích",
+        "V Olomouci",
+        "V Prostějově",
+        "V Syrovicích"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "text": "Kterou trať běžel Emil Zátopek na olympiádě v Helsinkách 1952 poprvé v životě – a stejně vyhrál?",
+      "answers": [
+        "5 000 metrů",
+        "10 000 metrů",
+        "Maraton",
+        "Štafetu 4 × 400 m"
+      ],
+      "correctIndex": 2,
+      "questionSeconds": 15
+    },
+    {
+      "text": "Co roku 1907 rozdělil do čtyř skupin český psychiatr Jan Janský?",
+      "answers": [
+        "Lidské povahy",
+        "Kocoviny",
+        "Duševní poruchy",
+        "Lidskou krev"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "text": "Čím začínala v roce 1895 mladoboleslavská firma Laurin & Klement, pozdější Škoda?",
+      "answers": [
+        "Šicími stroji",
+        "Jízdními koly",
+        "Kočáry",
+        "Trakaři"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "text": "Kdo slavný se roku 1856 narodil v moravském Příboře?",
+      "answers": [
+        "Gustav Mahler",
+        "Franz Kafka",
+        "Sigmund Freud",
+        "Arnold Schwarzenegger"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "text": "Co hlídá průchod nejužší pražskou uličkou na Malé Straně?",
+      "answers": [
+        "Semafor pro chodce",
+        "Strážník s píšťalkou",
+        "Závora na mince",
+        "Zvonec na provázku"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "text": "Kněz Prokop Diviš postavil roku 1754 u Znojma „povětrnostní stroj“. Jak se mu dnes obvykle říká?",
+      "answers": [
+        "Větrný mlýn",
+        "Barometr",
+        "Klimatizace",
+        "Bleskosvod"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "text": "Za co dostal Jaroslav Heyrovský v roce 1959 Nobelovu cenu za chemii?",
+      "answers": [
+        "Za objev vitaminu C",
+        "Za polarografii",
+        "Za Semtex",
+        "Za silon"
+      ],
+      "correctIndex": 1
+    }
+  ]
+}

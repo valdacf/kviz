@@ -1,0 +1,11 @@
+**/bin
+**/obj
+.git
+.cf-powers
+docs
+tests
+tools
+data
+deploy
+node_modules
+.env

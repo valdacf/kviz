@@ -1,0 +1,262 @@
+{
+  "title": "Francie III: Vive la révolution!",
+  "description": "Gilotina, rebelové a skandály. Francouzi se bouří rádi a často – tady zjistíš proč.",
+  "questions": [
+    {
+      "text": "Čím se u šneků po burgundsku tradičně plní ulity – samozřejmě kromě šneka?",
+      "answers": [
+        "Dijonskou hořčicí",
+        "Česnekovým máslem s petrželkou",
+        "Burgundským vínem",
+        "Kečupem, aby šnek nebyl vidět"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "text": "Ve kterém městě byla roku 1431 upálena Jana z Arku?",
+      "answers": [
+        "V Orléansu",
+        "V Remeši",
+        "V Arku, kde jinde",
+        "V Rouenu"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "text": "Co nosilo elektronické duo Daft Punk na veřejnosti na hlavě, aby mu nebylo vidět do tváře?",
+      "answers": [
+        "Robotické helmy",
+        "Napudrované paruky",
+        "Benátské masky",
+        "Barety s anténou"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "text": "Kylian Mbappé dal v 19 letech gól ve finále MS 2018. Který jediný teenager to dokázal před ním?",
+      "answers": [
+        "Diego Maradona",
+        "Ronaldo",
+        "Pelé",
+        "Jaromír Jágr"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "text": "Kdo režíroval sci-fi Pátý element s Brucem Willisem a Millou Jovovich?",
+      "answers": [
+        "Ridley Scott",
+        "Luc Besson",
+        "Jean-Pierre Jeunet",
+        "Zdeněk Troška"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "text": "Která jednotka se zrodila za Velké francouzské revoluce jako desetimiliontina vzdálenosti od severního pólu k rovníku?",
+      "answers": [
+        "Metr",
+        "Kilogram",
+        "Litr",
+        "Loket"
+      ],
+      "correctIndex": 0,
+      "questionSeconds": 15
+    },
+    {
+      "text": "Občanství které země přijal Gérard Depardieu v roce 2013 uprostřed sporu o francouzské daně?",
+      "answers": [
+        "Monako",
+        "Švýcarsko",
+        "Rusko",
+        "Vatikán"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "text": "Co je vyobrazeno na vlajce Korsiky?",
+      "answers": [
+        "Zlatý lev s mečem",
+        "Tři včely na modrém poli",
+        "Koza ve slunečních brýlích",
+        "Černá hlava Maura s bílou páskou"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "text": "Čím je ve skutečnosti „Fontána“, slavné dílo Marcela Duchampa z roku 1917?",
+      "answers": [
+        "Umyvadlem",
+        "Bidetem",
+        "Pisoárem",
+        "Zahradní hadicí"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "text": "Koho poslali bratři Montgolfierové v září 1783 ve Versailles do vzduchu jako první živou posádku balonu?",
+      "answers": [
+        "Ovci, kachnu a kohouta",
+        "Dva trestance z Bastily",
+        "Kočku, psa a papouška",
+        "Nejlehčího z královských lokajů"
+      ],
+      "correctIndex": 0,
+      "questionSeconds": 15
+    },
+    {
+      "text": "Kterou květinu si Francouzi 1. května dávají pro štěstí?",
+      "answers": [
+        "Levanduli",
+        "Pampelišku",
+        "Umělou růži z pouti",
+        "Konvalinku"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "text": "Odkud generál Charles de Gaulle 18. června 1940 rozhlasem vyzval Francouze, aby pokračovali v boji?",
+      "answers": [
+        "Z Alžíru",
+        "Z Londýna",
+        "Z Brazzaville",
+        "Z lázní Vichy"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "text": "Čím šokoval fotbalista Éric Cantona v lednu 1995 při zápase na hřišti Crystal Palace?",
+      "answers": [
+        "Kopl diváka ve stylu kung-fu",
+        "Ukousl soupeři kus ucha",
+        "Dal gól rukou a tvrdil, že boží",
+        "Odešel v poločase na pivo"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "text": "Francouzskému toastu říkají Francouzi „pain perdu“. Co to doslova znamená?",
+      "answers": [
+        "Opilý chléb",
+        "Chudý chléb",
+        "Ztracený chléb",
+        "Chléb na kocovinu"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "text": "Kdo si ve filmu Fantomas z roku 1964 zahrál hned dvě role – Fantomase i novináře Fandora?",
+      "answers": [
+        "Louis de Funès",
+        "Jean-Paul Belmondo",
+        "Alain Delon",
+        "Jean Marais"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "text": "Se kterou zemí má Francie nejdelší pozemní hranici? Pozor, počítají se i zámořská území.",
+      "answers": [
+        "Se Španělskem",
+        "S Brazílií",
+        "S Belgií",
+        "S Monakem"
+      ],
+      "correctIndex": 1,
+      "answerSeconds": 45
+    },
+    {
+      "text": "Ve kterém roce dopadla ve Francii čepel gilotiny při popravě naposledy?",
+      "answers": [
+        "1871",
+        "1918",
+        "1939",
+        "1977"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "text": "Co udělal filozof Jean-Paul Sartre v roce 1964 s Nobelovou cenou za literaturu?",
+      "answers": [
+        "Odmítl ji",
+        "Prodal ji v aukci",
+        "Věnoval ji Simone de Beauvoir",
+        "Zapomněl ji v kavárně"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "text": "Herec Jean Reno se narodil jako Juan Moreno španělským rodičům. Ve kterém městě?",
+      "answers": [
+        "V Seville",
+        "V Marseille",
+        "V Casablance",
+        "V Leónu, jak jinak"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "text": "Z jakého francouzského výrazu vzniklo mezinárodní tísňové volání „Mayday“?",
+      "answers": [
+        "„Mes dieux“ – mí bohové",
+        "„M’aider“ – pomozte mi",
+        "„Mal de mer“ – mořská nemoc",
+        "„Merde“ – no, to je průšvih"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "text": "Lékař René Laennec se roku 1816 ostýchal přiložit ucho na hruď mladé pacientky. Z čeho si narychlo vyrobil první stetoskop?",
+      "answers": [
+        "Z plechového trychtýře",
+        "Z vydlabané bagety",
+        "Z kravského rohu",
+        "Ze srolovaného papíru"
+      ],
+      "correctIndex": 3,
+      "questionSeconds": 15
+    },
+    {
+      "text": "Podle francouzské pověry nosí chleba vzhůru nohama smůlu. Komu podle legendy pekaři takhle obrácený bochník odkládali?",
+      "answers": [
+        "Katovi",
+        "Výběrčímu daní",
+        "Hrobníkovi",
+        "Vlastní tchyni"
+      ],
+      "correctIndex": 0,
+      "questionSeconds": 15
+    },
+    {
+      "text": "Pod kupolí které pařížské stavby zavěsil Léon Foucault roku 1851 kyvadlo, aby veřejnosti předvedl, že se Země otáčí?",
+      "answers": [
+        "Notre-Dame",
+        "Invalidovna",
+        "Panthéon",
+        "Moulin Rouge"
+      ],
+      "correctIndex": 2,
+      "questionSeconds": 15
+    },
+    {
+      "text": "Kolik dní měl týden ve francouzském revolučním kalendáři?",
+      "answers": [
+        "Pět",
+        "Deset",
+        "Osm",
+        "Sedm, jen bez pondělí"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "text": "Jakou funkci má francouzský prezident z titulu svého úřadu v sousední Andoře?",
+      "answers": [
+        "Spolukníže",
+        "Čestný předseda vlády",
+        "Nejvyšší soudce",
+        "Král lyžařských vleků"
+      ],
+      "correctIndex": 0
+    }
+  ]
+}

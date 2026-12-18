@@ -1,0 +1,86 @@
+/* Design tokens (docs/02-design.md §2). Mobile values on :root, TV values under .stage. */
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url(/fonts/bricolage-grotesque-latin-ext-wght-normal.woff2) format("woff2-variations");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url(/fonts/bricolage-grotesque-latin-wght-normal.woff2) format("woff2-variations");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+:root {
+  --paper: #FFF3D6;
+  --paper-2: #FBE2AC;
+  --ink: #1A1814;
+  --ink-soft: #5E574B;
+  --white: #FFFFFF;
+  --pink: #FF5FA2;
+  --gold: #FFB400;
+
+  --a1: #F0432B;
+  --a1-fg: #FFFFFF;
+  --a2: #2456E6;
+  --a2-fg: #FFFFFF;
+  --a3: #8B3DE0;
+  --a3-fg: #FFFFFF;
+  --a4: #0E9F6E;
+  --a4-fg: #FFFFFF;
+
+  --av0: #FFC9D9;
+  --av1: #C6E2FF;
+  --av2: #FFE59A;
+  --av3: #BFEFD8;
+  --av4: #E2D0FF;
+  --av5: #FFD3AE;
+  --av6: #CFEFF5;
+  --av7: #E4EBB8;
+
+  --font: "Bricolage Grotesque", system-ui, sans-serif;
+  --fs-s: 14px;
+  --fs-m: 18px;
+  --fs-l: 24px;
+  --fs-xl: 36px;
+  --fs-xxl: 64px;
+
+  --bw: 3px;
+  --r-s: 10px;
+  --r-m: 18px;
+  --r-l: 28px;
+  --shadow: 5px 5px 0 var(--ink);
+  --shadow-s: 2px 2px 0 var(--ink);
+  --press: 3px;
+
+  --ease-pop: cubic-bezier(.34,1.56,.64,1);
+  --ease-out: cubic-bezier(.2,.8,.2,1);
+  --t-fast: 120ms;
+  --t-med: 280ms;
+  --t-slow: 600ms;
+}
+
+/* 16:9 TV canvas: 1u = 1 % of the canvas width (02-design.md §4.1). */
+.stage {
+  --u: min(1vw, 1.7778vh);
+  --bw: calc(var(--u) * 0.3);
+  --r-s: calc(var(--u) * 0.8);
+  --r-m: calc(var(--u) * 1.4);
+  --r-l: calc(var(--u) * 2.2);
+  --shadow: calc(var(--u) * 0.5) calc(var(--u) * 0.5) 0 var(--ink);
+  --shadow-s: calc(var(--u) * 0.2) calc(var(--u) * 0.2) 0 var(--ink);
+  --press: calc(var(--u) * 0.3);
+  /* Mapped to the TV sizes in 02-design.md §2.2 so components scale with the canvas. */
+  --fs-s: calc(var(--u) * 1.4);
+  --fs-m: calc(var(--u) * 2.2);
+  --fs-l: calc(var(--u) * 2.9);
+  --fs-xl: calc(var(--u) * 3.6);
+  --fs-xxl: calc(var(--u) * 6);
+}

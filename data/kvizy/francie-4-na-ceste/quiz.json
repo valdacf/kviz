@@ -1,0 +1,259 @@
+{
+  "title": "Francie IV: Tour po Francii",
+  "description": "Od Normandie po Provence bez dálniční známky. Sbal bagetu, jedeme.",
+  "questions": [
+    {
+      "text": "Mont-Saint-Michel v Normandii je ostrovem jen občas. Co ho čas od času odřízne od pevniny?",
+      "answers": [
+        "Zvednutý padací most",
+        "Stávka převozníků",
+        "Velký příliv",
+        "Jarní tání ledovců"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "text": "Ratatouille není jen krysa z animáku. Z čeho se tohle provensálské jídlo vaří?",
+      "answers": [
+        "Z dušené zeleniny",
+        "Z hovězího na červeném víně",
+        "Z ryb a mořských plodů",
+        "Z toho, co zbylo po krysách"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "text": "Co se ve městě Le Mans jezdí už od roku 1923?",
+      "answers": [
+        "Mistrovství světa v rallye",
+        "Dostihy přes vinice",
+        "Etapa Tour de France v protisměru",
+        "Čtyřiadvacetihodinový závod aut"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "text": "V komedii Návštěvníci (1993) se rytíř Godefroy se sluhou propadnou časem do současnosti. Z kterého století jsou?",
+      "answers": [
+        "Z 5. století",
+        "Z 12. století",
+        "Z 17. století",
+        "Z minulého úterý"
+      ],
+      "correctIndex": 1,
+      "questionSeconds": 15
+    },
+    {
+      "text": "Jules Verne, rodák z Nantes, poslal Philease Fogga na cestu kolem světa. Na kolik dní zněla sázka?",
+      "answers": [
+        "Na 40 dní",
+        "Na 80 dní",
+        "Na 100 dní",
+        "Na dobu neurčitou"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "text": "Ve kterém kraji se 6. června 1944, v Den D, vylodili Spojenci?",
+      "answers": [
+        "V Normandii",
+        "V Bretani",
+        "V Provence",
+        "Na Azurovém pobřeží, kvůli počasí"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "text": "Komedie z roku 1972, která proslavila Pierra Richarda, se jmenuje Velký blondýn… s čím?",
+      "answers": [
+        "S hnědým kufrem",
+        "S cizí manželkou",
+        "Se zlatým zubem",
+        "S černou botou"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "text": "Která řeka je nejdelší ve Francii a proslavily ji zámky na jejích březích?",
+      "answers": [
+        "Seina",
+        "Rhôna",
+        "Loira",
+        "Vltava"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "text": "Na víno je v Normandii zima, a tak se tam pálí calvados. Z čeho?",
+      "answers": [
+        "Z jablečného cidru",
+        "Z vinných hroznů",
+        "Ze švestek",
+        "Z mořských řas"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "text": "Jacques-Yves Cousteau nebyl jen pán v červené čepici. Co v roce 1943 vyvinul spolu s inženýrem Émilem Gagnanem?",
+      "answers": [
+        "Batyskaf",
+        "Potápěčský zvon",
+        "Nepromokavou červenou čepici",
+        "Akvalung"
+      ],
+      "correctIndex": 3,
+      "questionSeconds": 15
+    },
+    {
+      "text": "Anglickým a americkým dětem nosí za vypadlý zub odměnu zoubková víla. Kdo ji nosí ve Francii?",
+      "answers": [
+        "Zubatý skřítek",
+        "Myška",
+        "Svatý Mikuláš",
+        "Zubař s výčitkami svědomí"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "text": "Kdo ve 14. století skoro sedmdesát let sídlil v Avignonu místo v Římě?",
+      "answers": [
+        "Římští císaři",
+        "Templáři",
+        "Papežové",
+        "Italská fotbalová reprezentace"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "text": "Cyklistické klasice Paříž–Roubaix se říká Peklo severu. Jakou trofej si odveze vítěz?",
+      "answers": [
+        "Dlažební kostku",
+        "Zlaté řídítko",
+        "Bronzový ráfek",
+        "Poukaz k ortopedovi"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "text": "Ve kterém provensálském městě sáhl Vincent van Gogh v prosinci 1888 břitvou na vlastní ucho?",
+      "answers": [
+        "V Avignonu",
+        "V Aix-en-Provence",
+        "V Cannes na festivalu",
+        "V Arles"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "text": "Marseille je starší, než vypadá. Kdo ji kolem roku 600 př. n. l. založil?",
+      "answers": [
+        "Římané",
+        "Řekové",
+        "Féničané",
+        "Vikingové na dovolené"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "text": "V komedii Vítejte u Ch’tisů (2008) je vedoucí pošty z Provence za trest přeložen. Kam?",
+      "answers": [
+        "Na Korsiku",
+        "Do Alsaska",
+        "Na daleký sever Francie",
+        "Na maják uprostřed Atlantiku"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "text": "Viadukt Millau patří k nejvyšším mostům světa. Který britský architekt mu dal podobu?",
+      "answers": [
+        "Richard Rogers",
+        "Zaha Hadid",
+        "Bořek Stavitel",
+        "Norman Foster"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "text": "Co ti přinesou, když si v marseilleském přístavu objednáš bouillabaisse?",
+      "answers": [
+        "Rybí polévku",
+        "Hovězí guláš na víně",
+        "Zapečené brambory se sýrem",
+        "Rvačku s číšníkem"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "text": "Juliette Binoche má doma Oscara. Za který film ho dostala?",
+      "answers": [
+        "Čokoláda",
+        "Tři barvy: Modrá",
+        "Anglický pacient",
+        "Francouzský pacient"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "text": "Podle města Carcassonne se jmenuje slavná desková hra. Čím je skutečné Carcassonne proslulé?",
+      "answers": [
+        "Gotickou katedrálou s nejvyšší věží",
+        "Středověkými hradbami s desítkami věží",
+        "Největším kasinem ve Francii",
+        "Továrnou na dřevěné panáčky"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "text": "Sébastien Loeb je devítinásobný mistr světa v rallye. Kterému sportu se věnoval, než sedl za volant?",
+      "answers": [
+        "Sjezdovému lyžování",
+        "Judu",
+        "Šachu, kvůli rychlosti",
+        "Sportovní gymnastice"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "text": "Lyonský žakárový stav z roku 1804 se pokládá za předchůdce počítačů. Čím se na něm řídil vzor látky?",
+      "answers": [
+        "Děrnými štítky",
+        "Válečkem z hracího strojku",
+        "Parním regulátorem",
+        "Křikem mistra"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "text": "Prohrát v pétanque 13 : 0 je ostuda s tradicí. Co musí poražení podle zvyku udělat?",
+      "answers": [
+        "Vyleštit soupeřům koule",
+        "Odevzdat koule a rok nehrát",
+        "Políbit zadek Fanny – obrázku nebo sošky",
+        "Skočit oblečení do přístavu"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "text": "Kdo v září 1940 objevil jeskyni Lascaux s pravěkými malbami?",
+      "answers": [
+        "Němečtí vojáci při hledání úkrytu",
+        "Čtyři dospívající kluci",
+        "Farář na houbách",
+        "Vinař hledající chladný sklep"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "text": "Canal du Midi spolu s Garonnou propojil dvě moře, aby lodě nemusely obeplouvat Španělsko. Která?",
+      "answers": [
+        "Loiru s Rhônou",
+        "Lamanšský průliv se Středozemním mořem",
+        "Dva vinné sklepy v Toulouse",
+        "Atlantik se Středozemním mořem"
+      ],
+      "correctIndex": 3,
+      "questionSeconds": 15
+    }
+  ]
+}
