@@ -1,5 +1,5 @@
 // Question reading, answering and reveal (02-design.md §4.5–§4.7).
-import { el, avatarEl } from '../../shared/ui.js';
+import { el, avatarEl, shapeEl } from '../../shared/ui.js';
 import { remainingMs, progress } from '../../shared/clock.js';
 import * as sound from '../sound.js';
 import { createFuse, questionSizeClass, answerSizeClass, plural, zFor } from '../util.js';
@@ -122,7 +122,7 @@ export function createRound(state) {
     const head = el('div', { class: ['round__stage', media && 'has-media'] }, questionText(q), media);
     const closed = el('div', { class: 'round__closed' },
       [1, 2, 3, 4].map((n) => el('div', { class: `ans ans--${n} round__closedtile` },
-        el('span', { class: 'num', text: n }), el('span', { text: '???' }))));
+        shapeEl(n - 1), el('span', { text: '???' }))));
     root.append(fuse.el, head, closed);
     return { el: root, tick: (s) => fuse.tick(s), update() {} };
   }
@@ -145,7 +145,7 @@ export function createRound(state) {
   const tiles = el('div', { class: 'round__tiles' }, answers.map((text, i) => {
     const correct = revealing && q.correctIndex === i;
     const children = [
-      el('span', { class: 'num', text: i + 1 }),
+      shapeEl(i),
       el('span', { class: ['ans-text', answerSizeClass(text)], text }),
     ];
     if (revealing) {

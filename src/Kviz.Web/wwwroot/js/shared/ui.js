@@ -33,3 +33,18 @@ export function avatarEl(player, sizeClass) {
     text: AVATARS[i],
   });
 }
+
+const SHAPES = [
+  ['křížek', '<path d="M5 5 L19 19 M19 5 L5 19"/>'],
+  ['kolečko', '<circle cx="12" cy="12" r="7.5"/>'],
+  ['čtvereček', '<rect x="5" y="5" width="14" height="14"/>'],
+  ['trojúhelník', '<path d="M12 4 L20.5 19 H3.5 Z"/>'],
+];
+
+// Answer marker: a shape instead of 1–4, so numeric answers do not clash with the label.
+export function shapeEl(index) {
+  const [label, path] = SHAPES[index];
+  const node = el('span', { class: 'num shape', attrs: { role: 'img', 'aria-label': label } });
+  node.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${path}</svg>`;
+  return node;
+}

@@ -1,6 +1,6 @@
 // Player screens. Every builder returns { root, update(state, ctx) }; the shell in main.js
 // rebuilds a screen only when its key changes and calls update() for every state.
-import { el, formatPoints, avatarEl, AVATARS } from '/js/shared/ui.js';
+import { el, formatPoints, avatarEl, AVATARS, shapeEl } from '/js/shared/ui.js';
 import { remainingMs, progress } from '/js/shared/clock.js';
 import { confetti } from '/js/shared/confetti.js';
 
@@ -57,7 +57,7 @@ function me(state) {
 
 function colorTile(question, index) {
   return el('div', { class: `ans ans--${index + 1} tile` },
-    el('span', { class: 'num', text: index + 1 }),
+    shapeEl(index),
     el('span', { class: 'ans-text', text: question.answers?.[index] ?? '' }));
 }
 
@@ -191,7 +191,7 @@ export function buildAnswering(ctx) {
     const b = el('button', {
       class: `ans ans--${i + 1} answer-btn`, dataset: { testid: 'answer-btn', index: i },
       attrs: { type: 'button' },
-    }, el('span', { class: 'num', text: i + 1 }), text);
+    }, shapeEl(i), text);
     b.addEventListener('pointerdown', (e) => { if (e.isPrimary !== false) ctx.onAnswer(i); });
     b.addEventListener('click', () => ctx.onAnswer(i));
     return { b, text };

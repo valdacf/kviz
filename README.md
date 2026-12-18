@@ -102,7 +102,7 @@ Kvíz = složka `data/kvizy/<slug>/` se souborem `quiz.json` (UTF-8) a voliteln�
 | `questions` | ano | 1–50 otázek |
 | `text` | ano | max. 200 znaků |
 | `answers` | ano | přesně 4, každá 1–60 znaků; pořadí se nemíchá |
-| `correctIndex` | ano | 0–3, index do `answers` (0 = tlačítko „1“) |
+| `correctIndex` | ano | 0–3, index do `answers` (0 = křížek, 1 = kolečko, 2 = čtvereček, 3 = trojúhelník) |
 | `image` | ne | soubor ve složce kvízu, `.jpg .jpeg .png .webp .gif` |
 | `questionSeconds`, `answerSeconds` | ne | 1–600, jinak default z konfigurace |
 
