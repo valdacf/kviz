@@ -1,0 +1,66 @@
+{
+  "title": "TEST",
+  "description": "Rychlý testovací kvíz s pěti otázkami na vyzkoušení apky. Kdo tady chybuje, ten testuje špatné odpovědi.",
+  "questions": [
+    {
+      "text": "Kolik je 2 + 2?",
+      "answers": [
+        "4",
+        "5",
+        "22",
+        "Ryba"
+      ],
+      "correctIndex": 0,
+      "questionSeconds": 5,
+      "answerSeconds": 15
+    },
+    {
+      "text": "Jaké je hlavní město Česka?",
+      "answers": [
+        "Brno",
+        "Praha",
+        "Vídeň",
+        "Kocourkov"
+      ],
+      "correctIndex": 1,
+      "questionSeconds": 5,
+      "answerSeconds": 15
+    },
+    {
+      "text": "Jakou barvu má obloha za jasného dne?",
+      "answers": [
+        "Zelenou",
+        "Růžovou",
+        "Modrou",
+        "Kostkovanou"
+      ],
+      "correctIndex": 2,
+      "questionSeconds": 5,
+      "answerSeconds": 15
+    },
+    {
+      "text": "Kolik nohou má pes?",
+      "answers": [
+        "Dvě",
+        "Osm",
+        "Žádnou",
+        "Čtyři"
+      ],
+      "correctIndex": 3,
+      "questionSeconds": 5,
+      "answerSeconds": 15
+    },
+    {
+      "text": "Které zvíře dělá „mňau“?",
+      "answers": [
+        "Kráva",
+        "Kočka",
+        "Kapr",
+        "Žirafa"
+      ],
+      "correctIndex": 1,
+      "questionSeconds": 5,
+      "answerSeconds": 15
+    }
+  ]
+}
