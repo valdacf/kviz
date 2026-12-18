@@ -48,7 +48,7 @@ Kvízy jsou bind mount `./data` -> `/app/data` jen pro čtení. Kontejner nebě�
   - Port 9170 nevystavuj mimo proxy: kdo se dostane přímo na aplikaci, může si `CF-Connecting-IP` podvrhnout.
 - **Adresa pro hráče**: QR v lobby se skládá z adresy, přes kterou admin otevřel `/admin`. Admin stránku tedy otevírej přes veřejnou adresu, ne přes `localhost`.
 - **Health check**: `GET` nebo `HEAD /healthz` -> `200 ok`. Hodí se pro monitoring i pro healthcheck proxy.
-- **Cache**: stránky a statické soubory jdou s `Cache-Control: no-cache`, takže nová verze se k mobilům dostane bez tvrdého reloadu. Obrázky kvízů (`/media/...`) se cachují na hodinu.
+- **Cache**: stránky jdou s `Cache-Control: no-cache`. Server do nich při každém načtení doplní k CSS a JS `?v=<hash obsahu>` a přidá import mapu, která verzuje i importy JS modulů. Verzované adresy mají `max-age` na rok a `immutable`. Po deployi se tak změní adresy změněných souborů a mobily dostanou novou verzi bez tvrdého reloadu, i když proxy přepisuje `max-age` (Cloudflare Browser Cache TTL). Obrázky kvízů (`/media/...`) se cachují na hodinu.
 
 ## Přidání kvízu
 

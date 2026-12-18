@@ -1,4 +1,5 @@
 using Kviz.Web.Api;
+using Kviz.Web.Assets;
 using Kviz.Web.Contracts;
 using Kviz.Web.Game;
 using Kviz.Web.Hubs;
@@ -34,10 +35,12 @@ app.Use((ctx, next) =>
     return next(ctx);
 });
 
-// no-cache = always revalidate, so a redeploy reaches phones without a hard reload.
+// Pages link assets with ?v=<content hash>, so those URLs never change content. Unversioned
+// URLs revalidate; a proxy that rewrites max-age (Cloudflare Browser Cache TTL) cannot pin them.
 app.UseStaticFiles(new StaticFileOptions
 {
-    OnPrepareResponse = ctx => ctx.Context.Response.Headers.CacheControl = "no-cache",
+    OnPrepareResponse = ctx => ctx.Context.Response.Headers.CacheControl =
+        ctx.Context.Request.Query.ContainsKey("v") ? AssetVersions.ImmutableCacheControl : "no-cache",
 });
 
 var webRoot = app.Environment.WebRootFileProvider;
@@ -47,7 +50,8 @@ IResult Page(HttpContext ctx, string file)
     ctx.Response.Headers.CacheControl = "no-cache";
     var info = webRoot.GetFileInfo(file);
     if (!info.Exists || info.PhysicalPath is null) return Results.NotFound();
-    return Results.File(info.PhysicalPath, "text/html; charset=utf-8");
+    var html = AssetVersions.Rewrite(File.ReadAllText(info.PhysicalPath), webRoot);
+    return Results.Content(html, "text/html; charset=utf-8");
 }
 
 // HEAD too, so `curl -I` and uptime probes get the same headers as GET.
