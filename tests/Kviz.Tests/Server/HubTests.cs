@@ -169,6 +169,7 @@ public sealed class HubTests : IAsyncLifetime
             Assert.Equal(2, pepaReveal.GetProperty("round").GetArrayLength());
 
             Assert.True((await admin.Invoke<OpResultDto>("AdminSkip")).Ok);
+            if (index == 1) break; // the last reveal goes straight to the podium
             var scores = await admin.NextPhase("scores", index);
             _app.AdvanceToDeadline(scores.Deadline());
         }

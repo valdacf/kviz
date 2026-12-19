@@ -455,7 +455,7 @@ Vzorce: `01-zadani.md` §4. `BasePoints` ořezává `elapsed` do `[0, limit]`.
 | `Answer` | fáze `answering` (jinak `bad_phase`), `questionIndex` sedí (jinak `stale_question`), `choice` 0–3 (jinak `bad_choice`), hráč ještě neodpověděl (jinak `already_answered`); neznámé spojení -> `not_attached` | uloží volbu a čas přijetí; pokud **existuje aspoň jeden připojený hráč a všichni připojení odpověděli** -> rovnou `reveal`; jinak publish |
 | časovač / `Skip` v `answering` | | -> `reveal` |
 | vstup do `reveal` | | vyhodnocení kola: pro každého hráče `previousRank`, body dle `Scoring` (`elapsed = ReceivedAt − PhaseStartedAt` fáze answering, `limit` = délka fáze answering), aktualizace `Total`/`Streak`/`BestStreak`/`CorrectCount`, přepočet `Rank`, `AnswerCounts`; uloží `LastRound`; deadline = teď + `RevealSeconds`; publish |
-| časovač / `Skip` v `reveal` | | -> `scores`, deadline = teď + `ScoresSeconds`; publish |
+| časovač / `Skip` v `reveal` | | je další otázka: -> `scores`, deadline = teď + `ScoresSeconds`; publish. Po poslední otázce rovnou -> `finished` |
 | časovač / `Skip` v `scores` | | je další otázka: `QuestionIndex++`, -> `question`; jinak -> `finished` |
 | `FinishNow` | fáze `question`/`answering`/`reveal`/`scores` | -> `finished` bez vyhodnocení rozehrané otázky; zruší časovač; publish |
 | vstup do `finished` | | deadline null, `question` null, `round` null; publish |

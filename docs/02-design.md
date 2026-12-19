@@ -443,7 +443,7 @@ Správně:
 │   Na Janu ti chybí   │  hráč těsně nade mnou a rozdíl bodů;
 │   188 bodů.          │  pro 1. místo: „Vedeš! Nezakřikni to.“
 │                      │
-│  Další otázka za 6…  │  po poslední otázce: „Vyhlášení za 6…“
+│  Další otázka za 6…  │
 └──────────────────────┘
 ```
 

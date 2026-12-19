@@ -15,8 +15,8 @@ Party kvíz pro až 8 hráčů. Moderátor pouští hru na televizi nebo projekt
    - **otázka** (10 s) – jen text otázky, případně obrázek;
    - **odpovídání** (30 s) – 4 možnosti, na mobilu velká tlačítka 2×2; končí dřív, když odpoví všichni připojení;
    - **odhalení** (3 s) – správná odpověď a rozložení hlasů;
-   - **průběžné skóre** (10 s) – body za kolo a celkové pořadí.
-5. Po poslední otázce finále s pódiem. Tlačítko „Domů“ hru zavře.
+   - **průběžné skóre** (10 s) – body za kolo a celkové pořadí; po poslední otázce se vynechá.
+5. Po odhalení poslední odpovědi rovnou finále s pódiem. Tlačítko „Domů“ hru zavře.
 
 Moderátor může fázi přeskočit (tlačítko „Dál“ nebo mezerník) nebo hru ukončit předčasně. `F` přepíná celou obrazovku, `M` zvuk. Když se hráči zamkne mobil nebo spadne wifi, po návratu naskočí zpátky se stejným skóre.
 

@@ -216,9 +216,12 @@ public sealed class GameEngine
             case Phases.Answering:
                 EnterReveal(s);
                 break;
-            case Phases.Reveal:
+            case Phases.Reveal when s.QuestionIndex + 1 < s.Quiz.Questions.Count:
                 SetPhase(s, Phases.Scores, _options.ScoresSeconds);
                 Publish(s);
+                break;
+            case Phases.Reveal:
+                EnterFinished(s);
                 break;
             case Phases.Scores when s.QuestionIndex + 1 < s.Quiz.Questions.Count:
                 s.QuestionIndex++;

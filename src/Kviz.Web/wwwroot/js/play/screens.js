@@ -307,8 +307,7 @@ export function buildScores() {
     const s = cur.state;
     if (!s) return;
     const sec = Math.ceil(remainingMs(s.deadline) / 1000);
-    const last = s.question.index >= s.quiz.questionCount - 1;
-    next.textContent = `${last ? 'Vyhlášení' : 'Další otázka'} za ${sec}…`;
+    next.textContent = `Další otázka za ${sec}…`;
   });
   return {
     root: el('div', { class: 'center scores' }, ring, el('p', { class: 'small', text: 'místo' }), change,

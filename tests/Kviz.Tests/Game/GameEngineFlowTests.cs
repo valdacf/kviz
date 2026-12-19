@@ -41,9 +41,7 @@ public sealed class GameEngineFlowTests
         h.Advance(30);
         AssertPhase(h, Phases.Reveal, t0 + 93_000, t0 + 96_000);
         h.Advance(3);
-        AssertPhase(h, Phases.Scores, t0 + 96_000, t0 + 106_000);
-        h.Advance(10);
-        AssertPhase(h, Phases.Finished, t0 + 106_000, null);
+        AssertPhase(h, Phases.Finished, t0 + 96_000, null);
         Assert.Null(h.Admin.Question);
         Assert.Null(h.Admin.Round);
 
@@ -88,8 +86,6 @@ public sealed class GameEngineFlowTests
         h.Advance(4);
         Assert.Equal(t0 + 7_000, h.Admin.Deadline);
         h.Advance(1);
-        Assert.Equal(t0 + 12_000, h.Admin.Deadline);
-        h.Advance(5);
         Assert.Equal(Phases.Finished, h.Phase);
     }
 
@@ -230,9 +226,6 @@ public sealed class GameEngineFlowTests
         Assert.Equal(Phases.Reveal, h.Phase);
         Assert.NotNull(h.Admin.Round);
         Assert.Equal(h.NowMs + 3_000, h.Admin.Deadline);
-        h.Ok(h.Engine.Skip());
-        Assert.Equal(Phases.Scores, h.Phase);
-        Assert.Equal(h.NowMs + 10_000, h.Admin.Deadline);
         h.Ok(h.Engine.Skip());
         Assert.Equal(Phases.Finished, h.Phase);
         Assert.Equal(ErrorCodes.BadPhase, h.Engine.Skip().Error);
