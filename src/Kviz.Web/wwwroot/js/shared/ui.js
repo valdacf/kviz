@@ -35,10 +35,10 @@ export function avatarEl(player, sizeClass) {
 }
 
 const SHAPES = [
-  ['křížek', '<path d="M5 5 L19 19 M19 5 L5 19"/>'],
-  ['kolečko', '<circle cx="12" cy="12" r="7.5"/>'],
-  ['čtvereček', '<rect x="5" y="5" width="14" height="14"/>'],
-  ['trojúhelník', '<path d="M12 4 L20.5 19 H3.5 Z"/>'],
+  ['křížek', '<path class="shape__stroke" d="M5 5 L19 19 M19 5 L5 19"/>'],
+  ['kolečko', '<circle cx="12" cy="12" r="8.5"/>'],
+  ['čtvereček', '<rect x="4.5" y="4.5" width="15" height="15" rx="1.5"/>'],
+  ['trojúhelník', '<path d="M12 3.5 L21 19.5 H3 Z"/>'],
 ];
 
 // Answer marker: a shape instead of 1–4, so numeric answers do not clash with the label.
