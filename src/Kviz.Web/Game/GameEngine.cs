@@ -8,6 +8,8 @@ namespace Kviz.Web.Game;
 public sealed class GameEngine
 {
     private const string Alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    // Letters only, no I or O: players type the code from a TV across the room.
+    private const string CodeAlphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ";
     private const int NicknameMaxLength = 16;
 
     private readonly object _gate = new();
@@ -31,7 +33,7 @@ public sealed class GameEngine
         lock (_gate)
         {
             if (_session is not null) return OpResult.Fail(ErrorCodes.SessionExists);
-            _session = new Session(RandomNumberGenerator.GetString(Alphabet, 8), quiz, Now);
+            _session = new Session(RandomNumberGenerator.GetString(CodeAlphabet, 4), quiz, Now);
             Publish(_session);
             return OpResult.Success;
         }

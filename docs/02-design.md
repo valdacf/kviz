@@ -459,7 +459,7 @@ Správně:
 
 ### 5.10 Landing `/`
 
-- Logo, pole na 8místný kód (velká písmena, automaticky uppercase), tlačítko „Připojit“ -> `/run/{CODE}`. Dole nenápadný odkaz „Jsem kvízmaster“ -> `/admin`.
+- Logo, pole na 4písmenný kód (jen písmena, automaticky uppercase), tlačítko „Připojit“ -> `/run/{CODE}`. Dole nenápadný odkaz „Jsem kvízmaster“ -> `/admin`.
 
 ## 6. Přístupnost a robustnost
 

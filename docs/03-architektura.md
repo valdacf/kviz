@@ -430,7 +430,7 @@ Vzorce: `01-zadani.md` §4. `BasePoints` ořezává `elapsed` do `[0, limit]`.
 
 - `Session`: `Code`, `Quiz`, `Phase`, `QuestionIndex`, `PhaseStartedAt`, `Deadline`, `List<Player> Players`, `PhaseToken` (int), `LastRound` (`List<RoundResult>?`), `AnswerCounts`.
 - `Player`: `Id`, `Secret`, `Nickname`, `Avatar`, `JoinOrder`, `Total`, `Streak`, `BestStreak`, `CorrectCount`, `HashSet<string> Connections`, `Answer?` (`Choice`, `ReceivedAt`).
-- Kód session: 8 znaků z abecedy **`ABCDEFGHJKLMNPQRSTUVWXYZ23456789`** (bez `I`, `O`, `0`, `1`), `RandomNumberGenerator.GetString`. `playerId`: 8 znaků ze stejné abecedy. `secret`: 32 hex znaků (`RandomNumberGenerator.GetHexString(32, lowercase: true)`).
+- Kód session: 4 velká písmena z abecedy **`ABCDEFGHJKLMNPQRSTUVWXYZ`** (bez `I` a `O`), `RandomNumberGenerator.GetString`. `playerId`: 8 znaků z abecedy `ABCDEFGHJKLMNPQRSTUVWXYZ23456789` (bez `I`, `O`, `0`, `1`). `secret`: 32 hex znaků (`RandomNumberGenerator.GetHexString(32, lowercase: true)`).
 
 ### 8.3 Vlákna a časovače
 

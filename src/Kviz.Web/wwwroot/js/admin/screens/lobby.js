@@ -21,8 +21,7 @@ export function createLobby(state, { invoke }) {
   renderQr(qr, url);
 
   const code = el('span', { class: 'lobby__code', dataset: { testid: 'lobby-code' } },
-    el('span', { text: state.code.slice(0, 4) }),
-    el('span', { text: state.code.slice(4) }));
+    el('span', { text: state.code }));
 
   const left = el('section', { class: 'lobby__left' },
     el('div', { class: 'card lobby__qrcard' }, qr),

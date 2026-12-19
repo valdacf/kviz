@@ -1,6 +1,6 @@
-// Landing page: enter the 8-character game code and go to /run/{CODE}.
-const ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-const CODE_LENGTH = 8;
+// Landing page: enter the 4-letter game code and go to /run/{CODE}.
+const ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+const CODE_LENGTH = 4;
 
 const form = document.getElementById('landing-form');
 const input = document.getElementById('code');
@@ -22,7 +22,7 @@ form.addEventListener('submit', (e) => {
   e.preventDefault();
   const code = clean(input.value);
   if (code.length !== CODE_LENGTH) {
-    error.textContent = 'Kód má 8 znaků.';
+    error.textContent = 'Kód má 4 písmena.';
     error.hidden = false;
     return;
   }

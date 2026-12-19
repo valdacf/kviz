@@ -463,7 +463,7 @@ public sealed class GameEngineFlowTests
     public void CreateSession_issues_a_code_from_the_alphabet()
     {
         var h = new GameHarness().WithSession();
-        Assert.Matches("^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{8}$", h.Code);
+        Assert.Matches("^[ABCDEFGHJKLMNPQRSTUVWXYZ]{4}$", h.Code);
         Assert.Equal(new QuizInfo("testovaci", "Testovací kvíz", 2), h.Admin.Quiz);
         Assert.Equal(Phases.Lobby, h.Publisher.Last.Admin.Phase);
     }

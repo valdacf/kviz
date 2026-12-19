@@ -9,7 +9,7 @@ Party kvíz pro až 8 hráčů. Moderátor pouští hru na televizi nebo projekt
 ## Jak se hraje
 
 1. Moderátor otevře `/admin` na počítači připojeném k TV a přihlásí se admin tokenem.
-2. Na dashboardu vybere kvíz a spustí ho. Vznikne hra s 8znakovým kódem, na TV je adresa `…/run/<KÓD>` a QR kód.
+2. Na dashboardu vybere kvíz a spustí ho. Vznikne hra se 4písmenným kódem, na TV je adresa `…/run/<KÓD>` a QR kód.
 3. Hráči naskenují QR (nebo otevřou `/` a zadají kód), vyplní přezdívku a čekají v lobby. Max. 8 hráčů, další se dají připojit i během hry.
 4. Moderátor dá START. Každá otázka pak běží sama:
    - **otázka** (10 s) – jen text otázky, případně obrázek;
