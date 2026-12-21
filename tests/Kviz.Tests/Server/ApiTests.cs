@@ -2,6 +2,8 @@ using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using Kviz.Web.Contracts;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace Kviz.Tests.Server;
 
@@ -142,7 +144,7 @@ public sealed class QuizStoreTests : IDisposable
         var quiz = await Single("platny");
 
         Assert.Equal(
-            """{"slug":"platny","title":"Platný kvíz","description":"Popis","questionCount":3,"valid":true,"error":null}""",
+            """{"slug":"platny","title":"Platný kvíz","description":"Popis","questionCount":3,"languages":["cs"],"valid":true,"error":null}""",
             quiz.GetRawText());
     }
 
@@ -163,6 +165,124 @@ public sealed class QuizStoreTests : IDisposable
 
         Assert.True(quiz.GetProperty("valid").GetBoolean(), quiz.GetProperty("error").GetString());
         Assert.Equal("", quiz.GetProperty("description").GetString());
+    }
+
+    private const string BilingualJson = """
+        {
+          "title": "Test CZ/EN",
+          "languages": ["cs", "en"],
+          "questions": [
+            {
+              "text": { "cs": "Kolik je 2 + 2?", "en": "What is 2 + 2?" },
+              "answers": [{ "cs": "Tři", "en": "Three" }, "4", { "cs": "Pět", "en": "Five" }, { "cs": "Nula", "en": "Zero" }],
+              "correctIndex": 1
+            }
+          ]
+        }
+        """;
+
+    [Fact]
+    public async Task Bilingual_quiz_is_valid_and_lists_its_languages()
+    {
+        _app.WriteQuiz("dvojjazycny", BilingualJson);
+
+        var quiz = await Single("dvojjazycny");
+
+        Assert.True(quiz.GetProperty("valid").GetBoolean(), quiz.GetProperty("error").GetString());
+        Assert.Equal("""["cs","en"]""", quiz.GetProperty("languages").GetRawText());
+    }
+
+    [Theory]
+    [InlineData("""{ "cs": "Kolik je 2 + 2?" }""", "Otázka 1: text nemá překlad „en“.")]
+    [InlineData("""{ "cs": "Kolik je 2 + 2?", "en": "" }""", "Otázka 1: text (en) musí mít 1 až 200 znaků.")]
+    [InlineData("""{ "cs": "A", "en": "B", "de": "C" }""", "Otázka 1: text má jazyk „de“, který kvíz nemá v languages.")]
+    public async Task Bilingual_text_needs_every_language(string text, string error)
+    {
+        _app.WriteQuiz("preklad", BilingualJson.Replace("""{ "cs": "Kolik je 2 + 2?", "en": "What is 2 + 2?" }""", text));
+
+        Assert.Equal(error, (await Single("preklad")).GetProperty("error").GetString());
+    }
+
+    [Fact]
+    public async Task Bilingual_answer_needs_every_language()
+    {
+        _app.WriteQuiz("odpoved", BilingualJson.Replace("""{ "cs": "Pět", "en": "Five" }""", """{ "cs": "Pět" }"""));
+
+        Assert.Equal("Otázka 1: odpověď 3 nemá překlad „en“.", (await Single("odpoved")).GetProperty("error").GetString());
+    }
+
+    [Theory]
+    [InlineData("""["cs", "en", "de"]""", "Kvíz může mít nejvýš 2 jazyky (languages).")]
+    [InlineData("""["cs", "cs"]""", "Jazyky (languages) se nesmí opakovat.")]
+    [InlineData("""["Czech"]""", "Jazyk „Czech“ musí být dvoupísmenný kód, třeba cs nebo en.")]
+    [InlineData("""[]""", "Seznam jazyků (languages) je prázdný.")]
+    public async Task Languages_must_be_valid(string languages, string error)
+    {
+        _app.WriteQuiz("jazyky", BilingualJson.Replace("""["cs", "en"]""", languages));
+
+        Assert.Equal(error, (await Single("jazyky")).GetProperty("error").GetString());
+    }
+
+    [Fact]
+    public async Task Object_text_in_a_monolingual_quiz_is_rejected()
+    {
+        var json = ServerApp.QuizJson();
+        json["questions"]![1]!["text"] = new JsonObject { ["cs"] = "Ahoj" };
+        _app.WriteQuiz("objekt", json);
+
+        Assert.Equal("Otázka 2: text má jazyk „cs“, ale kvíz nemá languages.",
+            (await Single("objekt")).GetProperty("error").GetString());
+    }
+
+    [Fact]
+    public async Task Bilingual_quiz_loads_primary_text_and_translations()
+    {
+        _app.WriteQuiz("dvojjazycny", BilingualJson);
+
+        var q = _app.Services.GetRequiredService<IQuizStore>().Load("dvojjazycny")!.Questions[0];
+
+        Assert.Equal("Kolik je 2 + 2?", q.Text);
+        Assert.Equal(["Tři", "4", "Pět", "Nula"], q.Answers);
+        Assert.Equal("What is 2 + 2?", q.Translations!["en"].Text);
+        Assert.Equal(["Three", "4", "Five", "Zero"], q.Translations["en"].Answers);
+    }
+
+    private const string YesNoJson = """
+        {
+          "title": "Ano, nebo ne",
+          "languages": ["cs", "en"],
+          "questions": [
+            { "type": "yesno", "text": { "cs": "Je Praha hlavní město?", "en": "Is Prague the capital?" }, "correct": true },
+            { "type": "yesno", "text": { "cs": "Je Brno u moře?", "en": "Is Brno by the sea?" }, "correct": false }
+          ]
+        }
+        """;
+
+    [Fact]
+    public async Task Yes_no_question_gets_no_and_yes_answers_in_every_language()
+    {
+        _app.WriteQuiz("anone", YesNoJson);
+
+        Assert.True((await Single("anone")).GetProperty("valid").GetBoolean());
+        var quiz = _app.Services.GetRequiredService<IQuizStore>().Load("anone")!;
+        var yes = quiz.Questions[0];
+        Assert.Equal(QuestionKinds.YesNo, yes.Kind);
+        Assert.Equal(["NE", "ANO"], yes.Answers);
+        Assert.Equal(1, yes.CorrectIndex);
+        Assert.Equal(["NO", "YES"], yes.Translations!["en"].Answers);
+        Assert.Equal(0, quiz.Questions[1].CorrectIndex);
+    }
+
+    [Theory]
+    [InlineData("""{ "type": "yesno", "text": "Q?" }""", "Otázka 1: chybí správná odpověď (correct: true nebo false).")]
+    [InlineData("""{ "type": "yesno", "text": "Q?", "correct": true, "answers": ["A","B","C","D"] }""", "Otázka 1: otázka typu yesno nemá answers ani correctIndex.")]
+    [InlineData("""{ "type": "slider", "text": "Q?", "correct": true }""", "Otázka 1: neznámý typ „slider“ (povolené choice, yesno).")]
+    [InlineData("""{ "text": "Q?", "answers": ["A","B","C","D"], "correctIndex": 0, "correct": true }""", "Otázka 1: correct patří jen k otázce typu yesno.")]
+    public async Task Yes_no_rules(string question, string error)
+    {
+        _app.WriteQuiz("anone", $$"""{ "title": "X", "questions": [ {{question}} ] }""");
+
+        Assert.Equal(error, (await Single("anone")).GetProperty("error").GetString());
     }
 
     public static TheoryData<string> Violations() =>

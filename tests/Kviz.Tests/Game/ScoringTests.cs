@@ -6,41 +6,6 @@ public sealed class ScoringTests
 {
     private static readonly TimeSpan Limit30 = TimeSpan.FromSeconds(30);
 
-    // Rows of the example table in 01-zadani.md §4.3 (limit 30 s); wrong or missing answers score 0 without Scoring.
-    [Theory]
-    [InlineData(3000, 1, 90, 0, 90)]
-    [InlineData(15000, 2, 50, 50, 75)]
-    [InlineData(28500, 3, 10, 100, 20)]
-    [InlineData(6000, 4, 80, 200, 240)]
-    [InlineData(900, 1, 97, 0, 97)]
-    [InlineData(12400, 2, 59, 50, 89)]
-    public void Example_table_rows(int elapsedMs, int streak, int expectedBase, int expectedBonus, int expectedPoints)
-    {
-        var basePoints = Scoring.BasePoints(TimeSpan.FromMilliseconds(elapsedMs), Limit30);
-
-        Assert.Equal(expectedBase, basePoints);
-        Assert.Equal(expectedBonus, Scoring.BonusPercent(streak));
-        Assert.Equal(expectedPoints, Scoring.Points(basePoints, streak));
-    }
-
-    [Fact]
-    public void Example_table_totals_add_up()
-    {
-        int[] points =
-        [
-            Scoring.Points(Scoring.BasePoints(TimeSpan.FromSeconds(3), Limit30), 1),
-            Scoring.Points(Scoring.BasePoints(TimeSpan.FromSeconds(15), Limit30), 2),
-            Scoring.Points(Scoring.BasePoints(TimeSpan.FromSeconds(28.5), Limit30), 3),
-            Scoring.Points(Scoring.BasePoints(TimeSpan.FromSeconds(6), Limit30), 4),
-            0,
-            Scoring.Points(Scoring.BasePoints(TimeSpan.FromSeconds(0.9), Limit30), 1),
-            Scoring.Points(Scoring.BasePoints(TimeSpan.FromSeconds(12.4), Limit30), 2),
-            0,
-        ];
-
-        Assert.Equal(611, points.Sum());
-    }
-
     [Theory]
     [InlineData(0, 100)]
     [InlineData(30000, 10)]
@@ -62,26 +27,31 @@ public sealed class ScoringTests
         Assert.Equal(99, Scoring.BasePoints(TimeSpan.FromMilliseconds(15), TimeSpan.FromSeconds(1)));
     }
 
+    // A one-off bonus of 10 points per streak length, paid at streak 3 and at every multiple of 5.
     [Theory]
     [InlineData(0, 0)]
     [InlineData(1, 0)]
-    [InlineData(2, 50)]
-    [InlineData(3, 100)]
-    [InlineData(4, 200)]
-    [InlineData(5, 300)]
-    [InlineData(10, 800)]
-    public void BonusPercent_by_streak(int streak, int expected)
+    [InlineData(2, 0)]
+    [InlineData(3, 30)]
+    [InlineData(4, 0)]
+    [InlineData(5, 50)]
+    [InlineData(6, 0)]
+    [InlineData(9, 0)]
+    [InlineData(10, 100)]
+    [InlineData(15, 150)]
+    [InlineData(20, 200)]
+    [InlineData(25, 250)]
+    public void StreakBonus_by_streak(int streak, int expected)
     {
-        Assert.Equal(expected, Scoring.BonusPercent(streak));
+        Assert.Equal(expected, Scoring.StreakBonus(streak));
     }
 
     [Theory]
-    [InlineData(59, 2, 89)]
-    [InlineData(11, 2, 17)]
-    [InlineData(100, 1, 100)]
-    [InlineData(100, 10, 900)]
-    [InlineData(0, 5, 0)]
-    public void Points_round_half_up(int basePoints, int streak, int expected)
+    [InlineData(59, 1, 59)]
+    [InlineData(59, 3, 89)]
+    [InlineData(100, 4, 100)]
+    [InlineData(10, 10, 110)]
+    public void Points_add_the_streak_bonus_to_the_base(int basePoints, int streak, int expected)
     {
         Assert.Equal(expected, Scoring.Points(basePoints, streak));
     }

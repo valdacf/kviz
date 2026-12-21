@@ -261,7 +261,7 @@ public sealed class GameEngine
                 var basePoints = Scoring.BasePoints(answer.ReceivedAt - s.PhaseStartedAt, s.AnswerLimit);
                 var points = Scoring.Points(basePoints, player.Streak);
                 player.Total += points;
-                scored.Add((player, true, basePoints, Scoring.BonusPercent(player.Streak), points));
+                scored.Add((player, true, basePoints, Scoring.StreakBonus(player.Streak), points));
             }
             else
             {
@@ -353,7 +353,10 @@ public sealed class GameEngine
                 q.Image is null ? null : $"/media/{s.Quiz.Slug}/{q.Image}",
                 s.Phase == Phases.Question ? null : q.Answers,
                 revealed ? q.CorrectIndex : null,
-                revealed ? s.AnswerCounts : null);
+                revealed ? s.AnswerCounts : null,
+                q.Translations?.ToDictionary(t => t.Key, t => new LocalizedQuestionView(
+                    t.Value.Text, s.Phase == Phases.Question ? null : t.Value.Answers)),
+                q.Kind);
         }
 
         var meView = me is null
@@ -361,7 +364,7 @@ public sealed class GameEngine
             : new MeView(me.Id, me.Nickname, me.Avatar, HasAnswers(s.Phase) ? me.Answer?.Choice : null);
 
         return new GameState(seq, Now.ToUnixTimeMilliseconds(), s.Phase, s.Code,
-            new QuizInfo(s.Quiz.Slug, s.Quiz.Title, s.Quiz.Questions.Count),
+            new QuizInfo(s.Quiz.Slug, s.Quiz.Title, s.Quiz.Questions.Count, s.Quiz.Languages),
             s.PhaseStartedAt.ToUnixTimeMilliseconds(), s.Deadline?.ToUnixTimeMilliseconds(),
             players, question, revealed ? s.LastRound : null, meView);
     }

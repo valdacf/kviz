@@ -7,8 +7,8 @@ public sealed class AdminOptions
 
 public sealed class GameOptions
 {
-    // The UI has exactly 8 player slots and 8 score rows, so this is not configurable.
-    public const int MaxPlayers = 8;
+    // The TV lobby grows its grid in steps 8 -> 16 -> 32 -> 64 slots, so this is not configurable.
+    public const int MaxPlayers = 64;
 
     public int QuestionSeconds { get; set; } = 10;
     public int AnswerSeconds { get; set; } = 30;

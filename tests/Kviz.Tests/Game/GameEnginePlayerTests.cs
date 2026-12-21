@@ -107,16 +107,16 @@ public sealed class GameEnginePlayerTests
     }
 
     [Fact]
-    public void Ninth_player_gets_game_full_but_takeover_still_works()
+    public void Player_65_gets_game_full_but_takeover_still_works()
     {
         var h = new GameHarness().WithSession();
-        for (var i = 1; i <= 8; i++) h.Join("Hrac" + i);
-        Assert.Equal(new JoinResult(false, ErrorCodes.GameFull, null, null), h.Engine.Join(h.Code, "Devaty", "c9"));
+        for (var i = 1; i <= 64; i++) h.Join("Hrac" + i);
+        Assert.Equal(new JoinResult(false, ErrorCodes.GameFull, null, null), h.Engine.Join(h.Code, "Navic", "c9"));
         Assert.Equal(ErrorCodes.NicknameTaken, h.Engine.Join(h.Code, "Hrac3", "c9").Error);
 
         h.Engine.ConnectionClosed("conn-Hrac3");
         Assert.True(h.Engine.Join(h.Code, "hrac3", "c9").Ok);
-        Assert.Equal(8, h.Admin.Players.Count);
+        Assert.Equal(64, h.Admin.Players.Count);
     }
 
     [Fact]

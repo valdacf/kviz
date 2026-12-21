@@ -169,7 +169,7 @@ public sealed class GameEngineFlowTests
         h.Ok(h.Engine.Answer("conn-Pepa", 1, 1));
         Assert.Equal(Phases.Reveal, h.Phase);
         round = h.Admin.Round!;
-        Assert.Equal(new RoundResult(a, 1, true, 50, 50, 75, 2, 165, 1, 1), round[0]);
+        Assert.Equal(new RoundResult(a, 1, true, 50, 0, 50, 2, 140, 1, 1), round[0]);
         Assert.Equal(new RoundResult(b, 1, true, 100, 0, 100, 1, 100, 2, 2), round[1]);
 
         // Round 3: Pepa wrong, Jana correct at 0 s.
@@ -177,11 +177,11 @@ public sealed class GameEngineFlowTests
         h.Ok(h.Engine.Answer("conn-Pepa", 2, 0));
         h.Ok(h.Engine.Answer("conn-Jana", 2, 2));
         round = h.Admin.Round!;
-        Assert.Equal(new RoundResult(a, 0, false, 0, 0, 0, 0, 165, 2, 1), round[0]);
-        Assert.Equal(new RoundResult(b, 2, true, 100, 50, 150, 2, 250, 1, 2), round[1]);
+        Assert.Equal(new RoundResult(a, 0, false, 0, 0, 0, 0, 140, 2, 1), round[0]);
+        Assert.Equal(new RoundResult(b, 2, true, 100, 0, 100, 2, 200, 1, 2), round[1]);
 
-        Assert.Equal(new PlayerInfo(a, "Pepa", 0, true, true, 165, 2, 0, 2, 2), h.Player(a));
-        Assert.Equal(new PlayerInfo(b, "Jana", 1, true, true, 250, 1, 2, 2, 2), h.Player(b));
+        Assert.Equal(new PlayerInfo(a, "Pepa", 0, true, true, 140, 2, 0, 2, 2), h.Player(a));
+        Assert.Equal(new PlayerInfo(b, "Jana", 1, true, true, 200, 1, 2, 2, 2), h.Player(b));
         Assert.Equal([1, 0, 1, 0], h.Admin.Question!.AnswerCounts);
 
         // Round 4: nobody answers -> Jana's streak resets.
@@ -189,7 +189,7 @@ public sealed class GameEngineFlowTests
         Assert.Equal(Phases.Reveal, h.Phase);
         Assert.Equal(0, h.Player(b).Streak);
         Assert.Equal(2, h.Player(b).BestStreak);
-        Assert.Equal(250, h.Player(b).Total);
+        Assert.Equal(200, h.Player(b).Total);
     }
 
     [Fact]
@@ -272,13 +272,13 @@ public sealed class GameEngineFlowTests
         h.Advance(3 + 10 + 10);
         Assert.Equal(Phases.Answering, h.Phase);
         var before = h.Player(a);
-        Assert.Equal(250, before.Total);
+        Assert.Equal(200, before.Total);
 
         h.Ok(h.Engine.Answer("conn-Pepa", 2, 2));
         Assert.Equal(Phases.Reveal, h.Phase);
         h.Ok(h.Engine.FinishNow());
         Assert.Equal(Phases.Finished, h.Phase);
-        Assert.Equal(450, h.Player(a).Total);
+        Assert.Equal(330, h.Player(a).Total); // third correct in a row: 100 + streak bonus 30
     }
 
     [Fact]
@@ -457,7 +457,7 @@ public sealed class GameEngineFlowTests
     {
         var h = new GameHarness().WithSession();
         Assert.Matches("^[ABCDEFGHJKLMNPQRSTUVWXYZ]{4}$", h.Code);
-        Assert.Equal(new QuizInfo("testovaci", "Testovací kvíz", 2), h.Admin.Quiz);
+        Assert.Equivalent(new QuizInfo("testovaci", "Testovací kvíz", 2, ["cs"]), h.Admin.Quiz);
         Assert.Equal(Phases.Lobby, h.Publisher.Last.Admin.Phase);
     }
 }

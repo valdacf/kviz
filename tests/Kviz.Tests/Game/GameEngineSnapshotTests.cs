@@ -137,9 +137,9 @@ public sealed class GameEngineSnapshotTests
         var h = new GameHarness().WithSession();
         h.Join("Pepa");
         h.Ok(h.Engine.Start());
-        Assert.Equal(new QuestionView(0, "Otázka 1", "/media/testovaci/obrazek.jpg", null, null, null), h.Admin.Question);
+        Assert.Equal(new QuestionView(0, "Otázka 1", "/media/testovaci/obrazek.jpg", null, null, null, null, QuestionKinds.Choice), h.Admin.Question);
         for (var i = 0; i < 4; i++) h.Ok(h.Engine.Skip());
-        Assert.Equal(new QuestionView(1, "Otázka 2", null, null, null, null), h.Admin.Question);
+        Assert.Equal(new QuestionView(1, "Otázka 2", null, null, null, null, null, QuestionKinds.Choice), h.Admin.Question);
     }
 
     [Fact]

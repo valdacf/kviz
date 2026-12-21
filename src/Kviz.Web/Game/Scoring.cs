@@ -14,7 +14,7 @@ public static class Scoring
         return (int)Math.Max(10, rounded);
     }
 
-    public static int BonusPercent(int streak) => streak <= 1 ? 0 : streak == 2 ? 50 : 100 * (streak - 2);
+    public static int StreakBonus(int streak) => streak == 3 || (streak >= 5 && streak % 5 == 0) ? 10 * streak : 0;
 
-    public static int Points(int basePoints, int streak) => (basePoints * (100 + BonusPercent(streak)) + 50) / 100;
+    public static int Points(int basePoints, int streak) => basePoints + StreakBonus(streak);
 }
