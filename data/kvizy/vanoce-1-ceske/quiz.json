@@ -1,0 +1,230 @@
+{
+  "title": "Vánoce I: České Vánoce / Czech Christmas",
+  "description": "Kapr ve vaně, Ježíšek místo Santy a zlaté prasátko pro vytrvalé. / A carp in the bathtub, Baby Jesus instead of Santa and a golden piglet for those who last.",
+  "languages": ["cs", "en"],
+  "questions": [
+    {
+      "text": {
+        "cs": "Kdo nosí českým dětem na Štědrý večer dárky pod stromeček?",
+        "en": "Who brings Czech children their presents on Christmas Eve?"
+      },
+      "answers": [
+        "Santa Claus",
+        { "cs": "Ježíšek", "en": "Ježíšek (Baby Jesus)" },
+        { "cs": "Svatý Mikuláš", "en": "St Nicholas" },
+        { "cs": "Kapr z vany", "en": "The carp from the bathtub" }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "text": {
+        "cs": "Kapr je štědrovečerní klasika. Co z něj si Češi dávají pod talíř a pak do peněženky, aby se jich držely peníze?",
+        "en": "Carp is the classic Czech Christmas Eve dinner. Which part of it goes under the plate, and later into the wallet, to attract money?"
+      },
+      "answers": [
+        { "cs": "Ploutev", "en": "A fin" },
+        { "cs": "Kost", "en": "A bone" },
+        { "cs": "Oko", "en": "An eye" },
+        { "cs": "Šupinu", "en": "A scale" }
+      ],
+      "correctIndex": 3,
+      "questionSeconds": 15
+    },
+    {
+      "type": "yesno",
+      "text": {
+        "cs": "Mikuláš s čertem a andělem obchází české děti na Štědrý večer, 24. prosince.",
+        "en": "St Nicholas (Mikuláš), with a devil and an angel in tow, visits Czech children on Christmas Eve, 24 December."
+      },
+      "correct": false
+    },
+    {
+      "text": {
+        "cs": "Štědrý den býval dnem půstu. Co prý večer uvidí ten, kdo do večeře nic nesní?",
+        "en": "Christmas Eve used to be a day of fasting. What are Czech kids told they will see if they eat nothing until dinner?"
+      },
+      "answers": [
+        { "cs": "Zlaté prasátko", "en": "A golden piglet" },
+        { "cs": "Stříbrného kapra", "en": "A silver carp" },
+        { "cs": "Bílého jelena", "en": "A white stag" },
+        { "cs": "Ježíška osobně", "en": "Ježíšek in person" }
+      ],
+      "correctIndex": 0,
+      "questionSeconds": 15
+    },
+    {
+      "text": {
+        "cs": "Po večeři se rozkrojí jablko napříč. Co věští, když jádřinec vytvoří pěknou hvězdičku?",
+        "en": "After dinner, Czechs cut an apple in half crosswise. What does a neat star in the core foretell?"
+      },
+      "answers": [
+        { "cs": "Brzkou svatbu", "en": "A wedding soon" },
+        { "cs": "Tuhou zimu", "en": "A harsh winter" },
+        { "cs": "Zdraví po celý rok", "en": "A healthy year ahead" },
+        { "cs": "Dalekou cestu", "en": "A long journey" }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "text": {
+        "cs": "„Barborky“ se řežou 4. prosince a do Štědrého dne mají ve váze rozkvést. Z jakého stromu jsou nejčastěji?",
+        "en": "Twigs called 'Barborky' are cut on 4 December, St Barbara's Day, to bloom in a vase by Christmas Eve. Which tree do they usually come from?"
+      },
+      "answers": [
+        { "cs": "Ze smrku", "en": "Spruce" },
+        { "cs": "Z třešně", "en": "Cherry" },
+        { "cs": "Z lípy", "en": "Linden" },
+        { "cs": "Z dubu", "en": "Oak" }
+      ],
+      "correctIndex": 1,
+      "questionSeconds": 15
+    },
+    {
+      "type": "yesno",
+      "text": {
+        "cs": "Linecké cukroví, české vánoční pečivo slepované marmeládou, se jmenuje podle rakouského města Linec.",
+        "en": "Linecké, the jam-filled Czech Christmas cookies, are named after the Austrian city of Linz."
+      },
+      "correct": true
+    },
+    {
+      "text": {
+        "cs": "Která pohádka, bez níž si Češi neumí představit vánoční televizi, je ve skutečnosti sovětský film z roku 1964?",
+        "en": "Which fairy tale, a fixture of Czech Christmas TV, is actually a Soviet film from 1964?"
+      },
+      "answers": [
+        { "cs": "Pyšná princezna", "en": "The Proud Princess" },
+        { "cs": "S čerty nejsou žerty", "en": "Give the Devil His Due" },
+        { "cs": "Šíleně smutná princezna", "en": "The Incredibly Sad Princess" },
+        { "cs": "Mrazík", "en": "Jack Frost (Mrazík)" }
+      ],
+      "correctIndex": 3
+    },
+    {
+      "text": {
+        "cs": "Z čeho si Češi o Štědrém večeru vyrábějí lodičky se svíčkou, které pouštějí po vodě v lavoru?",
+        "en": "On Christmas Eve, Czechs float tiny candle-lit boats in a bowl of water. What are the boats made of?"
+      },
+      "answers": [
+        { "cs": "Z ořechových skořápek", "en": "Walnut shells" },
+        { "cs": "Z pomerančové kůry", "en": "Orange peel" },
+        { "cs": "Z kapřích šupin", "en": "Carp scales" },
+        { "cs": "Z lineckého těsta", "en": "Cookie dough" }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "text": {
+        "cs": "Česká mše vánoční z roku 1796 začíná slovy „Hej, mistře, vstaň bystře!“ a zní každé Vánoce. Kdo ji složil?",
+        "en": "The Czech Christmas Mass of 1796, which opens with 'Hej, mistře!' ('Hey, master!'), is performed every Christmas. Who composed it?"
+      },
+      "answers": [
+        "Antonín Dvořák",
+        "Bedřich Smetana",
+        "Jakub Jan Ryba",
+        "Leoš Janáček"
+      ],
+      "correctIndex": 2,
+      "questionSeconds": 15
+    },
+    {
+      "type": "yesno",
+      "text": {
+        "cs": "Bramborový salát jedli Češi ke štědrovečerní večeři už ve středověku.",
+        "en": "Czechs were already eating potato salad for Christmas Eve dinner back in the Middle Ages."
+      },
+      "correct": false
+    },
+    {
+      "text": {
+        "cs": "„Koleda, koleda, …, co to neseš ve džbáně?“ Jméno kterého světce se svátkem 26. prosince v koledě chybí?",
+        "en": "A Czech carol goes “Koleda, koleda, ___, what are you carrying in your jug?” The missing name is the saint whose feast is 26 December. Which one?"
+      },
+      "answers": [
+        { "cs": "Štěpán", "en": "Štěpán (Stephen)" },
+        { "cs": "Mikuláš", "en": "Mikuláš (Nicholas)" },
+        { "cs": "Václav", "en": "Václav (Wenceslas)" },
+        { "cs": "Silvestr", "en": "Silvestr (Sylvester)" }
+      ],
+      "correctIndex": 0,
+      "questionSeconds": 15
+    },
+    {
+      "text": {
+        "cs": "Vánočka je sladký pletený bochník. Co má podle lidového výkladu její tvar připomínat?",
+        "en": "Vánočka is a sweet braided Christmas loaf. According to folk tradition, what is its shape meant to resemble?"
+      },
+      "answers": [
+        { "cs": "Pastýřskou hůl", "en": "A shepherd's crook" },
+        { "cs": "Andělská křídla", "en": "Angel wings" },
+        { "cs": "Betlémskou hvězdu", "en": "The Star of Bethlehem" },
+        { "cs": "Ježíška v zavinovačce", "en": "A swaddled Baby Jesus" }
+      ],
+      "correctIndex": 3
+    },
+    {
+      "text": {
+        "cs": "První „vánoční strom republiky“ se sbírkou pro opuštěné děti se rozsvítil roku 1924. Ve kterém městě?",
+        "en": "In 1924 the first 'Christmas Tree of the Republic' was lit on a town square to raise money for abandoned children. In which city?"
+      },
+      "answers": [
+        { "cs": "Praha", "en": "Prague" },
+        "Brno",
+        { "cs": "Plzeň", "en": "Pilsen" },
+        "Olomouc"
+      ],
+      "correctIndex": 1,
+      "questionSeconds": 15
+    },
+    {
+      "type": "yesno",
+      "text": {
+        "cs": "Pohádku Tři oříšky pro Popelku vysílá o Vánocích i norská televize – a všechny postavy v ní mluví hlasem jednoho muže.",
+        "en": "The Czech film Three Wishes for Cinderella is a Christmas TV staple in Norway too – and there one man voices every character."
+      },
+      "correct": true,
+      "questionSeconds": 15
+    },
+    {
+      "text": {
+        "cs": "K vůni českých Vánoc patří „purpura“. Co to je?",
+        "en": "The smell of a Czech Christmas includes something called 'purpura'. What is it?"
+      },
+      "answers": [
+        { "cs": "Punč z červeného vína", "en": "Red-wine punch" },
+        { "cs": "Fialová svíčka na věnec", "en": "A purple wreath candle" },
+        { "cs": "Vonná směs na horkou plotnu", "en": "Fragrant mix for a hot stove" },
+        { "cs": "Cukroví s povidly", "en": "Plum-jam cookies" }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "text": {
+        "cs": "První vánoční stromek v Praze prý roku 1812 nazdobil pro své hosty J. K. Liebich. Čeho byl ředitelem?",
+        "en": "Tradition has it that Prague's first Christmas tree was put up in 1812 by J. K. Liebich for his guests. What was he the director of?"
+      },
+      "answers": [
+        { "cs": "Stavovského divadla", "en": "The Estates Theatre" },
+        { "cs": "Botanické zahrady", "en": "The botanical garden" },
+        { "cs": "Městského pivovaru", "en": "The city brewery" },
+        { "cs": "Císařské pošty", "en": "The imperial post office" }
+      ],
+      "correctIndex": 0,
+      "questionSeconds": 15
+    },
+    {
+      "text": {
+        "cs": "Krýzovy jesličky v Jindřichově Hradci jsou největší lidový mechanický betlém světa. Jak dlouho je punčochář Tomáš Krýza tvořil?",
+        "en": "Krýza's Crèche in Jindřichův Hradec is the world's largest folk mechanical nativity scene. How long did stocking-maker Tomáš Krýza spend building it?"
+      },
+      "answers": [
+        { "cs": "Jednu zimu", "en": "One winter" },
+        { "cs": "7 let", "en": "7 years" },
+        { "cs": "Přes 60 let", "en": "Over 60 years" },
+        { "cs": "Přesně 100 let", "en": "Exactly 100 years" }
+      ],
+      "correctIndex": 2,
+      "questionSeconds": 15
+    }
+  ]
+}

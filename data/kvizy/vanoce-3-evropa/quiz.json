@@ -1,0 +1,395 @@
+{
+  "title": "Vánoce III: Evropa / Christmas in Europe",
+  "description": "Od islandské kočky po katalánské poleno: Evropa slaví Vánoce divněji, než čekáš. / From Iceland's cat to Catalonia's log: Europe does Christmas weirder than you'd think.",
+  "languages": [
+    "cs",
+    "en"
+  ],
+  "questions": [
+    {
+      "text": {
+        "cs": "Koleda Tichá noc poprvé zazněla na Štědrý večer 1818 v Oberndorfu u Salcburku. Ve které zemi to dnes je?",
+        "en": "“Silent Night” was first sung on Christmas Eve 1818 in Oberndorf near Salzburg. Which country is that in today?"
+      },
+      "answers": [
+        {
+          "cs": "Německo",
+          "en": "Germany"
+        },
+        {
+          "cs": "Rakousko",
+          "en": "Austria"
+        },
+        {
+          "cs": "Švýcarsko",
+          "en": "Switzerland"
+        },
+        {
+          "cs": "Lichtenštejnsko",
+          "en": "Liechtenstein"
+        }
+      ],
+      "correctIndex": 1,
+      "questionSeconds": 15
+    },
+    {
+      "text": {
+        "cs": "Ze kterého italského města pochází vánoční sladký chléb panettone?",
+        "en": "Which Italian city is the home of panettone, the sweet Christmas bread?"
+      },
+      "answers": [
+        {
+          "cs": "Neapol",
+          "en": "Naples"
+        },
+        "Verona",
+        {
+          "cs": "Turín",
+          "en": "Turin"
+        },
+        {
+          "cs": "Milán",
+          "en": "Milan"
+        }
+      ],
+      "correctIndex": 3
+    },
+    {
+      "type": "yesno",
+      "text": {
+        "cs": "Jedí Španělé svých dvanáct hroznů pro štěstí o půlnoci na Štědrý večer?",
+        "en": "Do Spaniards eat their twelve lucky grapes at midnight on Christmas Eve?"
+      },
+      "correct": false
+    },
+    {
+      "text": {
+        "cs": "Koho podle islandské pověsti sežere obří vánoční kočka Jólakötturinn?",
+        "en": "According to Icelandic folklore, who gets eaten by Jólakötturinn, the giant Yule Cat?"
+      },
+      "answers": [
+        {
+          "cs": "Kdo nedostal nové oblečení",
+          "en": "Anyone who got no new clothes"
+        },
+        {
+          "cs": "Kdo nedojedl večeři",
+          "en": "Anyone who didn't finish dinner"
+        },
+        {
+          "cs": "Kdo zapomněl nakrmit kočku",
+          "en": "Anyone who forgot to feed the cat"
+        },
+        {
+          "cs": "Kdo o Vánocích pracuje",
+          "en": "Anyone working at Christmas"
+        }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "text": {
+        "cs": "Která země posílá Londýnu od roku 1947 každý rok vánoční strom na Trafalgar Square jako dík za pomoc za války?",
+        "en": "Which country has sent London a Christmas tree for Trafalgar Square every year since 1947, as thanks for wartime help?"
+      },
+      "answers": [
+        {
+          "cs": "Švédsko",
+          "en": "Sweden"
+        },
+        {
+          "cs": "Dánsko",
+          "en": "Denmark"
+        },
+        {
+          "cs": "Norsko",
+          "en": "Norway"
+        },
+        {
+          "cs": "Finsko",
+          "en": "Finland"
+        }
+      ],
+      "correctIndex": 2,
+      "questionSeconds": 15
+    },
+    {
+      "text": {
+        "cs": "Co dělají katalánské děti o Vánocích s polenem Caga Tió, aby jim „vykakalo“ dárky?",
+        "en": "What do Catalan children do to the Caga Tió log at Christmas to make it “poop” presents?"
+      },
+      "answers": [
+        {
+          "cs": "Polévají ho horkou čokoládou",
+          "en": "Pour hot chocolate over it"
+        },
+        {
+          "cs": "Hodí ho do moře",
+          "en": "Throw it into the sea"
+        },
+        {
+          "cs": "Zakopou ho na zahradě",
+          "en": "Bury it in the garden"
+        },
+        {
+          "cs": "Mlátí ho holemi a zpívají",
+          "en": "Beat it with sticks and sing"
+        }
+      ],
+      "correctIndex": 3
+    },
+    {
+      "type": "yesno",
+      "text": {
+        "cs": "Mají Islanďané pro předvánoční záplavu nových knih vlastní slovo – jólabókaflóð, „vánoční knižní potopa“?",
+        "en": "Do Icelanders have their own word for the pre-Christmas rush of new books – jólabókaflóð, the “Christmas book flood”?"
+      },
+      "correct": true,
+      "questionSeconds": 15
+    },
+    {
+      "text": {
+        "cs": "Odkud podle tradice každý listopad připlouvá do Nizozemska parníkem Sinterklaas?",
+        "en": "According to tradition, where does Sinterklaas sail from when his steamboat reaches the Netherlands each November?"
+      },
+      "answers": [
+        {
+          "cs": "Ze Španělska",
+          "en": "Spain"
+        },
+        {
+          "cs": "Z Turecka",
+          "en": "Turkey"
+        },
+        {
+          "cs": "Z Grónska",
+          "en": "Greenland"
+        },
+        {
+          "cs": "Z Finska",
+          "en": "Finland"
+        }
+      ],
+      "correctIndex": 0,
+      "questionSeconds": 15
+    },
+    {
+      "text": {
+        "cs": "Co se v Británii tradičně schovává do vánočního pudinku, aby to nálezci přineslo štěstí?",
+        "en": "What is traditionally hidden inside a British Christmas pudding to bring the finder good luck?"
+      },
+      "answers": [
+        {
+          "cs": "Mandle",
+          "en": "An almond"
+        },
+        {
+          "cs": "Mince",
+          "en": "A coin"
+        },
+        {
+          "cs": "Sušená švestka",
+          "en": "A prune"
+        },
+        {
+          "cs": "Kostka cukru",
+          "en": "A sugar cube"
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "text": {
+        "cs": "Čím je nechvalně proslulá obří slaměná koza, kterou od roku 1966 staví o adventu ve švédském Gävle?",
+        "en": "The giant straw goat built every Advent since 1966 in Gävle, Sweden, is notorious for what?"
+      },
+      "answers": [
+        {
+          "cs": "Draží se za miliony",
+          "en": "It's auctioned for millions"
+        },
+        {
+          "cs": "Pravidelně ji zavalí sníh",
+          "en": "It keeps collapsing under snow"
+        },
+        {
+          "cs": "Často ji někdo zapálí",
+          "en": "Arsonists keep burning it"
+        },
+        {
+          "cs": "Okusují ji sobi",
+          "en": "Reindeer keep eating it"
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "text": {
+        "cs": "Kdo je Befana, která italským dětem nosí v noci na 6. ledna sladkosti – a těm zlobivým uhlí?",
+        "en": "Who is the Befana, who brings Italian children sweets on the night before 6 January – and coal for the naughty ones?"
+      },
+      "answers": [
+        {
+          "cs": "Stařena na koštěti",
+          "en": "An old woman on a broomstick"
+        },
+        {
+          "cs": "Jeptiška na oslu",
+          "en": "A nun on a donkey"
+        },
+        {
+          "cs": "Bílá sova",
+          "en": "A white owl"
+        },
+        {
+          "cs": "Žena svatého Mikuláše",
+          "en": "St Nicholas's wife"
+        }
+      ],
+      "correctIndex": 0,
+      "questionSeconds": 15
+    },
+    {
+      "type": "yesno",
+      "text": {
+        "cs": "Jmenuje se britský Boxing Day (26. prosince) podle boxerských zápasů?",
+        "en": "Is Britain's Boxing Day (26 December) named after boxing matches?"
+      },
+      "correct": false
+    },
+    {
+      "text": {
+        "cs": "Co ve Švédsku už přes šedesát let neodmyslitelně patří ke Štědrému dni v 15:00?",
+        "en": "What has been a Christmas Eve fixture in Sweden at 3 pm for more than sixty years?"
+      },
+      "answers": [
+        {
+          "cs": "Projev krále",
+          "en": "The King's speech"
+        },
+        {
+          "cs": "Koncert skupiny ABBA",
+          "en": "An ABBA concert"
+        },
+        {
+          "cs": "Hokejové derby",
+          "en": "An ice hockey derby"
+        },
+        {
+          "cs": "Kačer Donald v televizi",
+          "en": "Donald Duck on TV"
+        }
+      ],
+      "correctIndex": 3
+    },
+    {
+      "text": {
+        "cs": "Z čeho byl roku 1839 adventní věnec hamburského teologa J. H. Wicherna, považovaný za vůbec první?",
+        "en": "Hamburg theologian J. H. Wichern's Advent wreath of 1839 is regarded as the very first. What was it made from?"
+      },
+      "answers": [
+        {
+          "cs": "Z jedlových větví",
+          "en": "Fir branches"
+        },
+        {
+          "cs": "Z kola od vozu",
+          "en": "A cart wheel"
+        },
+        {
+          "cs": "Ze sudové obruče",
+          "en": "A barrel hoop"
+        },
+        {
+          "cs": "Ze slámy",
+          "en": "Straw"
+        }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "text": {
+        "cs": "Finský vánoční dárkonoš se jmenuje Joulupukki. Co to slovo znamená doslova?",
+        "en": "Finland's Christmas gift-bringer is called Joulupukki. What does the name literally mean?"
+      },
+      "answers": [
+        {
+          "cs": "Zimní děda",
+          "en": "Winter grandpa"
+        },
+        {
+          "cs": "Sněžný muž",
+          "en": "Snowman"
+        },
+        {
+          "cs": "Vánoční kozel",
+          "en": "Yule goat"
+        },
+        {
+          "cs": "Dárkový skřítek",
+          "en": "Gift elf"
+        }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "type": "yesno",
+      "text": {
+        "cs": "Podává se v Provence po štědrovečerní večeři tradičně třináct dezertů?",
+        "en": "In Provence, is the Christmas Eve supper traditionally followed by thirteen desserts?"
+      },
+      "correct": true
+    },
+    {
+      "text": {
+        "cs": "Kdo při losování španělské vánoční loterie s hlavní cenou El Gordo tradičně vyzpěvuje vylosovaná čísla?",
+        "en": "In Spain's Christmas lottery, famous for its top prize El Gordo, who traditionally sings out the winning numbers?"
+      },
+      "answers": [
+        {
+          "cs": "Školáci z Madridu",
+          "en": "Madrid schoolchildren"
+        },
+        {
+          "cs": "Operní pěvci",
+          "en": "Opera singers"
+        },
+        {
+          "cs": "Mniši z Montserratu",
+          "en": "Monks from Montserrat"
+        },
+        {
+          "cs": "Král s královnou",
+          "en": "The King and Queen"
+        }
+      ],
+      "correctIndex": 0,
+      "questionSeconds": 15
+    },
+    {
+      "text": {
+        "cs": "Kdo jsou v řeckém folkloru kalikantzaroi, kteří vylézají na dvanáct dní mezi Vánoci a Třemi králi?",
+        "en": "In Greek folklore, who are the kallikantzaroi that appear during the twelve days from Christmas to Epiphany?"
+      },
+      "answers": [
+        {
+          "cs": "Hodní skřítci s dárky",
+          "en": "Kindly gift-bringing elves"
+        },
+        {
+          "cs": "Mluvící zvířata ze stáje",
+          "en": "Talking stable animals"
+        },
+        {
+          "cs": "Zlomyslní skřeti z podzemí",
+          "en": "Mischievous underground goblins"
+        },
+        {
+          "cs": "Mořské víly",
+          "en": "Sea nymphs"
+        }
+      ],
+      "correctIndex": 2
+    }
+  ]
+}

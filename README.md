@@ -160,7 +160,7 @@ Celá pravidla včetně příkladu: [docs/01-zadani.md](docs/01-zadani.md) §4.
 
 ## Přiložené kvízy
 
-Všechny jsou bez obrázků. Herní kvízy mají 25 otázek a zdroje k odpovědím v `sources.md`, testovací mají 5 krátkých otázek na rychlé vyzkoušení.
+Všechny jsou bez obrázků. Herní kvízy mají 25 otázek (vánoční 18) a zdroje k odpovědím v `sources.md`, testovací mají 5 krátkých otázek na rychlé vyzkoušení.
 
 | Složka | Název | Otázek | Pozn. |
 |---|---|---|---|
@@ -172,6 +172,10 @@ Všechny jsou bez obrázků. Herní kvízy mají 25 otázek a zdroje k odpověd�
 | `francie-4-na-ceste` | Francie IV: Tour po Francii | 25 | |
 | `francie-5-k-nevire` | Francie V: Francie k nevíře | 25 | |
 | `francie-6-znacky` | Francie VI: Značky a firmy | 25 | |
+| `vanoce-1-ceske` | Vánoce I: České Vánoce / Czech Christmas | 18 | čeština + angličtina, 4× ANO/NE |
+| `vanoce-2-slovanske` | Vánoce II: Slovanské Vánoce / Slavic Christmas | 18 | čeština + angličtina, 4× ANO/NE |
+| `vanoce-3-evropa` | Vánoce III: Evropa / Christmas in Europe | 18 | čeština + angličtina, 4× ANO/NE |
+| `vanoce-4-svet` | Vánoce IV: Svět a popkultura / World & Pop Culture | 18 | čeština + angličtina, 4× ANO/NE |
 | `test` | TEST | 5 | testovací |
 | `test-cz-en` | TEST CZ/EN | 5 | testovací, čeština + angličtina, 2× ANO/NE |
 

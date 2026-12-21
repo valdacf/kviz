@@ -1,0 +1,200 @@
+{
+  "title": "Vánoce IV: Svět a popkultura / World & Pop Culture",
+  "description": "Kuře místo kapra, Santa na radaru a koledy od září. / Fried chicken for Christmas dinner, Santa on radar and carols from September.",
+  "languages": ["cs", "en"],
+  "questions": [
+    {
+      "text": {
+        "cs": "Jak se jmenuje kluk, kterého rodina ve filmu Sám doma (1990) zapomene doma?",
+        "en": "In Home Alone (1990), what is the name of the boy his family leaves behind?"
+      },
+      "answers": ["Buzz", "Marv", "Kevin", "Harry"],
+      "correctIndex": 2
+    },
+    {
+      "text": {
+        "cs": "Co se v Japonsku díky reklamní kampani z roku 1974 stalo typickým vánočním jídlem?",
+        "en": "Thanks to a 1974 ad campaign, what became a typical Christmas meal in Japan?"
+      },
+      "answers": [
+        { "cs": "Smažené kuře z KFC", "en": "KFC fried chicken" },
+        { "cs": "Sushi ve tvaru stromku", "en": "Tree-shaped sushi" },
+        { "cs": "Big Mac s brusinkami", "en": "A Big Mac with cranberries" },
+        { "cs": "Pizza s krůtím masem", "en": "Turkey pizza" }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "type": "yesno",
+      "text": {
+        "cs": "Vymyslela Santu Clause v červeném kabátě Coca-Cola pro svou reklamu?",
+        "en": "Was the red-suited Santa Claus invented by Coca-Cola for its ads?"
+      },
+      "correct": false
+    },
+    {
+      "text": {
+        "cs": "Guinnessova kniha vede White Christmas (píseň z roku 1942) jako nejprodávanější singl historie. Kdo ho nazpíval?",
+        "en": "Guinness lists White Christmas (a 1942 song) as the best-selling single ever. Who sang it?"
+      },
+      "answers": ["Frank Sinatra", "Elvis Presley", "Louis Armstrong", "Bing Crosby"],
+      "correctIndex": 3,
+      "questionSeconds": 15
+    },
+    {
+      "text": {
+        "cs": "Vánoční hvězda (poinsettie) se jmenuje po americkém diplomatovi Joelu Poinsettovi. Ze které země pochází?",
+        "en": "The poinsettia is named after US diplomat Joel Poinsett. Which country is the plant native to?"
+      },
+      "answers": [
+        { "cs": "Brazílie", "en": "Brazil" },
+        { "cs": "Mexiko", "en": "Mexico" },
+        { "cs": "Indie", "en": "India" },
+        { "cs": "Jižní Afrika", "en": "South Africa" }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "text": {
+        "cs": "Venezuelský Caracas proslul tím, jak se tam lidé před Vánoci dopravují na ranní mše. Jak?",
+        "en": "Caracas, Venezuela, is famous for how people get to early-morning Mass before Christmas. How?"
+      },
+      "answers": [
+        { "cs": "Na oslech", "en": "On donkeys" },
+        { "cs": "V kánoích", "en": "By canoe" },
+        { "cs": "Pozpátku", "en": "Walking backwards" },
+        { "cs": "Na kolečkových bruslích", "en": "On roller skates" }
+      ],
+      "correctIndex": 3
+    },
+    {
+      "text": {
+        "cs": "Sob Rudolf s červeným nosem se narodil v roce 1939. Kde se objevil poprvé?",
+        "en": "Rudolph the Red-Nosed Reindeer was born in 1939. Where did he first appear?"
+      },
+      "answers": [
+        { "cs": "V reklamní knížce obchodního domu", "en": "In a store's free booklet" },
+        { "cs": "V kresleném filmu Walta Disneyho", "en": "In a Walt Disney cartoon" },
+        { "cs": "V rozhlasové písničce", "en": "In a radio song" },
+        { "cs": "Na plakátu Coca-Coly", "en": "On a Coca-Cola poster" }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "type": "yesno",
+      "text": {
+        "cs": "Je „X“ v anglické zkratce Xmas původně řecké písmeno chí, kterým začíná slovo Kristus?",
+        "en": "Does the X in “Xmas” come from the Greek letter chi, the first letter of “Christ” in Greek?"
+      },
+      "correct": true
+    },
+    {
+      "text": {
+        "cs": "Kolik sobů táhne Santovy sáně v básni z roku 1823, která jim poprvé dala jména?",
+        "en": "How many reindeer pull Santa's sleigh in the 1823 poem that first gave them names?"
+      },
+      "answers": ["6", "8", "9", "12"],
+      "correctIndex": 1
+    },
+    {
+      "text": {
+        "cs": "V mexické Oaxace se každý rok 23. prosince soutěží ve vyřezávání figurek a betlémů. Z čeho?",
+        "en": "Every December 23, Oaxaca in Mexico holds a contest for carved figures and nativity scenes. Carved from what?"
+      },
+      "answers": [
+        { "cs": "Z melounů", "en": "Watermelons" },
+        { "cs": "Z kaktusů", "en": "Cacti" },
+        { "cs": "Z ředkví", "en": "Radishes" },
+        { "cs": "Z avokádových pecek", "en": "Avocado stones" }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "text": {
+        "cs": "Kdo napsal a nakreslil knížku Jak Grinch ukradl Vánoce (1957)?",
+        "en": "Who wrote and illustrated How the Grinch Stole Christmas! (1957)?"
+      },
+      "answers": ["Dr. Seuss", "Roald Dahl", "Walt Disney", "Tim Burton"],
+      "correctIndex": 0
+    },
+    {
+      "text": {
+        "cs": "Filipíny jsou známé nejdelší vánoční sezónou na světě. Ve kterém měsíci tam začínají hrát koledy?",
+        "en": "The Philippines is known for the world's longest Christmas season. In which month do the carols start playing?"
+      },
+      "answers": [
+        { "cs": "V červenci", "en": "July" },
+        { "cs": "V listopadu", "en": "November" },
+        { "cs": "V září", "en": "September" },
+        { "cs": "V říjnu", "en": "October" }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "type": "yesno",
+      "text": {
+        "cs": "Dostal Vánoční ostrov v Indickém oceánu jméno proto, že ho kapitán pojmenoval 25. prosince?",
+        "en": "Did Christmas Island in the Indian Ocean get its name because a captain named it on December 25?"
+      },
+      "correct": true
+    },
+    {
+      "text": {
+        "cs": "V prosinci 1965 zahráli astronauti Gemini 6 na propašovanou harmoniku první melodii na nástroj ve vesmíru. Kterou?",
+        "en": "In December 1965, Gemini 6 astronauts used a smuggled harmonica to play the first tune on an instrument in space. Which one?"
+      },
+      "answers": [
+        { "cs": "Tichá noc", "en": "Silent Night" },
+        "White Christmas",
+        "Fly Me to the Moon",
+        { "cs": "Rolničky (Jingle Bells)", "en": "Jingle Bells" }
+      ],
+      "correctIndex": 3,
+      "questionSeconds": 15
+    },
+    {
+      "text": {
+        "cs": "Kdo každý Štědrý den „sleduje“ na radarech let Santy a hlásí dětem jeho polohu? Tradice začala v roce 1955.",
+        "en": "Who “tracks” Santa's flight on radar every Christmas Eve and tells kids where he is? The tradition began in 1955."
+      },
+      "answers": ["NASA", "NORAD", "FBI", "Greenpeace"],
+      "correctIndex": 1,
+      "questionSeconds": 15
+    },
+    {
+      "text": {
+        "cs": "Puritáni v Massachusetts zavedli v roce 1659 pokutu pět šilinků. Za co?",
+        "en": "In 1659, the Puritans of Massachusetts introduced a five-shilling fine. For what?"
+      },
+      "answers": [
+        { "cs": "Za práci o Vánocích", "en": "Working at Christmas" },
+        { "cs": "Za kácení jedlí", "en": "Cutting down fir trees" },
+        { "cs": "Za slavení Vánoc", "en": "Celebrating Christmas" },
+        { "cs": "Za sněhuláka u kostela", "en": "A snowman by the church" }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "type": "yesno",
+      "text": {
+        "cs": "Byla písnička Last Christmas od Wham! hned v roce vydání (1984) britskou vánoční jedničkou?",
+        "en": "Was Last Christmas by Wham! the UK Christmas number one in 1984, the year it came out?"
+      },
+      "correct": false
+    },
+    {
+      "text": {
+        "cs": "Na Štědrý den 1968 kroužilo Apollo 8 kolem Měsíce a posádka v přímém přenosu četla lidem na Zemi. Z čeho?",
+        "en": "On Christmas Eve 1968, Apollo 8 was orbiting the Moon and the crew read to people on Earth live on TV. From what?"
+      },
+      "answers": [
+        { "cs": "Z biblické knihy Genesis", "en": "The Book of Genesis" },
+        { "cs": "Z Dickensovy Vánoční koledy", "en": "Dickens's A Christmas Carol" },
+        { "cs": "Z Malého prince", "en": "The Little Prince" },
+        { "cs": "Z Deklarace nezávislosti", "en": "The Declaration of Independence" }
+      ],
+      "correctIndex": 0,
+      "questionSeconds": 15
+    }
+  ]
+}

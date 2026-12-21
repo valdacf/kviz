@@ -1,0 +1,228 @@
+{
+  "title": "Vánoce II: Slovanské Vánoce / Slavic Christmas",
+  "description": "Od polské oplatky po bulharskou survačku: 18 otázek o tom, jak slaví slovanští bratranci. / From Polish wafers to Bulgarian twigs: 18 questions on how our Slavic cousins celebrate.",
+  "languages": ["cs", "en"],
+  "questions": [
+    {
+      "text": {
+        "cs": "Na co Poláci čekají, než na Štědrý den zasednou ke slavnostní večeři zvané Wigilia?",
+        "en": "What do Poles wait for before sitting down to Wigilia, their Christmas Eve supper?"
+      },
+      "answers": [
+        { "cs": "Na zvon z kostela", "en": "The church bell" },
+        { "cs": "Na první hvězdu", "en": "The first star" },
+        { "cs": "Na konec večerních zpráv", "en": "The end of the evening news" },
+        { "cs": "Na příchod koledníků", "en": "Carol singers at the door" }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "text": {
+        "cs": "Kapustnica je polévka, bez které se neobejde slovenský Štědrý večer. Co je její hlavní surovinou?",
+        "en": "Kapustnica is the soup at the heart of a Slovak Christmas Eve. What is its main ingredient?"
+      },
+      "answers": [
+        { "cs": "Červená řepa", "en": "Beetroot" },
+        { "cs": "Kapří hlavy", "en": "Carp heads" },
+        { "cs": "Čočka", "en": "Lentils" },
+        { "cs": "Kysané zelí", "en": "Sauerkraut" }
+      ],
+      "correctIndex": 3
+    },
+    {
+      "type": "yesno",
+      "text": {
+        "cs": "Sněhurka (Sněguročka), která v Rusku doprovází Dědu Mráze, je podle tradice jeho manželka.",
+        "en": "Snegurochka, the Snow Maiden who accompanies Russia's Ded Moroz (Grandfather Frost), is traditionally his wife."
+      },
+      "correct": false,
+      "questionSeconds": 15
+    },
+    {
+      "text": {
+        "cs": "Co si Poláci před štědrovečerní večeří navzájem lámou a přitom si přejí všechno nejlepší?",
+        "en": "What do Poles break and share with one another before Christmas Eve supper, while exchanging good wishes?"
+      },
+      "answers": [
+        { "cs": "Tenkou oplatku (opłatek)", "en": "A thin wafer (opłatek)" },
+        { "cs": "Chléb se solí", "en": "Bread and salt" },
+        { "cs": "Toruňský perník", "en": "Toruń gingerbread" },
+        { "cs": "Makový závin", "en": "A poppy seed roll" }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "text": {
+        "cs": "Slovinským dětem nosí v prosinci dárky hned tři „dobří muži“: Miklavž, Božiček a na Silvestra ještě kdo?",
+        "en": "Slovenian children get December gifts from three “good men”: Miklavž, Božiček and, on New Year's Eve, who?"
+      },
+      "answers": [
+        "Kurent",
+        "Krampus",
+        "Dedek Mraz",
+        { "cs": "Král Matjaž", "en": "King Matjaž" }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "text": {
+        "cs": "Kuťa je sladká kaše, kterou na Ukrajině začíná štědrovečerní večeře. Z čeho se tradičně připravuje?",
+        "en": "Kutia is the sweet dish that opens Christmas Eve supper in Ukraine. What is it traditionally made of?"
+      },
+      "answers": [
+        { "cs": "Pohanka, houby a cibule", "en": "Buckwheat, mushrooms and onion" },
+        { "cs": "Pšenice, mák a med", "en": "Wheat, poppy seeds and honey" },
+        { "cs": "Kukuřičná krupice a brynza", "en": "Cornmeal and sheep's cheese" },
+        { "cs": "Brambory, tvaroh a kopr", "en": "Potatoes, curd cheese and dill" }
+      ],
+      "correctIndex": 1
+    },
+    {
+      "type": "yesno",
+      "text": {
+        "cs": "Poláci u štědrovečerního stolu tradičně prostírají jedno místo navíc – pro nečekaného hosta.",
+        "en": "Poles traditionally set one extra place at the Christmas Eve table – for an unexpected guest."
+      },
+      "correct": true
+    },
+    {
+      "text": {
+        "cs": "Na ruském novoročním stole nesmí chybět bramborový salát s majonézou, pojmenovaný po moskevském šéfkuchaři z 19. století. Jak se jmenuje?",
+        "en": "No Russian New Year's table is complete without a potato-and-mayonnaise salad named after a 19th-century Moscow chef. What is it called?"
+      },
+      "answers": [
+        { "cs": "Stroganov", "en": "Stroganoff" },
+        "Caesar",
+        "Waldorf",
+        "Olivier"
+      ],
+      "correctIndex": 3,
+      "questionSeconds": 15
+    },
+    {
+      "text": {
+        "cs": "Srbové na Štědrý večer slavnostně pálí badnjak. Větev kterého stromu to obvykle je?",
+        "en": "On Christmas Eve, Serbs ceremonially burn a badnjak. Which tree does this branch usually come from?"
+      },
+      "answers": [
+        { "cs": "Dub", "en": "Oak" },
+        { "cs": "Jedle", "en": "Fir" },
+        { "cs": "Bříza", "en": "Birch" },
+        { "cs": "Lípa", "en": "Linden" }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "text": {
+        "cs": "Co Chorvati 13. prosince, na svatou Lucii, sejí do misky, aby to do Vánoc vyrašilo a ozdobilo sváteční stůl?",
+        "en": "What do Croatians sow in a dish on St Lucy's Day, 13 December, so that it sprouts in time to decorate the Christmas table?"
+      },
+      "answers": [
+        { "cs": "Řeřichu", "en": "Cress" },
+        { "cs": "Čočku", "en": "Lentils" },
+        { "cs": "Pšenici", "en": "Wheat" },
+        { "cs": "Levanduli", "en": "Lavender" }
+      ],
+      "correctIndex": 2,
+      "questionSeconds": 15
+    },
+    {
+      "type": "yesno",
+      "text": {
+        "cs": "Na Ukrajině jsou od roku 2023 státním svátkem Vánoce 25. prosince, ne už 7. ledna.",
+        "en": "Since 2023, Ukraine's Christmas public holiday has been 25 December rather than 7 January."
+      },
+      "correct": true
+    },
+    {
+      "text": {
+        "cs": "Slovenské bobaľky (opekance) jsou kousky kynutého pečiva spařené mlékem. Čím se na Štědrý večer nejčastěji sypou a sladí?",
+        "en": "Slovak bobaľky (opekance) are small baked dough balls soaked in hot milk. What are they usually topped with on Christmas Eve?"
+      },
+      "answers": [
+        { "cs": "Skořicí a cukrem", "en": "Cinnamon and sugar" },
+        { "cs": "Mákem a medem", "en": "Poppy seeds and honey" },
+        { "cs": "Kakaem a máslem", "en": "Cocoa and butter" },
+        { "cs": "Strouhaným perníkem", "en": "Grated gingerbread" }
+      ],
+      "correctIndex": 1,
+      "questionSeconds": 15
+    },
+    {
+      "text": {
+        "cs": "Betlémy zvané szopki napodobují věže a památky svého města a od roku 2018 jsou na seznamu UNESCO. Ze kterého polského města pocházejí?",
+        "en": "Nativity scenes called szopki mimic the towers and landmarks of their home city and joined the UNESCO list in 2018. Which Polish city do they come from?"
+      },
+      "answers": [
+        { "cs": "Varšava", "en": "Warsaw" },
+        { "cs": "Gdaňsk", "en": "Gdańsk" },
+        { "cs": "Vratislav", "en": "Wrocław" },
+        { "cs": "Krakov", "en": "Kraków" }
+      ],
+      "correctIndex": 3,
+      "questionSeconds": 15
+    },
+    {
+      "text": {
+        "cs": "Na Nový rok ráno bulharské děti plácají příbuzné po zádech a přejí jim zdraví. Čím?",
+        "en": "On New Year's morning, Bulgarian children pat their relatives on the back to wish them good health. With what?"
+      },
+      "answers": [
+        { "cs": "Ozdobenou větvičkou dřínu", "en": "A decorated dogwood twig" },
+        { "cs": "Dřevěnou vařečkou", "en": "A wooden spoon" },
+        { "cs": "Pomlázkou z vrbového proutí", "en": "A braided willow whip" },
+        { "cs": "Smrkovou větví se šiškami", "en": "A spruce branch with cones" }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "text": {
+        "cs": "Česnica je srbský vánoční chléb, který si rodina u stolu rozláme. Co se do něj zapéká, aby nálezci přineslo štěstí?",
+        "en": "Česnica is a Serbian Christmas bread that the family breaks apart at the table. What is baked inside to bring the finder luck?"
+      },
+      "answers": [
+        { "cs": "Stroužek česneku", "en": "A clove of garlic" },
+        { "cs": "Zlatý prsten", "en": "A gold ring" },
+        { "cs": "Mince", "en": "A coin" },
+        { "cs": "Vlašský ořech", "en": "A walnut" }
+      ],
+      "correctIndex": 2,
+      "questionSeconds": 15
+    },
+    {
+      "type": "yesno",
+      "text": {
+        "cs": "Pravoslavní Srbové slaví Boží hod vánoční ve stejný den jako Češi.",
+        "en": "Orthodox Serbs celebrate Christmas Day on the same date as the Czechs do."
+      },
+      "correct": false
+    },
+    {
+      "text": {
+        "cs": "Ruský Děda Mráz má od roku 1998 oficiální sídlo, kam mu děti posílají dopisy. Ve kterém městě?",
+        "en": "Since 1998, Russia's Ded Moroz has had an official home where children send him letters. In which town?"
+      },
+      "answers": [
+        { "cs": "Suzdal", "en": "Suzdal" },
+        { "cs": "Velikij Novgorod", "en": "Veliky Novgorod" },
+        { "cs": "Velikij Usťug", "en": "Veliky Ustyug" },
+        { "cs": "Jaroslavl", "en": "Yaroslavl" }
+      ],
+      "correctIndex": 2
+    },
+    {
+      "text": {
+        "cs": "Carol of the Bells vznikla z ukrajinské koledy Ščedryk v úpravě Mykoly Leontovyče. Ta ale o zvonech není. O kom se v ní zpívá?",
+        "en": "Carol of the Bells grew out of Shchedryk, a Ukrainian folk carol arranged by Mykola Leontovych – and it isn't about bells at all. Who is it about?"
+      },
+      "answers": [
+        { "cs": "O vlaštovce", "en": "A swallow" },
+        { "cs": "O sobovi", "en": "A reindeer" },
+        { "cs": "O kohoutovi", "en": "A rooster" },
+        { "cs": "O medvědovi", "en": "A bear" }
+      ],
+      "correctIndex": 0,
+      "questionSeconds": 15
+    }
+  ]
+}
