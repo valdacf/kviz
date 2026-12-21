@@ -22,7 +22,7 @@ Moderátor může fázi přeskočit (tlačítko „Dál“ nebo mezerník) nebo 
 
 Časy fází jdou změnit v konfiguraci, čas na otázku a odpověď i u jednotlivé otázky.
 
-Dvojjazyčný kvíz (třeba čeština + angličtina): TV ukazuje otázku i odpovědi v obou jazycích, mobil jen v jazyce, který si hráč vybral. Ovládání mobilu zůstává česky, překládají se jen otázky a odpovědi.
+Dvojjazyčný kvíz (třeba čeština + angličtina): TV ukazuje otázku i odpovědi v obou jazycích, mobil jen v jazyce, který si hráč vybral. Ve zvoleném jazyce jsou na mobilu i tlačítka a hlášky (texty v `js/play/texts.js`, čeština a angličtina; jiné jazyky kvízu dostanou anglické ovládání). Úvodní stránka pro zadání kódu zůstává česky.
 
 ## Rychlý start
 

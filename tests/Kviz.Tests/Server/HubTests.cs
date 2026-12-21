@@ -283,8 +283,9 @@ public sealed class HubTests : IAsyncLifetime
         Assert.Equal(new PeekResultDto(false, "bad_code", null), await peeker.Invoke<PeekResultDto>("PlayerPeek", "ABCDEFGH"));
 
         var code = await CreateSession(admin);
-        Assert.Equal(new PeekResultDto(true, null, "Dvě otázky"),
-            await peeker.Invoke<PeekResultDto>("PlayerPeek", " " + code.ToLowerInvariant()));
+        var peek = await peeker.Invoke<PeekResultDto>("PlayerPeek", " " + code.ToLowerInvariant());
+        Assert.Equal((true, "Dvě otázky"), (peek.Ok, peek.QuizTitle));
+        Assert.Equal(["cs"], peek.Languages);
 
         var (pepa, _) = await Join(code, "Pepa");
         await admin.NextState(s => s.Players().Length == 1);

@@ -117,7 +117,7 @@ public sealed class GameEngine
         {
             if (!CodeMatches(code)) return new PeekResult(false, ErrorCodes.BadCode, null);
             if (_session!.Phase == Phases.Finished) return new PeekResult(false, ErrorCodes.GameOver, null);
-            return new PeekResult(true, null, _session.Quiz.Title);
+            return new PeekResult(true, null, _session.Quiz.Title, _session.Quiz.Languages);
         }
     }
 

@@ -4,27 +4,12 @@ import { el, formatPoints, avatarEl, AVATARS, shapeEl } from '/js/shared/ui.js';
 import { remainingMs, progress } from '/js/shared/clock.js';
 import { confetti } from '/js/shared/confetti.js';
 import { localized, answerColorClass } from '/js/shared/lang.js';
+import { T } from './texts.js';
 
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 
-export const SENT_MESSAGES = [
-  'Teď už jen doufat.', 'Odvážná volba.', 'Uvidíme, uvidíme…',
-  'Rychlost není všechno. Ale skoro.', 'Držíme palce. Ten, co mačkal.',
-];
-const GOOD_MESSAGES = ['Bystrá hlava.', 'To sis tipnul(a), přiznej se.', 'Takhle se to dělá.'];
-const BAD_MESSAGES = ['Stane se i lepším.', 'Příště. Možná.', 'Aspoň máš co pít.'];
-
-export const JOIN_ERRORS = {
-  nickname_invalid: 'Přezdívka musí mít 1 až 16 znaků.',
-  nickname_taken: 'Tuhle přezdívku už někdo má. Buď originální.',
-  game_full: 'Je plno. Příště přijď dřív.',
-  game_over: 'Tahle hra už skončila.',
-};
-export const KICKED_TEXT = 'Kvízmaster tě vyhodil. Zkus slušnější přezdívku.';
-
 export function pointsWord(n) {
-  if (n === 1) return 'bod';
-  return n >= 2 && n <= 4 ? 'body' : 'bodů';
+  return T().points(n);
 }
 
 // requestAnimationFrame loop shared by the countdowns; cleared on every screen change.
@@ -72,8 +57,8 @@ export function buildInvalid() {
   return {
     root: el('div', { class: 'center', dataset: { testid: 'invalid' } },
       logo(),
-      el('p', { class: 'lead', text: 'Tahle hra neběží. Zkontroluj kód nebo naskenuj QR znovu.' }),
-      el('a', { class: 'btn btn--primary big-btn', text: 'Zadat jiný kód', attrs: { href: '/' } })),
+      el('p', { class: 'lead', text: T().invalid }),
+      el('a', { class: 'btn btn--primary big-btn', text: T().otherCode, attrs: { href: '/' } })),
     update() {},
   };
 }
@@ -81,9 +66,9 @@ export function buildInvalid() {
 export function buildEnded() {
   return {
     root: el('div', { class: 'center', dataset: { testid: 'ended' } },
-      el('div', { class: 'sticker sticker--r big-sticker', text: 'KONEC' }),
-      el('p', { class: 'lead', text: 'Hra skončila. Díky, že jsi hrál(a)!' }),
-      el('a', { class: 'btn btn--primary big-btn', text: 'Zadat jiný kód', attrs: { href: '/' } })),
+      el('div', { class: 'sticker sticker--r big-sticker', text: T().ended }),
+      el('p', { class: 'lead', text: T().endedText }),
+      el('a', { class: 'btn btn--primary big-btn', text: T().otherCode, attrs: { href: '/' } })),
     update() {},
   };
 }
@@ -95,19 +80,19 @@ export function buildJoin(ctx) {
     dataset: { testid: 'join-nickname' },
     attrs: {
       type: 'text', maxlength: 16, autofocus: true, autocomplete: 'off', autocapitalize: 'words',
-      spellcheck: 'false', enterkeyhint: 'go', 'aria-label': 'Přezdívka',
+      spellcheck: 'false', enterkeyhint: 'go', 'aria-label': T().nickname,
     },
   });
   input.value = ctx.nickname ?? '';
   const error = el('p', { class: 'join-error', dataset: { testid: 'join-error' } });
   error.hidden = true;
   const submit = el('button', {
-    class: 'btn btn--primary big-btn', dataset: { testid: 'join-submit' }, text: 'Jdu do toho',
+    class: 'btn btn--primary big-btn', dataset: { testid: 'join-submit' }, text: T().joinGo,
     attrs: { type: 'submit' },
   });
   const form = el('form', { class: 'join', on: { submit: (e) => { e.preventDefault(); ctx.onJoin(input.value); } } },
     logo(), title,
-    el('label', { class: 'lead', text: 'Jak ti máme říkat?', attrs: { for: 'nick' } }),
+    el('label', { class: 'lead', text: T().joinAsk, attrs: { for: 'nick' } }),
     error, input, submit);
   input.id = 'nick';
   return {
@@ -131,12 +116,12 @@ export function buildLobby() {
   const nick = el('h1', { class: 'lobby-nick', dataset: { testid: 'lobby-me' } });
   const avatar = el('div', { class: 'lobby-avatar' });
   const others = el('div', { class: 'others' });
-  const othersBox = el('div', { class: 'others-box' }, el('p', { class: 'small', text: 'Dál hrají:' }), others);
+  const othersBox = el('div', { class: 'others-box' }, el('p', { class: 'small', text: T().othersPlay }), others);
   const root = el('div', { class: 'center lobby' },
     avatar, nick,
-    el('p', { class: 'lead' }, 'Jsi ve hře!', el('br'), 'Sleduj velkou obrazovku.'),
+    el('p', { class: 'lead' }, T().inGame, el('br'), T().watchTv),
     othersBox,
-    el('p', { class: 'waiting', text: 'Čeká se na start' }, el('span', { class: 'dots' }, el('i'), el('i'), el('i'))));
+    el('p', { class: 'waiting', text: T().waiting }, el('span', { class: 'dots' }, el('i'), el('i'), el('i'))));
   return {
     root,
     update(state) {
@@ -147,7 +132,7 @@ export function buildLobby() {
       others.replaceChildren(
         ...rest.slice(0, MAX_CHIPS).map((p) => el('span', { class: ['sticker sticker--white player-chip', !p.connected && 'is-off'] },
           AVATARS[p.avatar % AVATARS.length], ' ', el('span', { text: p.nickname }))),
-        ...(more > 0 ? [el('span', { class: 'sticker player-chip player-chip--more', text: `+${more} ${more < 5 ? 'další' : 'dalších'}` })] : []));
+        ...(more > 0 ? [el('span', { class: 'sticker player-chip player-chip--more', text: T().more(more) })] : []));
       othersBox.hidden = rest.length === 0;
     },
   };
@@ -167,7 +152,7 @@ export function buildQuestion() {
   const cur = { state: null };
   const root = el('div', { class: 'scr-read' },
     el('div', { class: 'read-head' }, label), f.root, text, imgWrap,
-    el('p', { class: 'hint', text: 'Připrav si palec…' }));
+    el('p', { class: 'hint', text: T().thumb }));
   addTicker(() => {
     const s = cur.state;
     if (!s) return;
@@ -179,7 +164,7 @@ export function buildQuestion() {
       cur.state = state;
       const q = state.question;
       const t = localized(q, c?.lang);
-      label.textContent = `Otázka ${q.index + 1}/${state.quiz.questionCount}`;
+      label.textContent = T().question(q.index + 1, state.quiz.questionCount);
       text.textContent = t.text;
       text.className = `q-text ${questionSizeClass(t.text)}`;
       imgWrap.hidden = !q.imageUrl;
@@ -209,7 +194,7 @@ export function buildAnswering(ctx) {
 
   const qText = el('p', { class: 'q-text q-text--ans', dataset: { testid: 'question-text' } });
   const sentBox = el('div', { class: 'sent-box' },
-    el('span', { class: 'sticker sticker--r sent', text: 'ODESLÁNO', dataset: { testid: 'sent' } }),
+    el('span', { class: 'sticker sticker--r sent', text: T().sentSticker, dataset: { testid: 'sent' } }),
     el('p', { class: 'sent-msg' }));
   let mode = null;
   const cur = { state: null };
@@ -264,13 +249,13 @@ export function buildResult(ctx) {
   const state0 = ctx.state;
   const q = state0.question;
   const rec = state0.round?.find((r) => r.playerId === state0.me.id) ?? null;
-  const message = pick(rec?.correct ? GOOD_MESSAGES : BAD_MESSAGES);
+  const message = pick(rec?.correct ? T().good : T().bad);
 
   if (!rec) {
     return {
       root: el('div', { class: 'center', dataset: { testid: 'joined-late' } },
-        el('div', { class: 'sticker sticker--r big-sticker', text: 'KVÍZ' }),
-        el('p', { class: 'lead', text: 'Naskakuješ v další otázce.' })),
+        el('div', { class: 'sticker sticker--r big-sticker', text: T().quiz }),
+        el('p', { class: 'lead', text: T().lateJoin })),
       update() {},
       bad: false,
     };
@@ -281,34 +266,34 @@ export function buildResult(ctx) {
   let root;
   if (rec.correct) {
     root = el('div', { class: 'center result', dataset: { testid: 'result', correct: 'true' } },
-      el('div', { class: 'sticker big-sticker pop-in', text: 'SPRÁVNĚ!' }),
+      el('div', { class: 'sticker big-sticker pop-in', text: T().correct }),
       el('div', { class: 'points pop-in' },
         el('span', { class: 'points-num', dataset: { testid: 'result-points', value: rec.points }, text: formatPoints(rec.points) }),
         el('span', { class: 'points-word', text: pointsWord(rec.points) })),
       rec.streak >= 2 && el('div', { class: 'streak' },
-        el('span', { class: 'streak-line', text: `🔥 ${rec.streak} v řadě` }),
-        rec.bonus > 0 && el('span', { class: 'bonus', text: `z toho bonus za sérii +${rec.bonus}` })),
+        el('span', { class: 'streak-line', text: T().streakLine(rec.streak) }),
+        rec.bonus > 0 && el('span', { class: 'bonus', text: T().bonus(rec.bonus) })),
       el('p', { class: 'small', text: message }),
       tile);
     confetti();
     navigator.vibrate?.([40, 60, 40]);
   } else {
     root = el('div', { class: 'center result', dataset: { testid: 'result', correct: 'false' } },
-      el('div', { class: 'miss', text: rec.choice == null ? 'NESTIHL(A) JSI' : 'VEDLE' }),
+      el('div', { class: 'miss', text: rec.choice == null ? T().tooLate : T().miss }),
       el('div', { class: 'points' },
         el('span', { class: 'points-num', dataset: { testid: 'result-points', value: rec.points }, text: formatPoints(rec.points) }),
         el('span', { class: 'points-word', text: pointsWord(rec.points) })),
-      ctx.streakBefore >= 2 && el('p', { class: 'small', text: 'Série je v háji.' }),
+      ctx.streakBefore >= 2 && el('p', { class: 'small', text: T().streakLost }),
       el('p', { class: 'small', text: message }),
-      el('p', { class: 'small', text: 'Správně bylo:' }),
+      el('p', { class: 'small', text: T().wasCorrect }),
       tile);
   }
   return { root, update() {}, bad: !rec.correct };
 }
 
 function rankChange(delta) {
-  if (delta > 0) return `▲ o ${delta} nahoru`;
-  if (delta < 0) return `▼ o ${-delta} dolů`;
+  if (delta > 0) return T().rankUp(delta);
+  if (delta < 0) return T().rankDown(-delta);
   return '';
 }
 
@@ -325,10 +310,10 @@ export function buildScores() {
     const s = cur.state;
     if (!s) return;
     const sec = Math.ceil(remainingMs(s.deadline) / 1000);
-    next.textContent = `Další otázka za ${sec}…`;
+    next.textContent = T().nextIn(sec);
   });
   return {
-    root: el('div', { class: 'center scores' }, ring, el('p', { class: 'small', text: 'místo' }), change,
+    root: el('div', { class: 'center scores' }, ring, el('p', { class: 'small', text: T().place }), change,
       el('p', { class: 'total-line' }, total, ' ', totalWord), gap, next),
     update(state) {
       cur.state = state;
@@ -346,9 +331,9 @@ export function buildScores() {
       const above = state.players.filter((p) => p.total > mine.total).sort((a, b) => a.total - b.total)[0];
       if (above) {
         const diff = above.total - mine.total;
-        gap.textContent = `${above.nickname} je před tebou o ${formatPoints(diff)} ${pointsWord(diff)}.`;
+        gap.textContent = T().ahead(above.nickname, `${formatPoints(diff)} ${pointsWord(diff)}`);
       } else {
-        gap.textContent = 'Vedeš! Nezakřikni to.';
+        gap.textContent = T().leading;
       }
     },
   };
@@ -359,22 +344,22 @@ export function buildFinal(ctx) {
   const mine = me(state0);
   const r = mine.rank;
   let icon, head, sub;
-  if (r === 1) { icon = '🏆'; head = 'VYHRÁL(A) JSI!'; confetti({ durationMs: 3000 }); }
-  else if (r <= 3) { icon = r === 2 ? '🥈' : '🥉'; head = 'Bedna!'; }
-  else { icon = null; sub = 'Účast se taky počítá. Prý.'; }
+  if (r === 1) { icon = '🏆'; head = T().won; confetti({ durationMs: 3000 }); }
+  else if (r <= 3) { icon = r === 2 ? '🥈' : '🥉'; head = T().podium; }
+  else { icon = null; sub = T().joined; }
   const rankEl = el('span', { class: 'final-rank', dataset: { testid: 'final-rank', rank: r, value: r }, text: r });
-  if (r > 3) head = [rankEl, '. místo'];
+  if (r > 3) head = [rankEl, T().nthPlace];
   return {
     root: el('div', { class: 'center final' },
       icon && el('div', { class: 'trophy pop-in', text: icon }),
       el('div', { class: 'sticker sticker--l big-sticker pop-in' }, head),
-      r <= 3 && el('p', { class: 'final-place small' }, 'Pořadí: ', rankEl, '.'),
+      r <= 3 && el('p', { class: 'final-place small' }, T().rankLabel, rankEl, '.'),
       sub && el('p', { class: 'lead', text: sub }),
       el('p', { class: 'total-line' },
         el('span', { class: 'total-num', dataset: { testid: 'total', total: mine.total, value: mine.total }, text: formatPoints(mine.total) }), ` ${pointsWord(mine.total)}`),
-      el('p', { class: 'small', text: `Správně ${mine.correctCount} z ${state0.quiz.questionCount}` }),
-      el('p', { class: 'small', text: `Nejdelší série ${mine.bestStreak}×` }),
-      el('p', { class: 'foot', text: 'Díky za hru. Sleduj velkou obrazovku.' })),
+      el('p', { class: 'small', text: T().correctOf(mine.correctCount, state0.quiz.questionCount) }),
+      el('p', { class: 'small', text: T().bestStreak(mine.bestStreak) }),
+      el('p', { class: 'foot', text: T().thanks })),
     update() {},
   };
 }

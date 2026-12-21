@@ -61,4 +61,15 @@ public sealed class GameEngineLanguageTests
         h.Ok(h.Engine.Answer("conn-Pepa", 0, 1));
         Assert.Equal([0, 1], h.Admin.Question!.AnswerCounts);
     }
+
+    [Fact]
+    public void Peek_returns_the_quiz_languages_for_the_join_screen()
+    {
+        var h = new GameHarness().WithSession(BilingualQuiz());
+
+        var peek = h.Engine.Peek(h.Code);
+
+        Assert.True(peek.Ok);
+        Assert.Equal(["cs", "en"], peek.Languages);
+    }
 }

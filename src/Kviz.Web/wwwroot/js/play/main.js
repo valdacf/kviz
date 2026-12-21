@@ -3,6 +3,7 @@ import { createHub } from '/js/shared/hub.js';
 import { el, formatPoints, avatarEl } from '/js/shared/ui.js';
 import * as S from './screens.js';
 import { quizLanguages, langLabel } from '/js/shared/lang.js';
+import { T, setUiLang, uiLang } from './texts.js';
 
 const CODE = decodeURIComponent(location.pathname.split('/').filter(Boolean).pop() ?? '').trim().toUpperCase();
 const PLAYER_KEY = 'kviz.player';
@@ -38,8 +39,12 @@ function lastNickname() {
 let chosenLang = (() => { try { return localStorage.getItem(LANG_KEY); } catch { return null; } })();
 const langSwitchEl = el('div', { class: 'lang-switch', dataset: { testid: 'lang-switch' } });
 
-function currentLang(state) {
-  const langs = quizLanguages(state);
+// Quiz languages: from the state once joined, from PlayerPeek on the join screen.
+let peekLanguages = null;
+const knownLanguages = () => (lastState?.me ? quizLanguages(lastState) : peekLanguages ?? ['cs']);
+
+function currentLang() {
+  const langs = knownLanguages();
   if (chosenLang && langs.includes(chosenLang)) return chosenLang;
   const browser = (navigator.language ?? '').slice(0, 2).toLowerCase();
   return langs.includes(browser) ? browser : langs[0];
@@ -48,13 +53,23 @@ function currentLang(state) {
 function setLang(lang) {
   chosenLang = lang;
   try { localStorage.setItem(LANG_KEY, lang); } catch { /* storage blocked */ }
-  render();
+  if (lastState?.me) render();
+  else if (screenKey?.startsWith('join')) showJoin();
 }
 
-// Bilingual quizzes only: inside the topbar during the game, floating in the lobby.
-function placeLangSwitch(state, lang) {
-  const langs = quizLanguages(state);
-  if (!state?.me || langs.length < 2) { langSwitchEl.remove(); return; }
+// The screen key carries the UI language, so a switch rebuilds the screen in the new language.
+function applyUiLang() {
+  const lang = setUiLang(currentLang());
+  document.documentElement.lang = lang;
+  document.querySelector('.rotate-overlay .sticker').textContent = T().rotate;
+  return lang;
+}
+
+// Bilingual quizzes only: inside the topbar during the game, floating on the join screen and in the lobby.
+function placeLangSwitch() {
+  const langs = knownLanguages();
+  const lang = currentLang();
+  if (langs.length < 2) { langSwitchEl.remove(); return; }
   if (langSwitchEl.dataset.langs !== langs.join(',')) {
     langSwitchEl.dataset.langs = langs.join(',');
     langSwitchEl.replaceChildren(...langs.map((l) => el('button', {
@@ -78,11 +93,12 @@ let lastState = null;
 let hadPlayer = false;
 let pending = null;            // { qi, choice } – local choice until PlayerAnswer returns
 let streakBefore = 0;
-const sentMessages = new Map(); // question index -> message, chosen once
+const sentMessages = new Map(); // question index -> index into T().sent, chosen once
 let screenKey = null;
 let current = null;
 
-function mount(key, build) {
+function mount(baseKey, build) {
+  const key = `${baseKey}@${applyUiLang()}`;
   if (screenKey !== key) {
     S.clearTickers();
     screenKey = key;
@@ -105,8 +121,16 @@ function setScreen(name, phase = '') {
 // ---- non-game screens ----
 function showJoin() {
   setScreen('join');
-  const scr = mount('join', () => S.buildJoin({ nickname: lastNickname(), onJoin: join }));
-  scr.update(null, ui);
+  const typed = screenEl.querySelector('[data-testid="join-nickname"]')?.value;
+  const scr = mount('join', () => S.buildJoin({ nickname: typed ?? lastNickname(), onJoin: join }));
+  scr.update(null, { ...ui, joinError: joinErrorText(ui.joinError) });
+  placeLangSwitch();
+}
+function joinErrorText(code) {
+  if (!code) return '';
+  if (code === 'kicked') return T().kicked;
+  if (code === 'conn_lost') return T().connLost;
+  return T().joinErrors[code] ?? T().joinFailed;
 }
 function showInvalid() {
   releaseWakeLock();
@@ -140,12 +164,13 @@ async function attach(invoke) {
   const p = await invoke('PlayerPeek', CODE);
   if (p.ok) {
     ui.quizTitle = p.quizTitle;
+    peekLanguages = p.languages ?? null;
     ui.joinDisabled = false;
   } else if (p.error === 'bad_code') {
     showInvalid();
     return;
   } else if (p.error === 'game_over') {
-    ui.joinError = S.JOIN_ERRORS.game_over;
+    ui.joinError = 'game_over';
     ui.joinDisabled = true;
   }
   if (!hadPlayer) showJoin();
@@ -162,7 +187,7 @@ async function join(nickname) {
     r = await hub.invoke('PlayerJoin', CODE, nickname);
   } catch {
     ui.joining = false;
-    ui.joinError = 'Spojení se ztratilo. Zkus to znovu.';
+    ui.joinError = 'conn_lost';
     showJoin();
     return;
   }
@@ -174,7 +199,7 @@ async function join(nickname) {
   }
   if (r.error === 'bad_code') { showInvalid(); return; }
   if (r.error === 'game_over') ui.joinDisabled = true;
-  ui.joinError = S.JOIN_ERRORS[r.error] ?? 'Něco se pokazilo. Zkus to znovu.';
+  ui.joinError = r.error ?? 'failed';
   showJoin();
 }
 
@@ -183,7 +208,7 @@ function onKicked() {
   hadPlayer = false;
   lastState = null;
   pending = null;
-  ui.joinError = S.KICKED_TEXT;
+  ui.joinError = 'kicked';
   ui.joinDisabled = false;
   showJoin();
   hub.reattach().catch(() => {}); // refreshes the quiz title through PlayerPeek
@@ -208,12 +233,12 @@ function onStatus(status) {
   clearTimeout(connectingTimer);
   if (status === 'reconnecting') {
     bannerLost = true;
-    showBanner('Hledám signál…', true);
+    showBanner(T().searching, true);
   } else if (status === 'connecting') {
-    connectingTimer = setTimeout(() => { bannerLost = true; showBanner('Hledám signál…', true); }, 3000);
+    connectingTimer = setTimeout(() => { bannerLost = true; showBanner(T().searching, true); }, 3000);
   } else if (status === 'connected' && bannerLost) {
     bannerLost = false;
-    showBanner('Zpátky ve hře', false);
+    showBanner(T().back, false);
     bannerTimer = setTimeout(() => { bannerEl.hidden = true; }, 1000);
   }
 }
@@ -232,7 +257,7 @@ function answer(choice) {
   if (effectiveChoice(s) != null) return;
   const mine = { qi, choice };
   pending = mine;
-  if (!sentMessages.has(qi)) sentMessages.set(qi, S.SENT_MESSAGES[Math.floor(Math.random() * S.SENT_MESSAGES.length)]);
+  if (!sentMessages.has(qi)) sentMessages.set(qi, Math.floor(Math.random() * T().sent.length));
   navigator.vibrate?.(30);
   render();
   const unlock = () => { if (pending === mine) { pending = null; render(); } };
@@ -263,7 +288,7 @@ function updateTopbar(state, mine) {
       el('span', { class: 'who' }, avatarEl({ avatar: state.me.avatar }), el('span', { class: 'who-nick', text: state.me.nickname })),
       el('span', { class: 'pts tabular', dataset: { testid: 'topbar-total' } }));
   }
-  topbarEl.querySelector('.pts').textContent = `${formatPoints(mine?.total ?? 0)} b.`;
+  topbarEl.querySelector('.pts').textContent = `${formatPoints(mine?.total ?? 0)} ${T().pointsShort}`;
 }
 
 function render() {
@@ -274,7 +299,8 @@ function render() {
     if (s.phase === 'none' && hadPlayer) showEnded();
     return;
   }
-  const lang = currentLang(s);
+  applyUiLang();
+  const lang = currentLang();
   hadPlayer = true;
   requestWakeLock();
   if (pending && (s.phase !== 'answering' || s.question?.index !== pending.qi)) pending = null;
@@ -300,7 +326,7 @@ function render() {
       saveStreak(s.question.index, streakBefore);
       const scr = mount(qkey, () => S.buildAnswering({ onAnswer: answer }));
       const choice = effectiveChoice(s);
-      scr.update(s, { lang, choice, sentMessage: sentMessages.get(s.question.index) ?? (choice != null ? S.SENT_MESSAGES[0] : null) });
+      scr.update(s, { lang, choice, sentMessage: choice != null ? T().sent[sentMessages.get(s.question.index) ?? 0] : null });
     } else if (s.phase === 'reveal') {
       bad = mount(qkey, () => S.buildResult({ state: s, lang, streakBefore: loadStreak(s.question.index) ?? streakBefore })).bad;
     } else if (s.phase === 'scores') {
@@ -310,7 +336,7 @@ function render() {
     }
   }
   body.classList.toggle('is-bad', bad);
-  placeLangSwitch(s, lang);
+  placeLangSwitch();
 }
 
 // ---- wake lock ----

@@ -284,7 +284,7 @@ public sealed record OpResult(bool Ok, string? Error = null)
     public static OpResult Fail(string error) => new(false, error);
 }
 public sealed record JoinResult(bool Ok, string? Error, string? PlayerId, string? Secret);
-public sealed record PeekResult(bool Ok, string? Error, string? QuizTitle);
+public sealed record PeekResult(bool Ok, string? Error, string? QuizTitle, IReadOnlyList<string>? Languages = null);
 ```
 JSON: `{"ok":true,"error":null}`, `{"ok":false,"error":"nickname_taken"}`, `{"ok":true,"error":null,"playerId":"K7M2QX9A","secret":"9f2c…32 hex"}`, `{"ok":true,"error":null,"quizTitle":"Na zdraví!"}`, `{"ok":false,"error":"bad_code","quizTitle":null}`.
 

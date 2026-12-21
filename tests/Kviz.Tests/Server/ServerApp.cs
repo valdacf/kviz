@@ -111,4 +111,4 @@ public sealed class ServerApp : WebApplicationFactory<Program>
 
 public sealed record OpResultDto(bool Ok, string? Error);
 public sealed record JoinResultDto(bool Ok, string? Error, string? PlayerId, string? Secret);
-public sealed record PeekResultDto(bool Ok, string? Error, string? QuizTitle);
+public sealed record PeekResultDto(bool Ok, string? Error, string? QuizTitle, string[]? Languages = null);

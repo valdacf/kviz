@@ -14,8 +14,8 @@ public sealed class GameEnginePlayerTests
         var code = h.Code;
         var count = h.Publisher.Broadcasts.Count;
         Assert.Equal(new PeekResult(false, ErrorCodes.BadCode, null), h.Engine.Peek("ZZZZZZZZ"));
-        Assert.Equal(new PeekResult(true, null, "Testovací kvíz"), h.Engine.Peek(code));
-        Assert.Equal(new PeekResult(true, null, "Testovací kvíz"), h.Engine.Peek(code.ToLowerInvariant()));
+        Assert.Equal("Testovací kvíz", h.Engine.Peek(code).QuizTitle);
+        Assert.Equal(["cs"], h.Engine.Peek(code.ToLowerInvariant()).Languages);
         Assert.Equal(count, h.Publisher.Broadcasts.Count);
 
         h.Join("Pepa");

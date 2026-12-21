@@ -27,7 +27,7 @@ Tento dokument zpřesňuje původní stručné zadání vlastníka. Technické k
 2. **Lobby**: vidí sebe a ostatní, čeká na start.
 3. Každá otázka: čtení otázky -> odpovídání (text otázky + 4 velká tlačítka 2×2, u otázky ANO/NE 2 tlačítka) -> „odesláno“ -> výsledek kola (správně/špatně, body, série) -> průběžné pořadí.
 4. **Finále**: svoje umístění a body. Po zavření session adminem: „Hra skončila“.
-5. **Jazyk** (jen u vícejazyčného kvízu): přepínač CZ/EN v lobby a v horní liště během hry. Výchozí je jazyk prohlížeče, když ho kvíz má, jinak primární jazyk kvízu; volba se pamatuje v `localStorage["kviz.lang"]`. Překládají se jen otázky a odpovědi, ovládání mobilu zůstává česky.
+5. **Jazyk** (jen u vícejazyčného kvízu): přepínač CZ/EN na obrazovce s přezdívkou, v lobby a v horní liště během hry. Jazyky kvízu zná klient z `PlayerPeek` (`languages`). Výchozí je jazyk prohlížeče, když ho kvíz má, jinak primární jazyk kvízu; volba se pamatuje v `localStorage["kviz.lang"]`. Ve zvoleném jazyce jsou otázky, odpovědi i ovládání mobilu (`js/play/texts.js`: cs, ostatní jazyky dostanou angličtinu).
 
 ### Vícejazyčný kvíz a otázky ANO/NE
 - Kvíz může mít 1–2 jazyky (`languages` v `quiz.json`, první = primární). Server posílá všem všechny jazyky, výběr jazyka je čistě na klientovi.
