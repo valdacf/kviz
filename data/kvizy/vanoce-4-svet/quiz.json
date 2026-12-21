@@ -6,7 +6,7 @@
     {
       "text": {
         "cs": "Jak se jmenuje kluk, kterého rodina ve filmu Sám doma (1990) zapomene doma?",
-        "en": "In Home Alone (1990), what is the name of the boy his family leaves behind?"
+        "en": "In Home Alone (1990), what is the name of the boy whose family accidentally leaves him behind?"
       },
       "answers": ["Buzz", "Marv", "Kevin", "Harry"],
       "correctIndex": 2
@@ -57,7 +57,7 @@
     {
       "text": {
         "cs": "Venezuelský Caracas proslul tím, jak se tam lidé před Vánoci dopravují na ranní mše. Jak?",
-        "en": "Caracas, Venezuela, is famous for how people get to early-morning Mass before Christmas. How?"
+        "en": "In the run-up to Christmas, people in Caracas, Venezuela, famously travel to early-morning Mass in an unusual way. How?"
       },
       "answers": [
         { "cs": "Na oslech", "en": "On donkeys" },
@@ -65,7 +65,8 @@
         { "cs": "Pozpátku", "en": "Walking backwards" },
         { "cs": "Na kolečkových bruslích", "en": "On roller skates" }
       ],
-      "correctIndex": 3
+      "correctIndex": 3,
+      "questionSeconds": 15
     },
     {
       "text": {
@@ -73,7 +74,7 @@
         "en": "Rudolph the Red-Nosed Reindeer was born in 1939. Where did he first appear?"
       },
       "answers": [
-        { "cs": "V reklamní knížce obchodního domu", "en": "In a store's free booklet" },
+        { "cs": "V reklamní knížce obchodního domu", "en": "In a department store's free booklet" },
         { "cs": "V kresleném filmu Walta Disneyho", "en": "In a Walt Disney cartoon" },
         { "cs": "V rozhlasové písničce", "en": "In a radio song" },
         { "cs": "Na plakátu Coca-Coly", "en": "On a Coca-Cola poster" }
@@ -99,7 +100,7 @@
     {
       "text": {
         "cs": "V mexické Oaxace se každý rok 23. prosince soutěží ve vyřezávání figurek a betlémů. Z čeho?",
-        "en": "Every December 23, Oaxaca in Mexico holds a contest for carved figures and nativity scenes. Carved from what?"
+        "en": "Every 23 December, Oaxaca in Mexico holds a contest for carved figures and nativity scenes. Carved from what?"
       },
       "answers": [
         { "cs": "Z melounů", "en": "Watermelons" },
@@ -114,7 +115,7 @@
         "cs": "Kdo napsal a nakreslil knížku Jak Grinch ukradl Vánoce (1957)?",
         "en": "Who wrote and illustrated How the Grinch Stole Christmas! (1957)?"
       },
-      "answers": ["Dr. Seuss", "Roald Dahl", "Walt Disney", "Tim Burton"],
+      "answers": ["Dr Seuss", "Roald Dahl", "Walt Disney", "Tim Burton"],
       "correctIndex": 0
     },
     {
@@ -134,7 +135,7 @@
       "type": "yesno",
       "text": {
         "cs": "Dostal Vánoční ostrov v Indickém oceánu jméno proto, že ho kapitán pojmenoval 25. prosince?",
-        "en": "Did Christmas Island in the Indian Ocean get its name because a captain named it on December 25?"
+        "en": "Did Christmas Island in the Indian Ocean get its name because a captain named it on 25 December?"
       },
       "correct": true
     },
@@ -155,7 +156,7 @@
     {
       "text": {
         "cs": "Kdo každý Štědrý den „sleduje“ na radarech let Santy a hlásí dětem jeho polohu? Tradice začala v roce 1955.",
-        "en": "Who “tracks” Santa's flight on radar every Christmas Eve and tells kids where he is? The tradition began in 1955."
+        "en": "Who “tracks” Santa's flight on radar every Christmas Eve and tells children where he is? The tradition began in 1955."
       },
       "answers": ["NASA", "NORAD", "FBI", "Greenpeace"],
       "correctIndex": 1,
@@ -170,7 +171,7 @@
         { "cs": "Za práci o Vánocích", "en": "Working at Christmas" },
         { "cs": "Za kácení jedlí", "en": "Cutting down fir trees" },
         { "cs": "Za slavení Vánoc", "en": "Celebrating Christmas" },
-        { "cs": "Za sněhuláka u kostela", "en": "A snowman by the church" }
+        { "cs": "Za sněhuláka u kostela", "en": "Building a snowman by a church" }
       ],
       "correctIndex": 2
     },
@@ -185,7 +186,7 @@
     {
       "text": {
         "cs": "Na Štědrý den 1968 kroužilo Apollo 8 kolem Měsíce a posádka v přímém přenosu četla lidem na Zemi. Z čeho?",
-        "en": "On Christmas Eve 1968, Apollo 8 was orbiting the Moon and the crew read to people on Earth live on TV. From what?"
+        "en": "On Christmas Eve 1968, Apollo 8 was orbiting the Moon and the crew gave a live TV reading to people on Earth. What did they read from?"
       },
       "answers": [
         { "cs": "Z biblické knihy Genesis", "en": "The Book of Genesis" },

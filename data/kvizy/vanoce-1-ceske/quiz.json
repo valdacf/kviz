@@ -1,6 +1,6 @@
 {
   "title": "Vánoce I: České Vánoce / Czech Christmas",
-  "description": "Kapr ve vaně, Ježíšek místo Santy a zlaté prasátko pro vytrvalé. / A carp in the bathtub, Baby Jesus instead of Santa and a golden piglet for those who last.",
+  "description": "Kapr ve vaně, Ježíšek místo Santy a zlaté prasátko pro vytrvalé. / A carp in the bathtub, Baby Jesus instead of Santa and a golden piglet for anyone who can hold out.",
   "languages": ["cs", "en"],
   "questions": [
     {
@@ -33,15 +33,16 @@
     {
       "type": "yesno",
       "text": {
-        "cs": "Mikuláš s čertem a andělem obchází české děti na Štědrý večer, 24. prosince.",
-        "en": "St Nicholas (Mikuláš), with a devil and an angel in tow, visits Czech children on Christmas Eve, 24 December."
+        "cs": "Chodí Mikuláš s čertem a andělem za českými dětmi na Štědrý večer, 24. prosince?",
+        "en": "Does St Nicholas (Mikuláš), with a devil and an angel in tow, visit Czech children on Christmas Eve, 24 December?"
       },
-      "correct": false
+      "correct": false,
+      "questionSeconds": 15
     },
     {
       "text": {
         "cs": "Štědrý den býval dnem půstu. Co prý večer uvidí ten, kdo do večeře nic nesní?",
-        "en": "Christmas Eve used to be a day of fasting. What are Czech kids told they will see if they eat nothing until dinner?"
+        "en": "Christmas Eve used to be a day of fasting. What are Czech children told they will see if they eat nothing until dinner?"
       },
       "answers": [
         { "cs": "Zlaté prasátko", "en": "A golden piglet" },
@@ -68,7 +69,7 @@
     {
       "text": {
         "cs": "„Barborky“ se řežou 4. prosince a do Štědrého dne mají ve váze rozkvést. Z jakého stromu jsou nejčastěji?",
-        "en": "Twigs called 'Barborky' are cut on 4 December, St Barbara's Day, to bloom in a vase by Christmas Eve. Which tree do they usually come from?"
+        "en": "Twigs called “barborky” are cut on 4 December, St Barbara's Day, to bloom in a vase by Christmas Eve. Which tree do they usually come from?"
       },
       "answers": [
         { "cs": "Ze smrku", "en": "Spruce" },
@@ -82,8 +83,8 @@
     {
       "type": "yesno",
       "text": {
-        "cs": "Linecké cukroví, české vánoční pečivo slepované marmeládou, se jmenuje podle rakouského města Linec.",
-        "en": "Linecké, the jam-filled Czech Christmas cookies, are named after the Austrian city of Linz."
+        "cs": "Jmenuje se linecké cukroví, české vánoční pečivo slepované marmeládou, podle rakouského města Linec?",
+        "en": "Are linecké, the jam-filled Czech Christmas biscuits, named after the Austrian city of Linz?"
       },
       "correct": true
     },
@@ -109,14 +110,14 @@
         { "cs": "Z ořechových skořápek", "en": "Walnut shells" },
         { "cs": "Z pomerančové kůry", "en": "Orange peel" },
         { "cs": "Z kapřích šupin", "en": "Carp scales" },
-        { "cs": "Z lineckého těsta", "en": "Cookie dough" }
+        { "cs": "Z lineckého těsta", "en": "Biscuit dough" }
       ],
       "correctIndex": 0
     },
     {
       "text": {
         "cs": "Česká mše vánoční z roku 1796 začíná slovy „Hej, mistře, vstaň bystře!“ a zní každé Vánoce. Kdo ji složil?",
-        "en": "The Czech Christmas Mass of 1796, which opens with 'Hej, mistře!' ('Hey, master!'), is performed every Christmas. Who composed it?"
+        "en": "The Czech Christmas Mass (1796), which opens with “Hej, mistře!” (“Hey, master!”), is performed every Christmas. Who composed it?"
       },
       "answers": [
         "Antonín Dvořák",
@@ -130,8 +131,8 @@
     {
       "type": "yesno",
       "text": {
-        "cs": "Bramborový salát jedli Češi ke štědrovečerní večeři už ve středověku.",
-        "en": "Czechs were already eating potato salad for Christmas Eve dinner back in the Middle Ages."
+        "cs": "Jedli Češi bramborový salát ke štědrovečerní večeři už ve středověku?",
+        "en": "Were Czechs already eating potato salad for Christmas Eve dinner back in the Middle Ages?"
       },
       "correct": false
     },
@@ -165,7 +166,7 @@
     {
       "text": {
         "cs": "První „vánoční strom republiky“ se sbírkou pro opuštěné děti se rozsvítil roku 1924. Ve kterém městě?",
-        "en": "In 1924 the first 'Christmas Tree of the Republic' was lit on a town square to raise money for abandoned children. In which city?"
+        "en": "In 1924 the first “Christmas Tree of the Republic” was lit on a town square to raise money for abandoned children. In which city?"
       },
       "answers": [
         { "cs": "Praha", "en": "Prague" },
@@ -179,8 +180,8 @@
     {
       "type": "yesno",
       "text": {
-        "cs": "Pohádku Tři oříšky pro Popelku vysílá o Vánocích i norská televize – a všechny postavy v ní mluví hlasem jednoho muže.",
-        "en": "The Czech film Three Wishes for Cinderella is a Christmas TV staple in Norway too – and there one man voices every character."
+        "cs": "Vysílá pohádku Tři oříšky pro Popelku o Vánocích i norská televize – a mluví v ní všechny postavy hlasem jednoho muže?",
+        "en": "Is the Czech film Three Wishes for Cinderella a Christmas TV staple in Norway too – with one man voicing every character?"
       },
       "correct": true,
       "questionSeconds": 15
@@ -188,13 +189,13 @@
     {
       "text": {
         "cs": "K vůni českých Vánoc patří „purpura“. Co to je?",
-        "en": "The smell of a Czech Christmas includes something called 'purpura'. What is it?"
+        "en": "The smell of a Czech Christmas includes something called “purpura”. What is it?"
       },
       "answers": [
         { "cs": "Punč z červeného vína", "en": "Red-wine punch" },
         { "cs": "Fialová svíčka na věnec", "en": "A purple wreath candle" },
         { "cs": "Vonná směs na horkou plotnu", "en": "Fragrant mix for a hot stove" },
-        { "cs": "Cukroví s povidly", "en": "Plum-jam cookies" }
+        { "cs": "Cukroví s povidly", "en": "Plum-jam biscuits" }
       ],
       "correctIndex": 2
     },
@@ -215,7 +216,7 @@
     {
       "text": {
         "cs": "Krýzovy jesličky v Jindřichově Hradci jsou největší lidový mechanický betlém světa. Jak dlouho je punčochář Tomáš Krýza tvořil?",
-        "en": "Krýza's Crèche in Jindřichův Hradec is the world's largest folk mechanical nativity scene. How long did stocking-maker Tomáš Krýza spend building it?"
+        "en": "Krýza's Crèche in Jindřichův Hradec holds the Guinness record as the world's largest mechanical nativity scene. How long did stocking-maker Tomáš Krýza spend building it?"
       },
       "answers": [
         { "cs": "Jednu zimu", "en": "One winter" },

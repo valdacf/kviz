@@ -32,8 +32,8 @@
     {
       "type": "yesno",
       "text": {
-        "cs": "Sněhurka (Sněguročka), která v Rusku doprovází Dědu Mráze, je podle tradice jeho manželka.",
-        "en": "Snegurochka, the Snow Maiden who accompanies Russia's Ded Moroz (Grandfather Frost), is traditionally his wife."
+        "cs": "Je Sněhurka (Sněguročka), která v Rusku doprovází Dědu Mráze, podle tradice jeho manželka?",
+        "en": "Is Snegurochka, the Snow Maiden who accompanies Russia's Ded Moroz (Grandfather Frost), traditionally his wife?"
       },
       "correct": false,
       "questionSeconds": 15
@@ -80,8 +80,8 @@
     {
       "type": "yesno",
       "text": {
-        "cs": "Poláci u štědrovečerního stolu tradičně prostírají jedno místo navíc – pro nečekaného hosta.",
-        "en": "Poles traditionally set one extra place at the Christmas Eve table – for an unexpected guest."
+        "cs": "Prostírají Poláci u štědrovečerního stolu tradičně jedno místo navíc – pro nečekaného hosta?",
+        "en": "Do Poles traditionally set one extra place at the Christmas Eve table – for an unexpected guest?"
       },
       "correct": true
     },
@@ -129,8 +129,8 @@
     {
       "type": "yesno",
       "text": {
-        "cs": "Na Ukrajině jsou od roku 2023 státním svátkem Vánoce 25. prosince, ne už 7. ledna.",
-        "en": "Since 2023, Ukraine's Christmas public holiday has been 25 December rather than 7 January."
+        "cs": "Jsou na Ukrajině od roku 2023 státním svátkem Vánoce 25. prosince, a ne už 7. ledna?",
+        "en": "Since 2023, has Ukraine's Christmas bank holiday fallen on 25 December rather than 7 January?"
       },
       "correct": true
     },
@@ -192,8 +192,8 @@
     {
       "type": "yesno",
       "text": {
-        "cs": "Pravoslavní Srbové slaví Boží hod vánoční ve stejný den jako Češi.",
-        "en": "Orthodox Serbs celebrate Christmas Day on the same date as the Czechs do."
+        "cs": "Slaví pravoslavní Srbové Boží hod vánoční ve stejný den jako Češi?",
+        "en": "Do Orthodox Serbs celebrate Christmas Day on the same date as Czechs?"
       },
       "correct": false
     },
