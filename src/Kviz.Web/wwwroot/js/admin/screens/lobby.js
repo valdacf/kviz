@@ -3,12 +3,14 @@ import { el, avatarEl } from '../../shared/ui.js';
 import { renderQr } from '../../shared/qr.js';
 import * as sound from '../sound.js';
 
-const SLOTS = 8;
+const MAX_PLAYERS = 64;
+// The grid grows with the crowd: the smallest capacity that still fits everybody.
+const CAPACITIES = [8, 16, 32, MAX_PLAYERS];
 
 function hint(n) {
   if (n === 0) return 'Čekáme na první odvážlivce…';
   if (n === 1) return 'Jeden hráč je taky kvíz. Smutný, ale kvíz.';
-  if (n >= SLOTS) return 'Plno! Víc se nás nevejde.';
+  if (n >= MAX_PLAYERS) return 'Plno! Víc se nás nevejde.';
   return 'Až budete všichni, mačkej START.';
 }
 
@@ -90,12 +92,14 @@ export function createLobby(state, { invoke }) {
     const players = s.players;
     const ids = new Set(players.map((p) => p.id));
     for (const id of [...playerEls.keys()]) if (!ids.has(id)) playerEls.delete(id);
-    const children = players.slice(0, SLOTS).map(slotFor);
-    while (children.length < SLOTS) {
+    const cap = CAPACITIES.find((c) => c >= players.length) ?? MAX_PLAYERS;
+    const children = players.slice(0, cap).map(slotFor);
+    while (children.length < cap) {
       children.push(el('div', { class: 'lobby__slot lobby__slot--empty' }, el('span', { text: 'volno' })));
     }
+    root.dataset.cap = String(cap);
     slots.replaceChildren(...children);
-    heading.textContent = `Kdo hraje (${players.length}/${SLOTS})`;
+    heading.textContent = `Kdo hraje (${players.length}/${MAX_PLAYERS})`;
     hintEl.textContent = hint(players.length);
     start.disabled = players.length === 0;
     current = s;

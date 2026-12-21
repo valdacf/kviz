@@ -3,6 +3,7 @@ import { el, avatarEl, shapeEl } from '../../shared/ui.js';
 import { remainingMs, progress } from '../../shared/clock.js';
 import * as sound from '../sound.js';
 import { createFuse, questionSizeClass, answerSizeClass, plural, zFor } from '../util.js';
+import { secondaryTexts, answerColorClass, answerCount } from '../../shared/lang.js';
 
 const RING_C = 2 * Math.PI * 45;
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -15,12 +16,22 @@ function mediaEl(url) {
   return box;
 }
 
-function questionText(q, sizeOverride) {
+// A bilingual quiz shows the other language under the primary text, smaller.
+function questionText(state, q, sizeOverride) {
+  const others = secondaryTexts(state, q).map((t) => t.text);
+  const longest = [q.text, ...others].reduce((a, b) => (b.length > a.length ? b : a));
   return el('h1', {
-    class: ['round__q', sizeOverride ?? questionSizeClass(q.text)],
-    text: q.text,
+    class: ['round__q', sizeOverride ?? questionSizeClass(longest)],
     dataset: { testid: 'question-text' },
-  });
+  }, el('span', { text: q.text }), others.map((t) => el('span', { class: 'qtext-2', text: t })));
+}
+
+function answerTextEl(state, q, i) {
+  const text = q.answers?.[i] ?? '';
+  const others = secondaryTexts(state, q).map((t) => t.answers?.[i]).filter((t) => t && t !== text);
+  if (q.kind === 'yesno') return el('span', { class: 'ans-text', text: [text, ...others].join(' / ') });
+  return el('span', { class: ['ans-text', answerSizeClass([text, ...others].join(' ')), others.length && 'is-bi'] },
+    el('span', { text }), others.map((t) => el('span', { class: 'ans-text-2', text: t })));
 }
 
 function createTimer() {
@@ -62,7 +73,11 @@ function createTimer() {
   };
 }
 
+const STRIP_FULL = 16;
+const PICKS_SHOWN = 8;
+
 // Strip of all players: who already answered (answering only, never what they chose).
+// Above STRIP_FULL players it turns into small avatars without badges, unanswered ones faded.
 function createAnsweredStrip() {
   const count = el('span', { class: 'strip__count' });
   const list = el('div', { class: 'strip__list' });
@@ -96,6 +111,7 @@ function createAnsweredStrip() {
       if (children.some((c, i) => list.children[i] !== c) || list.children.length !== children.length) {
         list.replaceChildren(...children);
       }
+      root.classList.toggle('strip--many', players.length > STRIP_FULL);
       const done = players.filter((p) => p.answered).length;
       count.textContent = `Odpovězeno ${done}/${players.length}`;
     },
@@ -119,10 +135,11 @@ export function createRound(state) {
   if (phase === 'question') {
     const fuse = createFuse('round__fuse');
     const media = mediaEl(q.imageUrl);
-    const head = el('div', { class: ['round__stage', media && 'has-media'] }, questionText(q), media);
-    const closed = el('div', { class: 'round__closed' },
-      [1, 2, 3, 4].map((n) => el('div', { class: `ans ans--${n} round__closedtile` },
-        shapeEl(n - 1), el('span', { text: '???' }))));
+    const head = el('div', { class: ['round__stage', media && 'has-media'] }, questionText(state, q), media);
+    const n = answerCount(q);
+    const closed = el('div', { class: ['round__closed', n === 2 && 'round__closed--2'] },
+      Array.from({ length: n }, (_, i) => el('div', { class: `ans ${answerColorClass(q, i)} round__closedtile` },
+        shapeEl(i), el('span', { text: '???' }))));
     root.append(fuse.el, head, closed);
     return { el: root, tick: (s) => fuse.tick(s), update() {} };
   }
@@ -131,7 +148,7 @@ export function createRound(state) {
   const answers = q.answers ?? [];
   const textSize = q.text.length > 150 ? 'qtext--s' : 'qtext--m';
   const timer = revealing ? null : createTimer();
-  const head = el('div', { class: 'round__head' }, questionText(q, textSize), mediaEl(q.imageUrl), timer?.el);
+  const head = el('div', { class: 'round__head' }, questionText(state, q, textSize), mediaEl(q.imageUrl), timer?.el);
 
   const byChoice = [[], [], [], []];
   if (revealing && state.round) {
@@ -142,21 +159,22 @@ export function createRound(state) {
     }
   }
 
-  const tiles = el('div', { class: 'round__tiles' }, answers.map((text, i) => {
+  const tiles = el('div', { class: ['round__tiles', answers.length === 2 && 'round__tiles--2'] }, answers.map((text, i) => {
     const correct = revealing && q.correctIndex === i;
     const children = [
       shapeEl(i),
-      el('span', { class: ['ans-text', answerSizeClass(text)], text }),
+      answerTextEl(state, q, i),
     ];
     if (revealing) {
       const n = q.answerCounts?.[i] ?? byChoice[i].length;
       children.push(el('span', { class: 'tile__picks' },
-        el('span', { class: 'tile__avatars' }, byChoice[i].map((p) => avatarEl(p))),
+        el('span', { class: 'tile__avatars' }, byChoice[i].slice(0, PICKS_SHOWN).map((p) => avatarEl(p))),
+        byChoice[i].length > PICKS_SHOWN && el('span', { class: 'tile__more tabular', text: `+${byChoice[i].length - PICKS_SHOWN}` }),
         el('span', { class: 'tile__count tabular', text: n })));
       if (correct) children.push(el('span', { class: 'sticker sticker--r tile__sticker caps', text: 'SPRÁVNĚ' }));
     }
     const tile = el('div', {
-      class: ['ans', `ans--${i + 1}`, 'round__tile', revealing && (correct ? 'is-correct' : 'is-dim'), !revealing && 'is-flip'],
+      class: ['ans', answerColorClass(q, i), 'round__tile', revealing && (correct ? 'is-correct' : 'is-dim'), !revealing && 'is-flip'],
       dataset: { testid: 'answer-tile', index: i, correct: revealing ? String(correct) : undefined },
     }, ...children);
     tile.style.animationDelay = `${i * 60}ms`;

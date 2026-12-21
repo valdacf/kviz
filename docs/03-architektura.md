@@ -6,7 +6,7 @@ Technický popis aplikace: názvy, cesty, tvary JSON a signatury odpovídají k�
 
 - **Backend**: ASP.NET Core (.NET 10, minimal API) + SignalR, jeden proces, jedna instance. Stav hry v paměti v singletonu `GameEngine`. Žádná DB, žádná ASP.NET autentizační schémata, žádné cookies.
 - **Frontend**: statické soubory ve `wwwroot`, vanilla JS (ES moduly), **bez build kroku**, bez frameworku. Vendorované knihovny: SignalR klient, generátor QR, písmo.
-- **Protokol hry = snapshoty.** Server po každé změně pošle každému klientovi kompletní stav (`state`) přizpůsobený jeho roli. Klient je čistá funkce `stav -> obrazovka`. Reconnect je stejná cesta jako běžný update. Při ≤ 8 hráčích je cena nulová.
+- **Protokol hry = snapshoty.** Server po každé změně pošle každému klientovi kompletní stav (`state`) přizpůsobený jeho roli. Klient je čistá funkce `stav -> obrazovka`. Reconnect je stejná cesta jako běžný update. Snapshot se staví pro každého hráče zvlášť, takže při max. 64 hráčích jde o 64 snapshotů po ≤ 64 řádcích na změnu – pořád levné.
 - **Čas a pravda jsou na serveru.** Klient dostává `deadline` + `serverNow` a jen kreslí odpočet.
 - **Admin auth**: jeden fixní token z konfigurace. Posílá se v těle loginu, v hlavičce `Authorization: Bearer` u REST a jako argument `AdminAttach` u hubu.
 - Testy: xUnit, engine přes `FakeTimeProvider`, server přes `WebApplicationFactory` + SignalR klient.
@@ -49,10 +49,10 @@ src/Kviz.Web/
     index.html
     play.html
     admin.html
-    css/tokens.css  css/base.css
+    css/tokens.css  css/base.css  css/lang.css
     css/admin.css
     css/play.css
-    js/shared/hub.js clock.js ui.js qr.js confetti.js
+    js/shared/hub.js clock.js ui.js qr.js confetti.js lang.js
     js/admin/**
     js/play/**
     vendor/signalr.min.js  vendor/qrcode.js
@@ -86,7 +86,7 @@ tests/e2e/
 
 - Env přepis standardně: `Admin__Token`, `Game__RevealSeconds`, `Quiz__DataDir` …
 - `Quiz:DataDir` relativní se vztahuje ke `ContentRootPath`.
-- `Contracts/Options.cs`: `AdminOptions { string Token }`, `GameOptions { int QuestionSeconds, AnswerSeconds, RevealSeconds, ScoresSeconds }`, `QuizOptions { string DataDir }` (třídy s `get; set;` a výše uvedenými defaulty). Limit hráčů **není konfigurovatelný**: `public const int MaxPlayers = 8;` v `GameOptions` (UI má 8 slotů a 8 řádků natvrdo).
+- `Contracts/Options.cs`: `AdminOptions { string Token }`, `GameOptions { int QuestionSeconds, AnswerSeconds, RevealSeconds, ScoresSeconds }`, `QuizOptions { string DataDir }` (třídy s `get; set;` a výše uvedenými defaulty). Limit hráčů **není konfigurovatelný**: `public const int MaxPlayers = 64;` v `GameOptions` (lobby na TV zvětšuje mřížku po krocích 8 -> 16 -> 32 -> 64 slotů).
 - `launchSettings.json`: jeden profil `Kviz.Web`, `ASPNETCORE_ENVIRONMENT=Development`, `applicationUrl=http://localhost:5080`, `launchBrowser=false`.
 - Produkce (Docker): port **8080** v kontejneru.
 - Kontrola při startu: mimo prostředí `Development` aplikace **odmítne nastartovat**, když je `Admin:Token` prázdný nebo veřejný default `zmen-me` (`AdminAuth.EnsureConfigured`, výjimka zmiňuje `Admin__Token`). V kontejneru to znamená, že bez nastaveného `Admin__Token` neběží.
@@ -121,29 +121,65 @@ Kvíz = složka `<DataDir>/<slug>/` se souborem `quiz.json` (UTF-8) a volitelný
 }
 ```
 
+Vícejazyčný kvíz s otázkou ANO/NE:
+```json
+{
+  "title": "TEST CZ/EN",
+  "languages": ["cs", "en"],
+  "questions": [
+    {
+      "text": { "cs": "Kolik je 7 × 8?", "en": "What is 7 × 8?" },
+      "answers": ["54", "56", "58", "64"],
+      "correctIndex": 1
+    },
+    {
+      "type": "yesno",
+      "text": { "cs": "Leží Vídeň na Vltavě?", "en": "Does Vienna lie on the Vltava river?" },
+      "correct": false
+    }
+  ]
+}
+```
+
 | Pole | Typ | Povinné | Pravidla |
 |---|---|---|---|
 | `title` | string | ano | 1–60 znaků |
 | `description` | string | ne (default `""`) | ≤ 200 znaků |
+| `languages` | string[] | ne (default `["cs"]`) | 1–2 kódy `^[a-z]{2}$`, bez opakování; první = primární |
 | `questions` | pole | ano | 1–50 položek |
-| `questions[].text` | string | ano | 1–200 znaků |
+| `questions[].type` | string | ne (default `choice`) | `choice` (4 odpovědi) nebo `yesno` (ANO/NE) |
+| `questions[].text` | string \| objekt | ano | 1–200 znaků v každém jazyce; objekt `{ "<jazyk>": "…" }` jen s `languages` a se všemi jeho jazyky |
 | `questions[].image` | string | ne | název souboru ve stejné složce, `^[A-Za-z0-9._-]+$`, přípona `.jpg .jpeg .png .webp .gif`, soubor musí existovat |
-| `questions[].answers` | string[4] | ano | přesně 4, každá 1–60 znaků |
-| `questions[].correctIndex` | int | ano | **0–3, index do `answers` (0 = první = tlačítko „1“)** |
+| `questions[].answers` | (string \| objekt)[4] | `choice` ano, `yesno` zakázané | přesně 4, každá 1–60 znaků v každém jazyce; položka string nebo objekt s jazyky jako u `text` |
+| `questions[].correctIndex` | int | `choice` ano, `yesno` zakázané | **0–3, index do `answers` (0 = první = tlačítko „1“)** |
+| `questions[].correct` | bool | `yesno` ano, `choice` zakázané | `true` = správně ANO, `false` = NE |
 | `questions[].questionSeconds` | int | ne | 1–600; default `Game:QuestionSeconds` |
 | `questions[].answerSeconds` | int | ne | 1–600; default `Game:AnswerSeconds` |
 
-- Parsování: `System.Text.Json`, case-insensitive názvy, povolené komentáře a trailing čárky.
+- Parsování: `System.Text.Json`, case-insensitive názvy, povolené komentáře a trailing čárky. Hodnoty `type` a kódy jazyků jsou case-sensitive.
 - Nevalidní kvíz se v seznamu objeví s `valid: false` a česky psanou chybou (`"Otázka 3: musí mít přesně 4 odpovědi."`). Nejde spustit.
+- **Jazyky**: string v `text` / `answers` platí pro všechny jazyky kvízu. `title` a `description` jsou vždy string. Bez `languages` je kvíz `["cs"]` a objekty s jazyky jsou chyba (`"Otázka 2: text má jazyk „cs“, ale kvíz nemá languages."`). Další chyby: `"Kvíz může mít nejvýš 2 jazyky (languages)."`, `"Jazyky (languages) se nesmí opakovat."`, `"Jazyk „Czech“ musí být dvoupísmenný kód, třeba cs nebo en."`, `"Seznam jazyků (languages) je prázdný."`, `"Otázka 1: text nemá překlad „en“."`, `"Otázka 1: text má jazyk „de“, který kvíz nemá v languages."`, `"Otázka 1: text (en) musí mít 1 až 200 znaků."`.
+- **ANO/NE**: server vygeneruje 2 odpovědi, index 0 = NE (červená, křížek), index 1 = ANO (zelená, kolečko); `correct: true` -> `CorrectIndex = 1`. Popisky podle jazyka: `cs` ANO/NE, `en` YES/NO, `sk` ÁNO/NIE, `de` JA/NEIN, `fr` OUI/NON, ostatní YES/NO. Chyby: `"Otázka 1: otázka typu yesno nemá answers ani correctIndex."`, `"Otázka 1: chybí správná odpověď (correct: true nebo false)."`, `"Otázka 1: correct patří jen k otázce typu yesno."`, `"Otázka 1: neznámý typ „slider“ (povolené choice, yesno)."`.
 - Kvízy se čtou z disku při každém volání (žádná cache) – úprava souboru se projeví po obnovení dashboardu.
 
 `Contracts/Quiz.cs`:
 ```csharp
-public sealed record Quiz(string Slug, string Title, string Description, IReadOnlyList<Question> Questions);
+// Text a Answers jsou v Languages[0]; Translations drží ostatní jazyky kvízu.
+public sealed record Quiz(string Slug, string Title, string Description, IReadOnlyList<Question> Questions)
+{
+    public IReadOnlyList<string> Languages { get; init; } = [DefaultLanguage];
+    public const string DefaultLanguage = "cs";
+}
 public sealed record Question(string Text, string? Image, IReadOnlyList<string> Answers,
-                              int CorrectIndex, int? QuestionSeconds, int? AnswerSeconds);
+                              int CorrectIndex, int? QuestionSeconds, int? AnswerSeconds)
+{
+    public IReadOnlyDictionary<string, LocalizedQuestion>? Translations { get; init; }   // null u jednojazyčného kvízu
+    public string Kind { get; init; } = QuestionKinds.Choice;
+}
+public static class QuestionKinds { public const string Choice = "choice", YesNo = "yesno"; }
+public sealed record LocalizedQuestion(string Text, IReadOnlyList<string> Answers);
 public sealed record QuizSummary(string Slug, string Title, string Description,
-                                 int QuestionCount, bool Valid, string? Error);
+                                 int QuestionCount, IReadOnlyList<string> Languages, bool Valid, string? Error);
 ```
 `Contracts/IQuizStore.cs`:
 ```csharp
@@ -183,8 +219,9 @@ Admin auth = hlavička `Authorization: Bearer <token>`; porovnání s `Admin:Tok
 `GET /api/quizzes` příklad:
 ```json
 { "quizzes": [
-  { "slug": "na-zdravi", "title": "Na zdraví!", "description": "Deset otázek o pití.", "questionCount": 10, "valid": true, "error": null },
-  { "slug": "rozbity", "title": "rozbity", "description": "", "questionCount": 0, "valid": false, "error": "Otázka 3: musí mít přesně 4 odpovědi." }
+  { "slug": "na-zdravi", "title": "Na zdraví!", "description": "Deset otázek o pití.", "questionCount": 10, "languages": ["cs"], "valid": true, "error": null },
+  { "slug": "test-cz-en", "title": "TEST CZ/EN", "description": "…", "questionCount": 5, "languages": ["cs", "en"], "valid": true, "error": null },
+  { "slug": "rozbity", "title": "rozbity", "description": "", "questionCount": 0, "languages": ["cs"], "valid": false, "error": "Otázka 3: musí mít přesně 4 odpovědi." }
 ] }
 ```
 
@@ -308,16 +345,19 @@ public sealed record GameState(
     IReadOnlyList<PlayerInfo> Players, QuestionView? Question,
     IReadOnlyList<RoundResult>? Round, MeView? Me);
 
-public sealed record QuizInfo(string Slug, string Title, int QuestionCount);
+public sealed record QuizInfo(string Slug, string Title, int QuestionCount, IReadOnlyList<string> Languages);
 
 public sealed record PlayerInfo(string Id, string Nickname, int Avatar, bool Connected, bool Answered,
                                 int Total, int Rank, int Streak, int BestStreak, int CorrectCount);
 
 public sealed record QuestionView(int Index, string Text, string? ImageUrl,
                                   IReadOnlyList<string>? Answers, int? CorrectIndex,
-                                  IReadOnlyList<int>? AnswerCounts);
+                                  IReadOnlyList<int>? AnswerCounts,
+                                  IReadOnlyDictionary<string, LocalizedQuestionView>? Translations, string Kind);
 
-public sealed record RoundResult(string PlayerId, int? Choice, bool Correct, int BasePoints, int BonusPercent,
+public sealed record LocalizedQuestionView(string Text, IReadOnlyList<string>? Answers);
+
+public sealed record RoundResult(string PlayerId, int? Choice, bool Correct, int BasePoints, int Bonus,
                                  int Points, int Streak, int Total, int Rank, int PreviousRank);
 
 public sealed record MeView(string Id, string Nickname, int Avatar, int? Choice);
@@ -332,16 +372,19 @@ public sealed record MeView(string Id, string Nickname, int Avatar, int? Choice)
 | `deadline` | null | null | ✔ | ✔ | ✔ | ✔ | null |
 | `players` | `[]` | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
 | `question` | null | null | ✔ | ✔ | ✔ | ✔ | null |
-| `question.answers` | – | – | **null** | ✔ | ✔ | ✔ | – |
+| `question.answers`, `question.translations[*].answers` | – | – | **null** | ✔ | ✔ | ✔ | – |
 | `question.correctIndex`, `question.answerCounts` | – | – | **null** | **null** | ✔ | ✔ | – |
 | `round` | null | null | null | null | ✔ | ✔ | null |
 | `me` (jen hráč) | null | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
 | `me.choice` | – | null | null | vlastní volba / null | ✔ | ✔ | null |
 
 Význam polí:
-- `players`: všichni hráči v **pořadí připojení**. `avatar` 0–7 (nejnižší volný index při připojení). `answered` = odpověděl na aktuální otázku (platí od `answering` do `scores`, jinde `false`). `total`, `rank` (§01 4.4), `streak` (aktuální), `bestStreak`, `correctCount`. Od `reveal` už `total`/`rank`/`streak` obsahují právě vyhodnocené kolo.
+- `players`: všichni hráči v **pořadí připojení**. `avatar` 0–63 (nejnižší volný index při připojení; klient z něj bere emoji `avatar % 25` a barvu `avatar % 8`). `answered` = odpověděl na aktuální otázku (platí od `answering` do `scores`, jinde `false`). `total`, `rank` (§01 4.4), `streak` (aktuální), `bestStreak`, `correctCount`. Od `reveal` už `total`/`rank`/`streak` obsahují právě vyhodnocené kolo.
+- `quiz.languages`: jazyky kvízu, první = primární (`["cs"]` u jednojazyčného).
+- `question.text` / `answers` jsou v primárním jazyce. `question.translations`: slovník jazyk -> `{ text, answers }` pro ostatní jazyky kvízu, u jednojazyčného `null`. Server posílá všechny jazyky, výběr je na klientovi.
+- `question.kind`: `choice` (4 odpovědi) nebo `yesno` (2 odpovědi: 0 = NE, 1 = ANO). `answerCounts` má tolik položek jako `answers`.
 - `question.index` od 0. `imageUrl` = `/media/{slug}/{image}` nebo null. `answerCounts[i]` = kolik hráčů zvolilo odpověď `i`.
-- `round`: jeden záznam za každého hráče, který byl ve hře při vyhodnocení kola (v pořadí připojení). `choice` null = neodpověděl. `basePoints`, `bonusPercent`, `points`, `streak` (po kole), `total` (po kole), `rank` (po kole), `previousRank` (před kolem; v 1. kole = `rank`). Hráč připojený až po vyhodnocení v `round` není.
+- `round`: jeden záznam za každého hráče, který byl ve hře při vyhodnocení kola (v pořadí připojení). `choice` null = neodpověděl. `basePoints`, `bonus` (bonus za sérii v bodech, §01 4.2), `points` (= `basePoints + bonus`), `streak` (po kole), `total` (po kole), `rank` (po kole), `previousRank` (před kolem; v 1. kole = `rank`). Hráč připojený až po vyhodnocení v `round` není.
 - Hráč během `answering` **nevidí volby ostatních** (jen `players[].answered`). `round` je před `reveal` vždy null pro všechny.
 - Stav `none` pro kohokoli: `{"seq":N,"serverNow":T,"phase":"none","code":null,"quiz":null,"phaseStartedAt":null,"deadline":null,"players":[],"question":null,"round":null,"me":null}`.
 
@@ -349,8 +392,8 @@ Význam polí:
 
 ```json
 {
-  "seq": 57, "serverNow": 1797595200450, "phase": "answering", "code": "M3DWHG67",
-  "quiz": { "slug": "na-zdravi", "title": "Na zdraví!", "questionCount": 10 },
+  "seq": 57, "serverNow": 1797595200450, "phase": "answering", "code": "MDWH",
+  "quiz": { "slug": "na-zdravi", "title": "Na zdraví!", "questionCount": 10, "languages": ["cs"] },
   "phaseStartedAt": 1797595190000, "deadline": 1797595220000,
   "players": [
     { "id": "K7M2QX9A", "nickname": "Pepa", "avatar": 0, "connected": true,  "answered": true,  "total": 165, "rank": 1, "streak": 2, "bestStreak": 2, "correctCount": 2 },
@@ -358,7 +401,8 @@ Význam polí:
     { "id": "R9D5HN2E", "nickname": "Kuba", "avatar": 2, "connected": false, "answered": false, "total": 0,   "rank": 3, "streak": 0, "bestStreak": 0, "correctCount": 0 }
   ],
   "question": { "index": 2, "text": "Která země vypije nejvíc piva na hlavu?", "imageUrl": null,
-                "answers": ["Německo", "Česko", "Irsko", "Rakousko"], "correctIndex": null, "answerCounts": null },
+                "answers": ["Německo", "Česko", "Irsko", "Rakousko"], "correctIndex": null, "answerCounts": null,
+                "translations": null, "kind": "choice" },
   "round": null,
   "me": { "id": "K7M2QX9A", "nickname": "Pepa", "avatar": 0, "choice": 1 }
 }
@@ -368,25 +412,26 @@ Význam polí:
 
 ```json
 {
-  "seq": 61, "serverNow": 1797595220010, "phase": "reveal", "code": "M3DWHG67",
-  "quiz": { "slug": "na-zdravi", "title": "Na zdraví!", "questionCount": 10 },
+  "seq": 61, "serverNow": 1797595220010, "phase": "reveal", "code": "MDWH",
+  "quiz": { "slug": "na-zdravi", "title": "Na zdraví!", "questionCount": 10, "languages": ["cs"] },
   "phaseStartedAt": 1797595220000, "deadline": 1797595223000,
   "players": [
-    { "id": "K7M2QX9A", "nickname": "Pepa", "avatar": 0, "connected": true,  "answered": true,  "total": 295, "rank": 1, "streak": 3, "bestStreak": 3, "correctCount": 3 },
+    { "id": "K7M2QX9A", "nickname": "Pepa", "avatar": 0, "connected": true,  "answered": true,  "total": 260, "rank": 1, "streak": 3, "bestStreak": 3, "correctCount": 3 },
     { "id": "B4T8WZ3C", "nickname": "Jana", "avatar": 1, "connected": true,  "answered": true,  "total": 90,  "rank": 2, "streak": 0, "bestStreak": 1, "correctCount": 1 },
     { "id": "R9D5HN2E", "nickname": "Kuba", "avatar": 2, "connected": false, "answered": false, "total": 0,   "rank": 3, "streak": 0, "bestStreak": 0, "correctCount": 0 }
   ],
   "question": { "index": 2, "text": "Která země vypije nejvíc piva na hlavu?", "imageUrl": null,
-                "answers": ["Německo", "Česko", "Irsko", "Rakousko"], "correctIndex": 1, "answerCounts": [1, 1, 0, 0] },
+                "answers": ["Německo", "Česko", "Irsko", "Rakousko"], "correctIndex": 1, "answerCounts": [1, 1, 0, 0],
+                "translations": null, "kind": "choice" },
   "round": [
-    { "playerId": "K7M2QX9A", "choice": 1,    "correct": true,  "basePoints": 65, "bonusPercent": 100, "points": 130, "streak": 3, "total": 295, "rank": 1, "previousRank": 1 },
-    { "playerId": "B4T8WZ3C", "choice": 0,    "correct": false, "basePoints": 0,  "bonusPercent": 0,   "points": 0,   "streak": 0, "total": 90,  "rank": 2, "previousRank": 2 },
-    { "playerId": "R9D5HN2E", "choice": null, "correct": false, "basePoints": 0,  "bonusPercent": 0,   "points": 0,   "streak": 0, "total": 0,   "rank": 3, "previousRank": 3 }
+    { "playerId": "K7M2QX9A", "choice": 1,    "correct": true,  "basePoints": 65, "bonus": 30, "points": 95, "streak": 3, "total": 260, "rank": 1, "previousRank": 1 },
+    { "playerId": "B4T8WZ3C", "choice": 0,    "correct": false, "basePoints": 0,  "bonus": 0,  "points": 0,  "streak": 0, "total": 90,  "rank": 2, "previousRank": 2 },
+    { "playerId": "R9D5HN2E", "choice": null, "correct": false, "basePoints": 0,  "bonus": 0,  "points": 0,  "streak": 0, "total": 0,   "rank": 3, "previousRank": 3 }
   ],
   "me": null
 }
 ```
-`bonusPercent` je u špatné odpovědi 0.
+`bonus` je 0 u špatné nebo žádné odpovědi a taky u správné, když série není 3 ani násobek 5.
 
 ## 8. Herní engine
 
@@ -420,8 +465,8 @@ public sealed class GameEngine
 public static class Scoring
 {
     public static int BasePoints(TimeSpan elapsed, TimeSpan limit);  // pro SPRÁVNOU odpověď; 10..100
-    public static int BonusPercent(int streak);                      // 0, 50, 100, 200, 300…; streak <= 1 -> 0
-    public static int Points(int basePoints, int streak);            // (base*(100+bonus)+50)/100
+    public static int StreakBonus(int streak);                       // 10*streak při streak == 3 nebo streak >= 5 && streak % 5 == 0, jinak 0
+    public static int Points(int basePoints, int streak);            // basePoints + StreakBonus(streak)
 }
 ```
 Vzorce: `01-zadani.md` §4. `BasePoints` ořezává `elapsed` do `[0, limit]`.
@@ -445,14 +490,14 @@ Vzorce: `01-zadani.md` §4. `BasePoints` ořezává `elapsed` do `[0, limit]`.
 |---|---|---|
 | `CreateSession(quiz)` | žádná session | nová session, fáze `lobby`, nový kód; publish |
 | `Peek` | – | není session nebo kód nesedí -> `bad_code`; fáze `finished` -> `game_over`; jinak `Ok` + `Quiz.Title`. Bez publish. |
-| `Join` | kód sedí (case-insensitive), fáze ≠ `finished` | normalizace přezdívky (trim, sloučit bílé znaky; délka 1–16 jinak `nickname_invalid`); existuje hráč se stejnou přezdívkou (ordinal ignore case): připojený -> `nickname_taken`, odpojený -> **převzetí** (nový secret, sváže spojení); jinak plno (`Players.Count >= GameOptions.MaxPlayers`, konstanta 8) -> `game_full`; jinak nový hráč; publish |
+| `Join` | kód sedí (case-insensitive), fáze ≠ `finished` | normalizace přezdívky (trim, sloučit bílé znaky; délka 1–16 jinak `nickname_invalid`); existuje hráč se stejnou přezdívkou (ordinal ignore case): připojený -> `nickname_taken`, odpojený -> **převzetí** (nový secret, sváže spojení); jinak plno (`Players.Count >= GameOptions.MaxPlayers`, konstanta 64) -> `game_full`; jinak nový hráč; publish |
 | `AttachPlayer` | kód sedí, `playerId` existuje a `secret` sedí (jinak `unknown_player`) | sváže spojení (jedno spojení patří nejvýš jednomu hráči); publish |
 | `ConnectionClosed` | spojení patří hráči | odebere spojení; publish; ve fázi `answering` znovu vyhodnotí „všichni odpověděli“ |
 | `Kick` | fáze `lobby` | odebere hráče, `publisher.Kicked(id)`, publish |
 | `Start` | fáze `lobby`, ≥ 1 hráč | `QuestionIndex = 0`, -> `question` |
 | vstup do `question` | | vynuluje odpovědi hráčů, deadline = teď + `questionSeconds ?? default`; publish |
 | časovač / `Skip` v `question` | | -> `answering`, deadline = teď + `answerSeconds ?? default`; publish |
-| `Answer` | fáze `answering` (jinak `bad_phase`), `questionIndex` sedí (jinak `stale_question`), `choice` 0–3 (jinak `bad_choice`), hráč ještě neodpověděl (jinak `already_answered`); neznámé spojení -> `not_attached` | uloží volbu a čas přijetí; pokud **existuje aspoň jeden připojený hráč a všichni připojení odpověděli** -> rovnou `reveal`; jinak publish |
+| `Answer` | fáze `answering` (jinak `bad_phase`), `questionIndex` sedí (jinak `stale_question`), `choice` 0 až počet odpovědí − 1, tj. 0–3, u `yesno` 0–1 (jinak `bad_choice`), hráč ještě neodpověděl (jinak `already_answered`); neznámé spojení -> `not_attached` | uloží volbu a čas přijetí; pokud **existuje aspoň jeden připojený hráč a všichni připojení odpověděli** -> rovnou `reveal`; jinak publish |
 | časovač / `Skip` v `answering` | | -> `reveal` |
 | vstup do `reveal` | | vyhodnocení kola: pro každého hráče `previousRank`, body dle `Scoring` (`elapsed = ReceivedAt − PhaseStartedAt` fáze answering, `limit` = délka fáze answering), aktualizace `Total`/`Streak`/`BestStreak`/`CorrectCount`, přepočet `Rank`, `AnswerCounts`; uloží `LastRound`; deadline = teď + `RevealSeconds`; publish |
 | časovač / `Skip` v `reveal` | | je další otázka: -> `scores`, deadline = teď + `ScoresSeconds`; publish. Po poslední otázce rovnou -> `finished` |
@@ -506,7 +551,8 @@ Na `<body>` obou aplikací: `data-phase="<fáze>"` (aktuální `state.phase`, p�
 | `join-nickname`, `join-submit`, `join-error` | join |
 | `lobby-me` | moje přezdívka v lobby |
 | `question-text` | text otázky |
-| `answer-btn` (+ `data-index`) | 4 tlačítka |
+| `answer-btn` (+ `data-index`) | 4 tlačítka (u `yesno` 2) |
+| `lang-switch` | přepínač jazyka (jen u vícejazyčného kvízu, v lobby a v horní liště); volba v `localStorage["kviz.lang"]` |
 | `sent` | stav odesláno |
 | `result` (+ `data-correct="true|false"`), `result-points` | výsledek kola |
 | `rank`, `total` | průběžné pořadí (`total` i v `data-total`) |
@@ -540,10 +586,17 @@ export function remainingMs(deadline)           // >= 0; null deadline -> 0
 export function progress(phaseStartedAt, deadline)  // 0..1 uplynulá část fáze
 
 // /js/shared/ui.js
-export const AVATARS                            // ['🍺','🍷','🍸','🍹','🥃','🍾','☕','🧃']
+export const AVATARS                            // 25 emoji ['🍺','🍷',…,'🎉']; lichá délka, aby páry emoji × barva (mod 8) byly unikátní
 export function el(tag, props, ...children)     // props: {class, text, dataset:{}, on:{click}, attrs:{}}; text přes textContent
 export function formatPoints(n)                 // 1240 -> "1 240" (úzká nedělitelná mezera)
 export function avatarEl(player, sizeClass)     // <span class="avatar avatar--N [is-off]">emoji</span>
+
+// /js/shared/lang.js
+export const quizLanguages = (state) =>        // state.quiz.languages ?? ['cs']
+export function localized(q, lang)              // { text, answers } v daném jazyce (fallback na primární)
+export function secondaryTexts(state, q)        // texty ve všech jazycích kromě primárního (TV)
+export function answerColorClass(q, index)      // 'ans--N'; u yesno 0 -> červená (ans--1), 1 -> zelená (ans--4)
+export const answerCount = (q) =>                // 2 u yesno, jinak 4
 
 // /js/shared/qr.js
 export function renderQr(container, text)       // vloží SVG, černé na bílém, tichá zóna 4

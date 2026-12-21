@@ -3,6 +3,7 @@
 import { el, formatPoints, avatarEl, AVATARS, shapeEl } from '/js/shared/ui.js';
 import { remainingMs, progress } from '/js/shared/clock.js';
 import { confetti } from '/js/shared/confetti.js';
+import { localized, answerColorClass } from '/js/shared/lang.js';
 
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 
@@ -55,10 +56,10 @@ function me(state) {
   return state.players.find((p) => p.id === state.me.id) ?? null;
 }
 
-function colorTile(question, index) {
-  return el('div', { class: `ans ans--${index + 1} tile` },
+function colorTile(question, index, lang) {
+  return el('div', { class: `ans ${answerColorClass(question, index)} tile` },
     shapeEl(index),
-    el('span', { class: 'ans-text', text: question.answers?.[index] ?? '' }));
+    el('span', { class: 'ans-text', text: localized(question, lang).answers?.[index] ?? '' }));
 }
 
 // ---- non-game screens ----
@@ -124,6 +125,8 @@ export function buildJoin(ctx) {
 
 // ---- game screens ----
 
+const MAX_CHIPS = 12;
+
 export function buildLobby() {
   const nick = el('h1', { class: 'lobby-nick', dataset: { testid: 'lobby-me' } });
   const avatar = el('div', { class: 'lobby-avatar' });
@@ -140,8 +143,11 @@ export function buildLobby() {
       nick.textContent = state.me.nickname;
       avatar.replaceChildren(avatarEl({ avatar: state.me.avatar }, 'avatar--xl'));
       const rest = state.players.filter((p) => p.id !== state.me.id);
-      others.replaceChildren(...rest.map((p) => el('span', { class: ['sticker sticker--white player-chip', !p.connected && 'is-off'] },
-        AVATARS[p.avatar % AVATARS.length], ' ', el('span', { text: p.nickname }))));
+      const more = rest.length - MAX_CHIPS;
+      others.replaceChildren(
+        ...rest.slice(0, MAX_CHIPS).map((p) => el('span', { class: ['sticker sticker--white player-chip', !p.connected && 'is-off'] },
+          AVATARS[p.avatar % AVATARS.length], ' ', el('span', { text: p.nickname }))),
+        ...(more > 0 ? [el('span', { class: 'sticker player-chip player-chip--more', text: `+${more} ${more < 5 ? 'další' : 'dalších'}` })] : []));
       othersBox.hidden = rest.length === 0;
     },
   };
@@ -169,12 +175,13 @@ export function buildQuestion() {
   });
   return {
     root,
-    update(state) {
+    update(state, c) {
       cur.state = state;
       const q = state.question;
+      const t = localized(q, c?.lang);
       label.textContent = `Otázka ${q.index + 1}/${state.quiz.questionCount}`;
-      text.textContent = q.text;
-      text.className = `q-text ${questionSizeClass(q.text)}`;
+      text.textContent = t.text;
+      text.className = `q-text ${questionSizeClass(t.text)}`;
       imgWrap.hidden = !q.imageUrl;
       if (q.imageUrl && img.getAttribute('src') !== q.imageUrl) img.src = q.imageUrl;
     },
@@ -197,6 +204,7 @@ export function buildAnswering(ctx) {
     return { b, text };
   });
   const grid = el('div', { class: 'ans-grid' }, buttons.map((x) => x.b));
+  let colorsFor = null;
   const root = el('div', { class: 'scr-ans' }, top, el('div', { class: 'ans-grid-wrap' }, grid));
 
   const qText = el('p', { class: 'q-text q-text--ans', dataset: { testid: 'question-text' } });
@@ -220,6 +228,7 @@ export function buildAnswering(ctx) {
     update(state, c) {
       cur.state = state;
       const q = state.question;
+      const t = localized(q, c.lang);
       const choice = c.choice;
       const sent = choice != null;
       const nextMode = sent ? 'sent' : 'question';
@@ -229,11 +238,20 @@ export function buildAnswering(ctx) {
       }
       if (sent) sentBox.querySelector('.sent-msg').textContent = c.sentMessage ?? '';
       else {
-        qText.textContent = q.text;
-        qText.className = `q-text q-text--ans ${q.text.length > 90 ? 'q-text--s' : ''}`;
+        qText.textContent = t.text;
+        qText.className = `q-text q-text--ans ${t.text.length > 90 ? 'q-text--s' : ''}`;
+      }
+      const n = t.answers?.length ?? 4;
+      if (colorsFor !== q.kind) {
+        colorsFor = q.kind;
+        grid.classList.toggle('ans-grid--2', n === 2);
+        buttons.forEach(({ b }, i) => {
+          b.className = `ans ${answerColorClass(q, i)} answer-btn`;
+          b.hidden = i >= n;
+        });
       }
       buttons.forEach(({ b, text }, i) => {
-        text.textContent = q.answers?.[i] ?? '';
+        text.textContent = t.answers?.[i] ?? '';
         b.disabled = sent;
         b.classList.toggle('is-chosen', sent && choice === i);
         b.classList.toggle('is-dim', sent && choice !== i);
@@ -259,7 +277,7 @@ export function buildResult(ctx) {
   }
 
   const correctIdx = q.correctIndex;
-  const tile = correctIdx != null ? colorTile(q, correctIdx) : null;
+  const tile = correctIdx != null ? colorTile(q, correctIdx, ctx.lang) : null;
   let root;
   if (rec.correct) {
     root = el('div', { class: 'center result', dataset: { testid: 'result', correct: 'true' } },
@@ -269,7 +287,7 @@ export function buildResult(ctx) {
         el('span', { class: 'points-word', text: pointsWord(rec.points) })),
       rec.streak >= 2 && el('div', { class: 'streak' },
         el('span', { class: 'streak-line', text: `🔥 ${rec.streak} v řadě` }),
-        rec.bonusPercent > 0 && el('span', { class: 'bonus', text: `bonus +${rec.bonusPercent} %` })),
+        rec.bonus > 0 && el('span', { class: 'bonus', text: `z toho bonus za sérii +${rec.bonus}` })),
       el('p', { class: 'small', text: message }),
       tile);
     confetti();

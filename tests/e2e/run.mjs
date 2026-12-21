@@ -17,7 +17,7 @@ const ARTIFACTS = join(HERE, 'artifacts');
 const QUIZ = JSON.parse(readFileSync(join(DATA_DIR, SLUG, 'quiz.json'), 'utf8'));
 const CORRECT = QUIZ.questions.map((q) => q.correctIndex);
 const WRONG = CORRECT.map((c) => (c + 1) % 4);
-const CODE_RE = /^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{8}$/;
+const CODE_RE = /^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{4}$/;
 const TIMEOUT = 10_000;
 const SHOTS = process.env.E2E_SHOTS ? resolve(process.env.E2E_SHOTS) : null;
 
@@ -215,8 +215,8 @@ function playerId(label, code) {
 
 // ---------- scoring (01-zadani.md §4) ----------
 
-const bonusFor = (streak) => (streak <= 1 ? 0 : streak === 2 ? 50 : 100 * (streak - 2));
-const pointsFor = (base, streak) => Math.floor((base * (100 + bonusFor(streak)) + 50) / 100);
+const bonusFor = (streak) => (streak === 3 || (streak >= 5 && streak % 5 === 0) ? 10 * streak : 0);
+const pointsFor = (base, streak) => base + bonusFor(streak);
 function baseFor(elapsed, limit) {
   const e = Math.min(Math.max(elapsed, 0), limit);
   return Math.max(10, Math.round((100 * (limit - e)) / limit));
@@ -254,12 +254,12 @@ function checkRounds(code, questionCount, finalState) {
       eq(r.correct, r.choice === CORRECT[qi], `${who} correct flag`);
       if (r.correct) {
         eq(r.streak, p.streak + 1, `${who} streak`);
-        eq(r.bonusPercent, bonusFor(r.streak), `${who} bonusPercent`);
+        eq(r.bonus, bonusFor(r.streak), `${who} bonus`);
         check(r.basePoints >= 10 && r.basePoints <= 100, `${who} basePoints ${r.basePoints} out of 10..100`);
         eq(r.points, pointsFor(r.basePoints, r.streak), `${who} points`);
       } else {
         eq(r.basePoints, 0, `${who} basePoints`);
-        eq(r.bonusPercent, 0, `${who} bonusPercent`);
+        eq(r.bonus, 0, `${who} bonus`);
         eq(r.points, 0, `${who} points`);
         eq(r.streak, 0, `${who} streak`);
       }
@@ -458,7 +458,7 @@ async function scenario(browser) {
   const a1 = rvA1.round.find((r) => r.playerId === idA);
   const c1 = rvA1.round.find((r) => r.playerId === idC);
   eq(a1.streak, 2, 'A streak in reveal 2');
-  eq(a1.bonusPercent, 50, 'A bonusPercent in reveal 2');
+  eq(a1.bonus, 0, 'A bonus in reveal 2');
   eq(c1.choice, null, 'C choice in reveal 2');
   eq(c1.points, 0, 'C points in reveal 2');
   checkBase(code, 1, a1, t.A1, 'A');

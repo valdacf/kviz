@@ -1,4 +1,5 @@
 // Dashboard (02-design.md §4.3).
+import { langLabel } from '../../shared/lang.js';
 import { el } from '../../shared/ui.js';
 import { plural } from '../util.js';
 
@@ -30,7 +31,8 @@ export function createDashboard({ fetchQuizzes, onStart, onLogout }) {
       const mins = Math.max(1, Math.round((q.questionCount * 55) / 60));
       body.push(el('p', {
         class: 'qcard__meta',
-        text: `${q.questionCount} ${plural(q.questionCount, 'otázka', 'otázky', 'otázek')} · ~${mins} min`,
+        text: `${q.questionCount} ${plural(q.questionCount, 'otázka', 'otázky', 'otázek')} · ~${mins} min`
+          + ((q.languages?.length ?? 1) > 1 ? ` · ${q.languages.map(langLabel).join('/')}` : ''),
       }));
       const btn = el('button', {
         class: 'btn btn--primary qcard__start',

@@ -21,6 +21,10 @@ close    Zavře běžící session (AdminCloseSession).
 Společné: --url (default http://localhost:5080), --help.`;
 
 const DEFAULT_NAMES = ['Pepa', 'Jana', 'Kuba', 'Bára', 'Ota', 'Eva', 'Láďa', 'Iva'];
+// Beyond the first eight: mixed lengths, so crowded screens get tested with long nicknames too.
+const MORE_NAMES = ['Zdeněk', 'Maruška', 'Honza', 'Kristýna', 'Vojta', 'Šárka', 'Bohouš', 'Lenka',
+  'Tonda', 'Magdaléna', 'Radek', 'Dáša', 'Míra', 'Petronela', 'Ivoš', 'Klára', 'Jirka', 'Hanička',
+  'Standa', 'Zuzana', 'Luboš', 'Věra', 'Franta', 'Alžběta'];
 
 function fail(message) {
   console.error(message);
@@ -188,8 +192,12 @@ async function players(opts) {
   const maxMs = int(opts, 'max-ms');
   if (maxMs < minMs) fail('--max-ms musí být >= --min-ms.');
   const names = opts.names ? opts.names.split(',').map((n) => n.trim()).filter(Boolean) : [];
-  if (count < 1 || count > 8) fail('--count musí být 1 až 8.');
-  while (names.length < count) names.push(DEFAULT_NAMES[names.length] ?? `Bot${names.length + 1}`);
+  if (count < 1 || count > 64) fail('--count musí být 1 až 64.');
+  const pool = [...DEFAULT_NAMES, ...MORE_NAMES];
+  while (names.length < count) {
+    const i = names.length;
+    names.push(i < pool.length ? pool[i] : `${pool[i % pool.length]} ${Math.floor(i / pool.length) + 1}`);
+  }
 
   const results = await Promise.all(names.slice(0, count).map((name) => player(opts.url, code, name, minMs, maxMs)));
   process.exit(results.every(Boolean) ? 0 : 1);
@@ -232,7 +240,7 @@ function player(url, code, name, minMs, maxMs) {
         const mine = state.round.find((r) => r.playerId === identity?.playerId);
         if (mine) {
           const verdict = mine.choice == null ? 'neodpověděl' : mine.correct ? 'správně' : 'špatně';
-          log(`${verdict}, +${mine.points} b (základ ${mine.basePoints}, bonus ${mine.bonusPercent} %), celkem ${mine.total}, ${mine.rank}. místo`);
+          log(`${verdict}, +${mine.points} b (základ ${mine.basePoints}, bonus ${mine.bonus}), celkem ${mine.total}, ${mine.rank}. místo`);
         }
       }
       if (state.phase === 'finished') {

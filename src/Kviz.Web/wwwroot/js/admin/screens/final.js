@@ -2,9 +2,11 @@
 import { el, avatarEl, formatPoints } from '../../shared/ui.js';
 import { confetti } from '../../shared/confetti.js';
 import * as sound from '../sound.js';
-import { byRank, reducedMotion } from '../util.js';
+import { byRank, reducedMotion, compactCols, COMPACT_ROW } from '../util.js';
 
 const STEP_MS = 700;
+const LIST_END = 8;
+const REST_ROWS = 7;
 
 function bestBy(players, key) {
   let best = null;
@@ -34,7 +36,7 @@ export function createFinal(state, { onHome }) {
     podium.append(box);
   });
 
-  const rest = el('ol', { class: 'final__list' }, ranked.slice(3, 8).map((p) =>
+  const rest = el('ol', { class: 'final__list' }, ranked.slice(3, LIST_END).map((p) =>
     el('li', { class: 'final__row', dataset: rowAttrs(p) },
       el('span', { class: 'final__rowrank tabular', text: `${p.rank}.` }),
       avatarEl(p),
@@ -61,9 +63,23 @@ export function createFinal(state, { onHome }) {
     },
   });
 
-  const root = el('div', { class: 'screen final' },
+  const others = ranked.slice(LIST_END);
+  const cols = compactCols(others.length, REST_ROWS);
+  const tail = others.length > 0 && el('ol', { class: 'final__rest' }, others.map((p) =>
+    el('li', { class: 'final__mini', dataset: rowAttrs(p) },
+      el('span', { class: 'final__minirank tabular', text: `${p.rank}.` }),
+      avatarEl(p),
+      el('span', { class: 'final__mininick', text: p.nickname }),
+      el('span', { class: 'final__minipts tabular', text: formatPoints(p.total) }))));
+  if (tail) {
+    tail.style.setProperty('--cols', String(cols));
+    tail.style.setProperty('--rows', String(Math.ceil(others.length / cols)));
+  }
+
+  const root = el('div', { class: ['screen', 'final', tail && 'final--rest', others.length > COMPACT_ROW && 'final--many'] },
     el('div', { class: 'final__title' }, el('span', { class: 'sticker sticker--l final__sticker caps', text: 'A je to!' })),
     el('div', { class: 'final__main' }, podium, el('div', { class: 'final__side' }, rest, prizes)),
+    tail,
     el('div', { class: 'final__foot' }, home));
 
   const celebrate = () => {

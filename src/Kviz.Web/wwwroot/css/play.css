@@ -131,6 +131,7 @@ body.has-topbar .conn-banner { top: calc(env(safe-area-inset-top, 0px) + 48px + 
 .others { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 .player-chip { font-size: var(--fs-s); font-weight: 700; }
 .player-chip.is-off { opacity: .5; }
+.player-chip--more { font-weight: 800; }
 .waiting { font-weight: 800; margin-top: 8px; }
 .dots i { display: inline-block; width: .3em; height: .3em; margin-left: .25em; border-radius: 50%; background: var(--ink); animation: blink 1.2s infinite; }
 .dots i:nth-child(2) { animation-delay: .2s; }

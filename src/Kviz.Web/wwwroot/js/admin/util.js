@@ -40,6 +40,13 @@ export function answerSizeClass(text) {
   return (text?.length ?? 0) > 35 ? 'ans-text--s' : '';
 }
 
+// Columns for a tiny "everyone else" grid: up to 8 people in one row, more fill at most maxRows.
+export const COMPACT_ROW = 8;
+export function compactCols(n, maxRows) {
+  if (n <= COMPACT_ROW) return Math.max(1, n);
+  return Math.min(COMPACT_ROW, Math.max(4, Math.ceil(n / maxRows)));
+}
+
 // Players ordered by rank, ties by join order (players come in join order).
 export function byRank(players) {
   return players.map((p, i) => ({ p, i })).sort((a, b) => a.p.rank - b.p.rank || a.i - b.i).map((x) => x.p);

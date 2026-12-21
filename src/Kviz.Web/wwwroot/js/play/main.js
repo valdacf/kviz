@@ -2,10 +2,12 @@
 import { createHub } from '/js/shared/hub.js';
 import { el, formatPoints, avatarEl } from '/js/shared/ui.js';
 import * as S from './screens.js';
+import { quizLanguages, langLabel } from '/js/shared/lang.js';
 
 const CODE = decodeURIComponent(location.pathname.split('/').filter(Boolean).pop() ?? '').trim().toUpperCase();
 const PLAYER_KEY = 'kviz.player';
 const NICK_KEY = 'kviz.nickname';
+const LANG_KEY = 'kviz.lang';
 
 const body = document.body;
 const screenEl = document.getElementById('screen');
@@ -32,6 +34,44 @@ function lastNickname() {
   try { return localStorage.getItem(NICK_KEY) ?? ''; } catch { return ''; }
 }
 
+// ---- language: client-side only, the server sends every quiz language ----
+let chosenLang = (() => { try { return localStorage.getItem(LANG_KEY); } catch { return null; } })();
+const langSwitchEl = el('div', { class: 'lang-switch', dataset: { testid: 'lang-switch' } });
+
+function currentLang(state) {
+  const langs = quizLanguages(state);
+  if (chosenLang && langs.includes(chosenLang)) return chosenLang;
+  const browser = (navigator.language ?? '').slice(0, 2).toLowerCase();
+  return langs.includes(browser) ? browser : langs[0];
+}
+
+function setLang(lang) {
+  chosenLang = lang;
+  try { localStorage.setItem(LANG_KEY, lang); } catch { /* storage blocked */ }
+  render();
+}
+
+// Bilingual quizzes only: inside the topbar during the game, floating in the lobby.
+function placeLangSwitch(state, lang) {
+  const langs = quizLanguages(state);
+  if (!state?.me || langs.length < 2) { langSwitchEl.remove(); return; }
+  if (langSwitchEl.dataset.langs !== langs.join(',')) {
+    langSwitchEl.dataset.langs = langs.join(',');
+    langSwitchEl.replaceChildren(...langs.map((l) => el('button', {
+      text: langLabel(l), dataset: { lang: l }, attrs: { type: 'button' }, on: { click: () => setLang(l) },
+    })));
+  }
+  for (const b of langSwitchEl.children) b.classList.toggle('is-on', b.dataset.lang === lang);
+  if (topbarEl.hidden) {
+    langSwitchEl.classList.add('lang-switch--float');
+    if (langSwitchEl.parentElement !== body) body.append(langSwitchEl);
+  } else {
+    langSwitchEl.classList.remove('lang-switch--float');
+    const pts = topbarEl.querySelector('.pts');
+    if (langSwitchEl.nextSibling !== pts) topbarEl.insertBefore(langSwitchEl, pts);
+  }
+}
+
 // ---- shell state ----
 const ui = { quizTitle: null, joinError: '', joinDisabled: false, joining: false };
 let lastState = null;
@@ -54,6 +94,7 @@ function mount(key, build) {
 }
 
 function setScreen(name, phase = '') {
+  langSwitchEl.remove();
   body.dataset.screen = name;
   body.dataset.phase = phase;
   body.classList.toggle('is-bad', false);
@@ -229,9 +270,11 @@ function render() {
   const s = lastState;
   if (!s) return;
   if (!s.me) {
+    langSwitchEl.remove();
     if (s.phase === 'none' && hadPlayer) showEnded();
     return;
   }
+  const lang = currentLang(s);
   hadPlayer = true;
   requestWakeLock();
   if (pending && (s.phase !== 'answering' || s.question?.index !== pending.qi)) pending = null;
@@ -251,15 +294,15 @@ function render() {
     if (s.phase === 'question') {
       streakBefore = mine?.streak ?? 0;
       saveStreak(s.question.index, streakBefore);
-      mount(qkey, S.buildQuestion).update(s);
+      mount(qkey, S.buildQuestion).update(s, { lang });
     } else if (s.phase === 'answering') {
       streakBefore = mine?.streak ?? 0;
       saveStreak(s.question.index, streakBefore);
       const scr = mount(qkey, () => S.buildAnswering({ onAnswer: answer }));
       const choice = effectiveChoice(s);
-      scr.update(s, { choice, sentMessage: sentMessages.get(s.question.index) ?? (choice != null ? S.SENT_MESSAGES[0] : null) });
+      scr.update(s, { lang, choice, sentMessage: sentMessages.get(s.question.index) ?? (choice != null ? S.SENT_MESSAGES[0] : null) });
     } else if (s.phase === 'reveal') {
-      bad = mount(qkey, () => S.buildResult({ state: s, streakBefore: loadStreak(s.question.index) ?? streakBefore })).bad;
+      bad = mount(qkey, () => S.buildResult({ state: s, lang, streakBefore: loadStreak(s.question.index) ?? streakBefore })).bad;
     } else if (s.phase === 'scores') {
       mount(qkey, S.buildScores).update(s);
     } else if (s.phase === 'finished') {
@@ -267,6 +310,7 @@ function render() {
     }
   }
   body.classList.toggle('is-bad', bad);
+  placeLangSwitch(s, lang);
 }
 
 // ---- wake lock ----

@@ -1,6 +1,6 @@
 # Kvíz
 
-Party kvíz pro až 8 hráčů. Moderátor pouští hru na televizi nebo projektoru, hráči odpovídají z mobilů. Žádná registrace, žádná databáze, jeden kontejner.
+Party kvíz pro až 64 hráčů. Moderátor pouští hru na televizi nebo projektoru, hráči odpovídají z mobilů. Žádná registrace, žádná databáze, jeden kontejner.
 
 - Backend: ASP.NET Core (.NET 10, minimal API) + SignalR, stav hry v paměti, jedna hra najednou.
 - Frontend: statické HTML + vanilla JS (ES moduly), bez build kroku.
@@ -10,17 +10,19 @@ Party kvíz pro až 8 hráčů. Moderátor pouští hru na televizi nebo projekt
 
 1. Moderátor otevře `/admin` na počítači připojeném k TV a přihlásí se admin tokenem.
 2. Na dashboardu vybere kvíz a spustí ho. Vznikne hra se 4písmenným kódem, na TV je adresa `…/run/<KÓD>` a QR kód.
-3. Hráči naskenují QR (nebo otevřou `/` a zadají kód), vyplní přezdívku a čekají v lobby. Max. 8 hráčů, další se dají připojit i během hry.
+3. Hráči naskenují QR (nebo otevřou `/` a zadají kód), vyplní přezdívku a čekají v lobby. Max. 64 hráčů, další se dají připojit i během hry. U dvojjazyčného kvízu si hráč na mobilu přepne jazyk (CZ/EN).
 4. Moderátor dá START. Každá otázka pak běží sama:
    - **otázka** (10 s) – jen text otázky, případně obrázek;
-   - **odpovídání** (30 s) – 4 možnosti, na mobilu velká tlačítka 2×2; končí dřív, když odpoví všichni připojení;
+   - **odpovídání** (30 s) – 4 možnosti (na mobilu velká tlačítka 2×2), u otázky ANO/NE dvě (červené NE s křížkem, zelené ANO s kolečkem); končí dřív, když odpoví všichni připojení;
    - **odhalení** (3 s) – správná odpověď a rozložení hlasů;
-   - **průběžné skóre** (10 s) – body za kolo a celkové pořadí; po poslední otázce se vynechá.
+   - **průběžné skóre** (10 s) – body za kolo a celkové pořadí, top 8 velkým písmem, zbytek malým; po poslední otázce se vynechá.
 5. Po odhalení poslední odpovědi rovnou finále s pódiem. Tlačítko „Domů“ hru zavře.
 
 Moderátor může fázi přeskočit (tlačítko „Dál“ nebo mezerník) nebo hru ukončit předčasně. `F` přepíná celou obrazovku, `M` zvuk. Když se hráči zamkne mobil nebo spadne wifi, po návratu naskočí zpátky se stejným skóre.
 
 Časy fází jdou změnit v konfiguraci, čas na otázku a odpověď i u jednotlivé otázky.
+
+Dvojjazyčný kvíz (třeba čeština + angličtina): TV ukazuje otázku i odpovědi v obou jazycích, mobil jen v jazyce, který si hráč vybral. Ovládání mobilu zůstává česky, překládají se jen otázky a odpovědi.
 
 ## Rychlý start
 
@@ -67,7 +69,7 @@ Standardní ASP.NET konfigurace: `appsettings.json`, env proměnné s `__` jako 
 | `Game:RevealSeconds` | 3 | odhalení správné odpovědi |
 | `Game:ScoresSeconds` | 10 | průběžné skóre |
 
-Limit 8 hráčů je napevno (UI má 8 slotů).
+Limit 64 hráčů je napevno. Lobby na TV začíná s 8 sloty a podle počtu hráčů zvětší mřížku na 16, 32 nebo 64.
 
 ## Formát kvízu
 
@@ -100,12 +102,39 @@ Kvíz = složka `data/kvizy/<slug>/` se souborem `quiz.json` (UTF-8) a voliteln�
 | `title` | ano | max. 60 znaků |
 | `description` | ne | max. 200 znaků |
 | `questions` | ano | 1–50 otázek |
-| `text` | ano | max. 200 znaků |
-| `answers` | ano | přesně 4, každá 1–60 znaků; pořadí se nemíchá |
-| `correctIndex` | ano | 0–3, index do `answers` (0 = křížek, 1 = kolečko, 2 = čtvereček, 3 = trojúhelník) |
+| `languages` | ne | 1–2 dvoupísmenné kódy malými písmeny, bez opakování, třeba `["cs", "en"]`; první je primární. Bez něj je kvíz jen `cs` |
+| `type` | ne | `choice` (default, 4 odpovědi) nebo `yesno` (ANO/NE) |
+| `text` | ano | max. 200 znaků; u vícejazyčného kvízu string (stejný ve všech jazycích) nebo objekt `{ "cs": "…", "en": "…" }` se všemi jazyky, limit platí pro každý jazyk |
+| `answers` | jen `choice` | přesně 4, každá 1–60 znaků; položka je string nebo objekt s jazyky jako u `text`; pořadí se nemíchá |
+| `correctIndex` | jen `choice` | 0–3, index do `answers` (0 = křížek, 1 = kolečko, 2 = čtvereček, 3 = trojúhelník) |
+| `correct` | jen `yesno` | `true` = správně je ANO, `false` = NE; `answers` ani `correctIndex` otázka `yesno` nemá |
 | `image` | ne | soubor ve složce kvízu, `.jpg .jpeg .png .webp .gif` |
 | `questionSeconds`, `answerSeconds` | ne | 1–600, jinak default z konfigurace |
 
+Dvojjazyčný kvíz s otázkou ANO/NE (celý příklad v `data/kvizy/test-cz-en/quiz.json`):
+
+```json
+{
+  "title": "TEST CZ/EN",
+  "languages": ["cs", "en"],
+  "questions": [
+    {
+      "text": { "cs": "Jaké je hlavní město Česka?", "en": "What is the capital of Czechia?" },
+      "answers": ["Brno", { "cs": "Praha", "en": "Prague" }, "Ostrava", { "cs": "Plzeň", "en": "Pilsen" }],
+      "correctIndex": 1
+    },
+    {
+      "type": "yesno",
+      "text": { "cs": "Má pavouk osm nohou?", "en": "Does a spider have eight legs?" },
+      "correct": true
+    }
+  ]
+}
+```
+
+- `title` a `description` jsou vždy jen string (zobrazují se v primárním jazyce).
+- Objekty s jazyky jsou povolené jen s `languages`. Bez něj je kvíz jednojazyčný a `text` i `answers` jsou obyčejné stringy.
+- ANO/NE popisky doplní server podle jazyka: `cs` ANO/NE, `en` YES/NO, `sk` ÁNO/NIE, `de` JA/NEIN, `fr` OUI/NON, ostatní YES/NO.
 - JSON smí obsahovat komentáře a trailing čárky, názvy polí nerozlišují velikost písmen.
 - Kvíz, který neprojde validací, je na dashboardu vidět s chybou a nejde spustit.
 - Změny na disku se projeví po obnovení dashboardu, restart není potřeba.
@@ -119,30 +148,32 @@ Počítá server ([src/Kviz.Web/Game/Scoring.cs](src/Kviz.Web/Game/Scoring.cs)):
 
 - **Základ za správnou odpověď** = `max(10, round(100 × zbývající čas / limit))`. Okamžitá odpověď 100 bodů, v polovině času 50, minimum 10. Čas měří server od začátku odpovídání do přijetí odpovědi.
 - **Špatná nebo žádná odpověď** = 0 bodů a série se nuluje.
-- **Bonus za sérii** správných odpovědí v řadě:
+- **Bonus za sérii** správných odpovědí v řadě: jednorázově 10 bodů × délka série, a to při sérii 3 a pak při každé pětce.
 
-| Série | 1 | 2 | 3 | 4 | 5 | n |
-|---|---|---|---|---|---|---|
-| Bonus | 0 % | +50 % | +100 % | +200 % | +300 % | +100 × (n − 2) % |
+| Série | 1–2 | 3 | 4 | 5 | 6–9 | 10 | 15 | 20 | n (násobek 5) |
+|---|---|---|---|---|---|---|---|---|---|
+| Bonus | 0 | +30 | 0 | +50 | 0 | +100 | +150 | +200 | +10 × n |
 
-Bez stropu. Body = `round(základ × (100 + bonus) / 100)`. Shodné body = sdílené místo.
+Body = základ + bonus. Bonus je lineární a nenásobí základ, takže náskok jde dohnat. Shodné body = sdílené místo.
 
 Celá pravidla včetně příkladu: [docs/01-zadani.md](docs/01-zadani.md) §4.
 
 ## Přiložené kvízy
 
-Všechny mají 25 otázek, bez obrázků, zdroje k odpovědím jsou v `sources.md`.
+Všechny jsou bez obrázků. Herní kvízy mají 25 otázek a zdroje k odpovědím v `sources.md`, testovací mají 5 krátkých otázek na rychlé vyzkoušení.
 
-| Složka | Název |
-|---|---|
-| `cesko-k-nevire` | Česko k nevíře |
-| `na-zdravi` | Na zdraví! |
-| `francie-1-bonjour` | Francie I: Bonjour! |
-| `francie-2-savoir-vivre` | Francie II: Savoir-vivre |
-| `francie-3-revoluce` | Francie III: Vive la révolution! |
-| `francie-4-na-ceste` | Francie IV: Tour po Francii |
-| `francie-5-k-nevire` | Francie V: Francie k nevíře |
-| `francie-6-znacky` | Francie VI: Značky a firmy |
+| Složka | Název | Otázek | Pozn. |
+|---|---|---|---|
+| `cesko-k-nevire` | Česko k nevíře | 25 | |
+| `na-zdravi` | Na zdraví! | 25 | |
+| `francie-1-bonjour` | Francie I: Bonjour! | 25 | |
+| `francie-2-savoir-vivre` | Francie II: Savoir-vivre | 25 | |
+| `francie-3-revoluce` | Francie III: Vive la révolution! | 25 | |
+| `francie-4-na-ceste` | Francie IV: Tour po Francii | 25 | |
+| `francie-5-k-nevire` | Francie V: Francie k nevíře | 25 | |
+| `francie-6-znacky` | Francie VI: Značky a firmy | 25 | |
+| `test` | TEST | 5 | testovací |
+| `test-cz-en` | TEST CZ/EN | 5 | testovací, čeština + angličtina, 2× ANO/NE |
 
 ## Testy
 

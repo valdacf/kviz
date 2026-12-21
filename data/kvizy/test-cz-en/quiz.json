@@ -1,0 +1,99 @@
+{
+  "title": "TEST CZ/EN",
+  "description": "Pět rychlých otázek v češtině a angličtině, dvě z nich ANO/NE.",
+  "languages": [
+    "cs",
+    "en"
+  ],
+  "questions": [
+    {
+      "text": {
+        "cs": "Jaké je hlavní město Česka?",
+        "en": "What is the capital of Czechia?"
+      },
+      "answers": [
+        {
+          "cs": "Brno",
+          "en": "Brno"
+        },
+        {
+          "cs": "Praha",
+          "en": "Prague"
+        },
+        {
+          "cs": "Ostrava",
+          "en": "Ostrava"
+        },
+        {
+          "cs": "Plzeň",
+          "en": "Pilsen"
+        }
+      ],
+      "correctIndex": 1,
+      "questionSeconds": 5,
+      "answerSeconds": 15
+    },
+    {
+      "type": "yesno",
+      "text": {
+        "cs": "Má pavouk osm nohou?",
+        "en": "Does a spider have eight legs?"
+      },
+      "correct": true,
+      "questionSeconds": 5,
+      "answerSeconds": 15
+    },
+    {
+      "text": {
+        "cs": "Kolik je 7 × 8?",
+        "en": "What is 7 × 8?"
+      },
+      "answers": [
+        "54",
+        "56",
+        "58",
+        "64"
+      ],
+      "correctIndex": 1,
+      "questionSeconds": 5,
+      "answerSeconds": 15
+    },
+    {
+      "type": "yesno",
+      "text": {
+        "cs": "Leží Vídeň na Vltavě?",
+        "en": "Does Vienna lie on the Vltava river?"
+      },
+      "correct": false,
+      "questionSeconds": 5,
+      "answerSeconds": 15
+    },
+    {
+      "text": {
+        "cs": "Jakou barvu má smaragd?",
+        "en": "What colour is an emerald?"
+      },
+      "answers": [
+        {
+          "cs": "Červenou",
+          "en": "Red"
+        },
+        {
+          "cs": "Modrou",
+          "en": "Blue"
+        },
+        {
+          "cs": "Žlutou",
+          "en": "Yellow"
+        },
+        {
+          "cs": "Zelenou",
+          "en": "Green"
+        }
+      ],
+      "correctIndex": 3,
+      "questionSeconds": 5,
+      "answerSeconds": 15
+    }
+  ]
+}

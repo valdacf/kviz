@@ -1,6 +1,6 @@
 # 01 – Zadání
 
-Party kvíz pro max. 8 hráčů. Admin pustí kvíz na TV, hráči odpovídají z mobilů. Jedna instance, jedna hrací session, žádná databáze.
+Party kvíz pro max. 64 hráčů. Admin pustí kvíz na TV, hráči odpovídají z mobilů. Jedna instance, jedna hrací session, žádná databáze.
 
 Tento dokument zpřesňuje původní stručné zadání vlastníka. Technické kontrakty jsou v `03-architektura.md`, vzhled v `02-design.md`.
 
@@ -17,7 +17,7 @@ Tento dokument zpřesňuje původní stručné zadání vlastníka. Technické k
 ### Admin
 1. `/admin` -> login obrazovka, zadá token. Špatný token -> chybová hláška, zůstává na loginu. Token se pamatuje v prohlížeči.
 2. Dashboard: seznam kvízů z `./data/kvizy/` (název, popis, počet otázek). Rozbitý kvíz je vidět s chybou a nejde spustit.
-3. Klik „Spustit“ -> vznikne session s náhodným kódem (8 znaků) -> **lobby**: URL `https://kviz.example.org/run/M3DWHG67`, velký QR kód, seznam připojených hráčů (živě). V lobby jde hráče vyhodit a session zrušit.
+3. Klik „Spustit“ -> vznikne session s náhodným kódem (4 písmena bez I a O) -> **lobby**: URL `https://kviz.example.org/run/MDWH`, velký QR kód, seznam připojených hráčů (živě). V lobby jde hráče vyhodit a session zrušit.
 4. „START“ (aspoň 1 hráč) -> běží otázky. Server řídí časování sám, admin nemusí na nic klikat.
 5. Kdykoli během hry: „Dál“ (přeskočí aktuální fázi) a „Ukončit hru“ (skočí rovnou na finále s aktuálním skóre).
 6. Po poslední otázce **finále** s pódiem. Visí, dokud admin neklikne „Domů“ -> session se zavře, dashboard.
@@ -25,8 +25,15 @@ Tento dokument zpřesňuje původní stručné zadání vlastníka. Technické k
 ### Hráč
 1. Naskenuje QR / otevře URL -> **join**: přezdívka + „Jdu do toho“.
 2. **Lobby**: vidí sebe a ostatní, čeká na start.
-3. Každá otázka: čtení otázky -> odpovídání (text otázky + 4 velká tlačítka 2×2) -> „odesláno“ -> výsledek kola (správně/špatně, body, série) -> průběžné pořadí.
+3. Každá otázka: čtení otázky -> odpovídání (text otázky + 4 velká tlačítka 2×2, u otázky ANO/NE 2 tlačítka) -> „odesláno“ -> výsledek kola (správně/špatně, body, série) -> průběžné pořadí.
 4. **Finále**: svoje umístění a body. Po zavření session adminem: „Hra skončila“.
+5. **Jazyk** (jen u vícejazyčného kvízu): přepínač CZ/EN v lobby a v horní liště během hry. Výchozí je jazyk prohlížeče, když ho kvíz má, jinak primární jazyk kvízu; volba se pamatuje v `localStorage["kviz.lang"]`. Překládají se jen otázky a odpovědi, ovládání mobilu zůstává česky.
+
+### Vícejazyčný kvíz a otázky ANO/NE
+- Kvíz může mít 1–2 jazyky (`languages` v `quiz.json`, první = primární). Server posílá všem všechny jazyky, výběr jazyka je čistě na klientovi.
+- TV ukazuje otázku i odpovědi v obou jazycích: primární velký, druhý menší pod ním. Dashboard u vícejazyčného kvízu ukazuje „CZ/EN“.
+- Otázka ANO/NE (`"type": "yesno"`) má 2 odpovědi: index 0 = NE (červená, křížek), index 1 = ANO (zelená, kolečko). Popisky doplní server podle jazyka. Bodování je stejné jako u otázky se 4 odpověďmi.
+- Formát: `03-architektura.md` §4.
 
 ## 3. Stavový automat
 
@@ -53,16 +60,16 @@ Tento dokument zpřesňuje původní stručné zadání vlastníka. Technické k
 | `none` | – | Neběží žádná session. | `CreateSession` |
 | `lobby` | neomezeně | Hráči se připojují. | `Start` / `CloseSession` |
 | `question` | `questionSeconds` otázky, jinak default **10 s** | Vidět je jen text otázky (a obrázek). Odpovědi klienti ještě **nemají**. | časovač / `Skip` |
-| `answering` | `answerSeconds` otázky, jinak default **30 s** | Zobrazí se 4 odpovědi, běží odpočet, hráči odpovídají. | časovač / všichni připojení odpověděli / `Skip` |
+| `answering` | `answerSeconds` otázky, jinak default **30 s** | Zobrazí se 4 odpovědi (u ANO/NE 2), běží odpočet, hráči odpovídají. | časovač / všichni připojení odpověděli / `Skip` |
 | `reveal` | **3 s** | Zvýrazní se správná odpověď. V tomto okamžiku se spočítají body. | časovač / `Skip` |
-| `scores` | **10 s** | Meziscreen: vlevo body za toto kolo, vpravo celkové pořadí. | časovač / `Skip` -> další `question`, po poslední otázce `finished` |
+| `scores` | **10 s** | Meziscreen: vlevo body za toto kolo, vpravo celkové pořadí. | časovač / `Skip` -> další `question`; po poslední otázce se `scores` vynechá |
 | `finished` | neomezeně | Finále s pódiem. | `CloseSession` |
 
 - Všechny časovače běží na serveru. Klient jen zobrazuje odpočet podle `deadline`.
 - Defaulty (10 / 30 / 3 / 10 s) jsou v konfiguraci, `questionSeconds` a `answerSeconds` jdou přepsat u jednotlivé otázky.
 - `Skip` se chová přesně jako vypršení časovače dané fáze.
 - `FinishNow` („Ukončit hru“) z `question`/`answering`: rozehraná otázka se nezapočítá. Z `reveal`/`scores`: body kola už započítané jsou. Vždy -> `finished`.
-- Po poslední otázce proběhne `reveal` i `scores` normálně, teprve pak `finished`.
+- Po poslední otázce proběhne `reveal` a hned po něm `finished` (`scores` se vynechá).
 
 ## 4. Bodování
 
@@ -79,15 +86,14 @@ Tedy okamžitá odpověď = 100, v polovině času = 50, v posledních 10 % čas
 
 ### 4.2 Série (streak)
 - `streak` = počet správných odpovědí v řadě **včetně aktuální**. Špatná / žádná odpověď streak nuluje.
-- Bonus v procentech:
+- Bonus v bodech, jednorázově za dosažení série: `bonus = 10 × streak`, když `streak == 3` nebo `streak ≥ 5` a dělitelný 5; jinak 0.
 
-| streak | 1 | 2 | 3 | 4 | 5 | n ≥ 3 |
-|---|---|---|---|---|---|---|
-| `bonusPercent` | 0 | 50 | 100 | 200 | 300 | 100 × (n − 2) |
-| násobek | ×1 | ×1,5 | ×2 | ×3 | ×4 | ×(n − 1) |
+| streak | 1–2 | 3 | 4 | 5 | 6–9 | 10 | 15 | 20 | 25 | n (násobek 5) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `bonus` | 0 | 30 | 0 | 50 | 0 | 100 | 150 | 200 | 250 | 10 × n |
 
-- `points = round(base × (100 + bonusPercent) / 100)`, v celých číslech `(base × (100 + bonusPercent) + 50) / 100`.
-- Strop není. Maximum za 10 otázek = 100 × (1 + 1,5 + 2 + 3 + 4 + 5 + 6 + 7 + 8 + 9) = **4650**.
+- `points = base + bonus`. Bonus nenásobí základ: dřívější procentní násobek dával rozjetému hráči náskok, který nešel dohnat; teď je růst lineární.
+- Maximum za 10 otázek = 10 × 100 + 30 + 50 + 100 = **1180**.
 - Hráč, který se připojil později, začíná se streakem 0 a 0 body.
 - Otázka nezapočítaná kvůli `FinishNow` streak nemění.
 
@@ -95,14 +101,14 @@ Tedy okamžitá odpověď = 100, v polovině času = 50, v posledních 10 % čas
 
 | Otázka | Odpověď | elapsed | base | streak | bonus | body | celkem |
 |---|---|---|---|---|---|---|---|
-| 1 | správně | 3,0 s | round(90,0) = 90 | 1 | 0 % | 90 | 90 |
-| 2 | správně | 15,0 s | 50 | 2 | +50 % | 75 | 165 |
-| 3 | správně | 28,5 s | round(5,0) = 5 -> min **10** | 3 | +100 % | 20 | 185 |
-| 4 | správně | 6,0 s | 80 | 4 | +200 % | 240 | 425 |
-| 5 | špatně | 2,0 s | 0 | 0 | – | 0 | 425 |
-| 6 | správně | 0,9 s | round(97,0) = 97 | 1 | 0 % | 97 | 522 |
-| 7 | správně | 12,4 s | round(58,67) = 59 | 2 | +50 % | round(88,5) = **89** | 611 |
-| 8 | nic | – | 0 | 0 | – | 0 | 611 |
+| 1 | správně | 3,0 s | round(90,0) = 90 | 1 | 0 | 90 | 90 |
+| 2 | správně | 15,0 s | 50 | 2 | 0 | 50 | 140 |
+| 3 | správně | 28,5 s | round(5,0) = 5 -> min **10** | 3 | +30 | 40 | 180 |
+| 4 | správně | 6,0 s | 80 | 4 | 0 | 80 | 260 |
+| 5 | správně | 12,4 s | round(58,67) = 59 | 5 | +50 | **109** | 369 |
+| 6 | špatně | 2,0 s | 0 | 0 | – | 0 | 369 |
+| 7 | správně | 0,9 s | round(97,0) = 97 | 1 | 0 | 97 | 466 |
+| 8 | nic | – | 0 | 0 | – | 0 | 466 |
 
 ### 4.4 Pořadí
 - Řadí se podle `total` sestupně, při shodě podle pořadí připojení (dřív připojený výš).
@@ -118,7 +124,7 @@ Tedy okamžitá odpověď = 100, v polovině času = 50, v posledních 10 % čas
 | **Duplicitní přezdívka** | Porovnává se bez ohledu na velikost písmen, po ořezu mezer. Pokud hráč s tou přezdívkou je **připojený** -> chyba „přezdívka je zabraná“. Pokud je **odpojený** -> nový klient ho převezme (zůstane skóre, vydá se nový secret). Řeší to ztracený `localStorage` (jiný prohlížeč po naskenování QR). |
 | **Přezdívka** | 1–16 znaků po ořezu, vícenásobné mezery se sloučí. Prázdná / delší -> chyba. |
 | **Připojení po startu** | Povolené v kterékoli fázi kromě `finished`. Nový hráč má 0 bodů, streak 0, hraje od aktuální otázky (běží-li `answering`, může hned odpovědět). Ve `finished` -> chyba „hra už skončila“. |
-| **Max. 8 hráčů** | Devátý dostane chybu „je plno“. Převzetí odpojeného hráče se do limitu nepočítá. |
+| **Max. 64 hráčů** | 65. dostane chybu „je plno“. Převzetí odpojeného hráče se do limitu nepočítá. |
 | **Vyhození hráče** | Jen v lobby. Hráč dostane zprávu a vrátí se na join s hláškou. |
 | **Odpojení admina** | Hra běží dál (časovače jsou na serveru). Po návratu admin dostane snapshot a pokračuje. Lobby a finále čekají neomezeně. |
 | **Jediná session** | Dokud session existuje (i ve `finished`), nejde založit další. Dashboard se zobrazuje jen ve fázi `none`; existuje-li session, admin po přihlášení skočí rovnou do ní. |
@@ -133,12 +139,12 @@ Tedy okamžitá odpověď = 100, v polovině času = 50, v posledních 10 % čas
 ## 6. Akceptační kritéria
 
 1. Admin se špatným tokenem neprojde, se správným vidí dashboard se všemi validními kvízy z `./data/kvizy/`.
-2. Spuštění kvízu ukáže lobby s URL `…/run/<8 znaků>` a QR kódem, který na mobilu otevře stejnou URL.
+2. Spuštění kvízu ukáže lobby s URL `…/run/<4 písmena>` a QR kódem, který na mobilu otevře stejnou URL.
 3. Hráč po zadání přezdívky naskočí v lobby na TV do 1 s.
-4. Po STARTu proběhne pro každou otázku `question` -> `answering` -> `reveal` -> `scores` s časy podle kap. 3, bez zásahu admina.
+4. Po STARTu proběhne pro každou otázku `question` -> `answering` -> `reveal` -> `scores` (po poslední otázce bez `scores`) s časy podle kap. 3, bez zásahu admina.
 5. Odpoví-li všichni připojení, `reveal` nastane okamžitě.
 6. Body přesně odpovídají kap. 4 (unit testy včetně tabulky 4.3).
-7. Score meziscreen má dva sloupce (kolo / celkem) a 8 hráčů se vejde na 16:9 bez scrollu.
+7. Score meziscreen má dva sloupce (kolo / celkem), top 8 velkým písmem, zbytek až do 64 hráčů malým; vše se vejde na 16:9 bez scrollu.
 8. Na mobilu na výšku je při odpovídání text otázky nahoře a mřížka 2×2 tlačítek v dolních cca 2/3, s barvami a číslicemi 1–4 v kroužku.
 9. Reload stránky hráče uprostřed hry ho vrátí do hry se stejným skóre, bez nového zadávání přezdívky.
 10. V žádné zprávě hráči ani adminovi není `correctIndex` před fází `reveal` (ověřeno v E2E odposlechem WebSocketu).
@@ -152,7 +158,7 @@ Tedy okamžitá odpověď = 100, v polovině času = 50, v posledních 10 % čas
 Kde původní zadání mlčí nebo je nejednoznačné:
 
 1. **„Percentuální rychlost“** = podíl zbývajícího času (100 × zbývá / limit), ne pořadí mezi hráči.
-2. **„Každá další +100 % dalších“** = lineární růst: 4. v řadě +200 %, 5. +300 % … bez stropu.
+2. **Bonus za sérii** byl původně procentní („každá další +100 %“) a násobil základ. Nahrazen jednorázovým bonusem v bodech (3 -> 30, 5 -> 50, 10 -> 100, 15 -> 150 …), aby šel náskok rozjetého hráče dohnat.
 3. **Po poslední otázce** proběhne i score meziscreen, pak finále.
 4. **„Odpoví všichni přihlášení“** = všichni aktuálně připojení (odpojený mobil hru nebrzdí).
 5. **Pozdní připojení povoleno** (někdo dorazí na párty později), až do finále.

@@ -1,0 +1,52 @@
+/* Bilingual texts and yes/no tiles, shared by the TV and the phone. */
+
+.qtext-2 {
+  display: block;
+  margin-top: .3em;
+  color: var(--ink-soft);
+  font-size: .62em;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.ans-text-2 {
+  display: block;
+  font-size: .72em;
+  font-weight: 600;
+  opacity: .85;
+}
+.ans-text.is-bi { -webkit-line-clamp: 4; }
+
+/* TV */
+.round__closed--2 { grid-template-columns: repeat(2, 1fr); }
+.round__tiles--2 { grid-template-rows: calc(var(--u) * 27.4); }
+.round__tiles--2 .round__tile { justify-content: center; }
+.round__tiles--2 .num { font-size: calc(var(--u) * 5); }
+.round__tiles--2 .ans-text { flex: none; font-size: calc(var(--u) * 4.6); letter-spacing: .04em; }
+.round--reveal .round__tiles--2 .round__tile { flex-wrap: nowrap; }
+.round--reveal .round__tiles--2 .ans-text { padding-bottom: 0; }
+
+/* phone */
+.ans-grid--2 { grid-template: 1fr / 1fr 1fr; }
+.ans-grid--2 .answer-btn { font-size: 28px; font-weight: 800; letter-spacing: .04em; }
+.ans-grid--2 .num { font-size: 48px; width: 96px; height: 96px; }
+.lang-switch {
+  display: inline-flex;
+  flex: none;
+  border: var(--bw) solid var(--ink);
+  border-radius: 999px;
+  background: var(--white);
+  overflow: hidden;
+}
+.lang-switch button {
+  min-width: 44px;
+  padding: 4px 10px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--fs-s);
+  font-weight: 800;
+  cursor: pointer;
+}
+.lang-switch button.is-on { background: var(--ink); color: var(--white); }
+.lang-switch--float { position: fixed; z-index: 20; top: calc(10px + env(safe-area-inset-top, 0px)); right: 12px; }

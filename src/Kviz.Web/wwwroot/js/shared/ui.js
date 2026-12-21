@@ -1,4 +1,10 @@
-export const AVATARS = ['🍺', '🍷', '🍸', '🍹', '🥃', '🍾', '☕', '🧃'];
+// Odd length on purpose: with 8 colours (mod 8) every emoji/colour pair stays unique up to 8 × 25 players.
+export const AVATARS = [
+  '🍺', '🍷', '🍸', '🍹', '🥃', '🍾', '☕', '🧃',
+  '🥂', '🍻', '🧉', '🍶', '🥤', '🧋', '🍵', '🥛',
+  '🍋', '🍒', '🍓', '🍉', '🥨', '🍿', '🍕', '🌭', '🎉',
+];
+const AVATAR_COLORS = 8;
 
 // props: {class, text, dataset:{}, on:{click}, attrs:{}}; text always goes through textContent.
 export function el(tag, props = {}, ...children) {
@@ -27,10 +33,10 @@ export function formatPoints(n) {
 }
 
 export function avatarEl(player, sizeClass) {
-  const i = ((player?.avatar ?? 0) % AVATARS.length + AVATARS.length) % AVATARS.length;
+  const n = Math.max(0, player?.avatar ?? 0);
   return el('span', {
-    class: ['avatar', `avatar--${i}`, sizeClass, player?.connected === false && 'is-off'],
-    text: AVATARS[i],
+    class: ['avatar', `avatar--${n % AVATAR_COLORS}`, sizeClass, player?.connected === false && 'is-off'],
+    text: AVATARS[n % AVATARS.length],
   });
 }
 
